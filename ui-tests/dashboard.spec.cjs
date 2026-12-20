@@ -19,9 +19,13 @@ test('Japan query immediately compares four cards with conditions',async({page})
   await page.goto('/');
   await page.locator('#merchantQuery').fill('日本消費');
   await expect(page.locator('#merchantStatus')).toContainText('日本實體一般消費');
-  for(const [name,rate] of [['玉山 Unicard','4.5%'],['富邦 J 卡','6%'],['星展 傳說對決','5%'],['星展 eco 永續','5%']]){
+  for(const [name,rate] of [['玉山 Unicard','4.5%'],['星展 傳說對決','5%'],['星展 eco 永續','5%']]){
     await expect(page.locator('#merchantResults ol > li').filter({hasText:name})).toContainText(rate);
   }
+  // 限時登錄加碼不混入一般消費主排名：富邦 J 主排名列一般3%，6%另列於特殊／限時區塊
+  await expect(page.locator('#merchantResults ol > li').filter({hasText:'富邦 J 卡'})).toContainText('3%');
+  await expect(page.locator('.merchant-special li').filter({hasText:'富邦 J 卡'}).filter({hasText:'日韓泰'})).toContainText('6%');
+  await expect(page.locator('.merchant-special li').filter({hasText:'富邦 J 卡'}).filter({hasText:'日韓泰'})).toContainText('限時活動');
   await expect(page.locator('#merchantResults')).toContainText('UP選');
   await expect(page.locator('#merchantResults')).toContainText('1,000');
 });
@@ -46,8 +50,13 @@ test('search separates channels, mile units and venue perks in the rendered page
     }
   });
   await page.locator('#merchantQuery').fill('測試通路');
-  await expect(page.locator('#merchantResults ol > li')).toHaveCount(0);
-  await page.getByRole('button',{name:'線上直接刷卡',exact:true}).click();
+  // 預設交易方式沒有結果時不先回0張，而是依交易方式分組列出
+  await expect(page.locator('#merchantStatus')).not.toContainText('0張回饋符合');
+  await expect(page.locator('.merchant-group')).toHaveCount(1);
+  await expect(page.locator('.merchant-group')).toContainText('線上直接刷卡');
+  await expect(page.locator('.merchant-group ol')).toContainText('6%');
+  await page.locator('#merchantChannels').getByRole('button',{name:'線上直接刷卡',exact:true}).click();
+  await expect(page.locator('.merchant-group')).toHaveCount(0);
   await expect(page.locator('#merchantResults ol')).toContainText('6%');
   await expect(page.locator('#merchantResults ul')).toContainText('4H');
   await page.locator('#tabMile').click();
@@ -189,10 +198,11 @@ test('CSS zoom 200 percent: both tabs, hidden audit records and no clipping',asy
 });
 test('sequential Tab and Shift Tab reach selectors, scenarios and settings',async({page})=>{
   await page.goto('/');const key=test.info().project.name==='webkit'?'Alt+Tab':'Tab';
-  const targets=[page.locator('.skip-link'),page.locator('#tabCash'),page.locator('#tabMile'),page.getByRole('button',{name:'全選',exact:true}),page.getByRole('button',{name:'全部取消',exact:true})];
+  // 搜尋優先：頁首到期篩選 → 分頁 → 搜尋 → 篩選／我的卡片 → 情境
+  const targets=[page.locator('.skip-link'),page.locator('#expiringFilterBtn'),page.locator('#tabCash'),page.locator('#tabMile'),page.locator('#merchantQuery'),page.getByRole('button',{name:'清除搜尋',exact:true}),page.locator('#selToggle'),page.getByRole('button',{name:'全選',exact:true}),page.getByRole('button',{name:'全部取消',exact:true})];
   for(const target of targets){await page.keyboard.press(key);await expect(target).toBeFocused();}
-  await page.keyboard.press(test.info().project.name==='webkit'?'Alt+Shift+Tab':'Shift+Tab');await expect(targets[3]).toBeFocused();await page.keyboard.press(key);
-  for(const selector of ['.sel-pill','#chips button','.offer-controls input']){
+  await page.keyboard.press(test.info().project.name==='webkit'?'Alt+Shift+Tab':'Shift+Tab');await expect(targets[7]).toBeFocused();await page.keyboard.press(key);
+  for(const selector of ['.sel-pill','.offer-controls input','#chips button']){
     for(const target of await page.locator(selector).all()){await page.keyboard.press(key);await expect(target).toBeFocused();}
   }
 });
@@ -240,4 +250,97 @@ test('summary conditions are accessible by keyboard and mobile click',async({pag
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
   const unicard=page.locator('.card').filter({has:page.getByRole('heading',{name:/Unicard/})});
   await expect(unicard.getByText('UP選 訂閱制 149點/月',{exact:true})).toBeVisible();
+});
+
+// ---------- 第一波 mobile-first 改版 ----------
+test('mobile 390: compact header, search-first layout and collapsed filter panel',async({page})=>{
+  await page.setViewportSize({width:390,height:844});await page.goto('/');
+  const header=await page.locator('header.hero').evaluate(e=>e.getBoundingClientRect().height);
+  expect(header).toBeGreaterThanOrEqual(52);expect(header).toBeLessThanOrEqual(68);
+  await expect(page.locator('header.hero')).toContainText('信用卡回饋指南');
+  await expect(page.locator('#expiringFilterBtn')).toBeVisible();
+  expect(await page.locator('#merchantQuery').evaluate(e=>e.getBoundingClientRect().top)).toBeLessThanOrEqual(200);
+  expect(await page.locator('#merchantQuery').evaluate(e=>getComputedStyle(e).fontSize)).toBe('16px');
+  await expect(page.locator('#selToggle')).toHaveAttribute('aria-expanded','false');
+  await expect(page.locator('#selToggle')).toContainText(/篩選／我的卡片（\d+\/\d+ 張）/);
+  await expect(page.getByLabel('包含限時優惠')).toBeHidden();
+  await page.locator('#selToggle').click();
+  await expect(page.getByLabel('包含限時優惠')).toBeVisible();await expect(page.locator('#selGrid')).toBeVisible();
+});
+test('search never answers 0 cards for channel-only merchants and category words',async({page})=>{
+  await page.goto('/');
+  for(const q of ['7-11','LINE Pay','全聯','網購','超商','便利商店','餐飲','餐廳','日本','韓國','日本消費','韓國消費','美國消費']){
+    await page.locator('#merchantQuery').fill(q);
+    await expect(page.locator('#merchantResults li').first(),q).toBeVisible();
+    await expect(page.locator('#merchantStatus'),q).not.toContainText('0張回饋符合');
+  }
+  await page.locator('#merchantQuery').fill('日本');
+  await expect(page.locator('#merchantStatus')).toContainText('日本實體一般消費');
+  await page.locator('#merchantQuery').fill('網購');
+  await expect(page.locator('#merchantResults')).toContainText('類別查詢');
+});
+test('search result expands conditions in place without leaving or resetting search',async({page})=>{
+  await page.goto('/');
+  await page.locator('#merchantQuery').fill('淘寶');
+  const y=await page.evaluate(()=>scrollY);
+  const item=page.locator('#merchantResults ol > li').first();
+  const button=item.locator('.merchant-more');
+  await button.click();
+  await expect(button).toHaveAttribute('aria-expanded','true');
+  await expect(item.locator('.merchant-detail')).toBeVisible();
+  await expect(item.locator('.merchant-detail')).toContainText('有效期限');
+  await expect(item.locator('.merchant-detail')).toContainText('跳至完整卡片');
+  await expect(page.locator('#merchantQuery')).toHaveValue('淘寶');
+  expect(await page.evaluate(()=>scrollY)).toBe(y);
+  await button.click();await expect(item.locator('.merchant-detail')).toBeHidden();
+  await expect(page.locator('#merchantResults details')).toHaveCount(0);
+});
+test('special qualification and limited offers are listed outside the main ranking',async({page})=>{
+  await page.goto('/');
+  await page.locator('#merchantQuery').fill('國外一般消費');
+  await expect(page.locator('#merchantResults ol')).not.toContainText('大戶Plus資格');
+  await expect(page.locator('.merchant-special')).toContainText('大戶Plus資格');
+  await expect(page.locator('.merchant-special')).toContainText('需理財資格');
+});
+test('header 30-day expiring filter toggles and matches its count',async({page})=>{
+  await page.clock.setFixedTime(new Date('2026-12-20T12:00:00+08:00'));
+  await page.goto('/');
+  const btn=page.locator('#expiringFilterBtn');
+  const n=Number(await page.locator('#expiringCount').textContent());
+  expect(n).toBeGreaterThan(0);
+  await btn.click();
+  await expect(btn).toHaveAttribute('aria-pressed','true');
+  await expect(page.locator('.card')).toHaveCount(n);
+  await expect(page.locator('#resultStatus')).toContainText('30 天內到期');
+  await btn.click();
+  await expect(btn).toHaveAttribute('aria-pressed','false');
+  expect(await page.locator('.card').count()).toBeGreaterThan(n-1);
+});
+test('expiry badge is white on dark red, at least 12px',async({page})=>{
+  await page.clock.setFixedTime(new Date('2026-12-20T12:00:00+08:00'));
+  await page.goto('/');
+  const style=await page.locator('.valid .expire').first().evaluate(e=>{const s=getComputedStyle(e);return {color:s.color,bg:s.backgroundColor,size:parseFloat(s.fontSize)};});
+  expect(style.color).toBe('rgb(255, 255, 255)');expect(style.bg).toBe('rgb(185, 28, 28)');expect(style.size).toBeGreaterThanOrEqual(12);
+});
+test('no text below 12px and favicon is served',async({page,request})=>{
+  await page.goto('/');
+  const small=await page.evaluate(()=>[...document.querySelectorAll('body *')].filter(e=>e.childNodes.length&&[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim())&&e.checkVisibility()&&parseFloat(getComputedStyle(e).fontSize)<12).map(e=>e.className||e.tagName));
+  expect(small).toEqual([]);
+  expect((await request.get('/favicon.ico')).status()).toBe(200);
+});
+test('desktop scenario chip keeps recommendation row fully below the sticky bar',async({page})=>{
+  await page.setViewportSize({width:1280,height:800});await page.goto('/');
+  await page.evaluate(()=>scrollTo(0,1600));
+  await page.getByRole('button',{name:'網購',exact:true}).click();
+  const bar=await page.locator('.filter').evaluate(e=>e.getBoundingClientRect().bottom);
+  const reco=await page.locator('#reco').evaluate(e=>{const r=e.getBoundingClientRect();return {top:r.top,bottom:r.bottom};});
+  expect(reco.top).toBeGreaterThanOrEqual(bar-1);expect(reco.bottom).toBeLessThanOrEqual(800);
+});
+test('truncated chip conditions expand on click',async({page})=>{
+  await page.goto('/');
+  const chip=page.locator('#grid .chip-more').first();
+  const full=await chip.getAttribute('data-full');
+  await chip.click();
+  await expect(chip).toHaveAttribute('aria-expanded','true');
+  await expect(chip).toHaveText(full.replace(/&amp;/g,'&'));
 });
