@@ -4,6 +4,9 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  # 每日 08:00（台灣時間）跑一次：資料不變也能及早發現優惠集中到期、測試日期漂移
+  schedule:
+    - cron: '0 0 * * *'
 permissions:
   contents: read
 jobs:

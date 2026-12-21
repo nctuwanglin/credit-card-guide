@@ -31,3 +31,44 @@ test('tier recommendation must be reachable through card tags',()=>{const d=fixt
 test('card cannot define both tiers and schemes',()=>{const d=fixture();d.cards[0].schemes=[{tiers:d.cards[0].tiers}];assert.match(validateData(d).errors.join('\n'),/互斥/);});
 test('malformed reward rates are rejected',()=>{for(const rate of ['6％','-3','hello','0元/哩']){const d=fixture();d.cards[0].tiers[0].rate=rate;assert.ok(validateData(d).errors.length,rate);}});
 test('fee and point sources and verification dates are checked',()=>{for(const [key,value] of [['feeSource','javascript:alert(1)'],['feeCheckedAt','2026-02-30'],['pointsCheckedAt','tomorrow'],['pointSources',['https://bank.example/points','http://unsafe.example']]]){const d=fixture();d.cards[0][key]=value;assert.ok(validateData(d).errors.length,key);}});
+// ---- 第二波：新增的檢查一律為 warning，不得產生 error ----
+const NOW=Date.parse('2026-12-21T12:00:00+08:00');
+test('clustered expiry within 14 days is a warning, not an error',()=>{
+  const d=fixture();
+  d.cards[0].tiers.push({...d.cards[0].tiers[0],label:'網購2',end:'2027-06-30'});
+  // 2 層中 1 層（50%）在 14 天內到期 → 警告
+  let r=validateData(d,{now:NOW});
+  assert.equal(r.errors.length,0);
+  assert.match(r.warnings.join('\n'),/14 天內.*同時到期/);
+  // 只有 1/3 在 14 天內 → 不警告
+  d.cards[0].tiers.push({...d.cards[0].tiers[0],label:'網購3',end:'2027-05-31'});
+  r=validateData(d,{now:NOW});
+  assert.doesNotMatch(r.warnings.join('\n'),/同時到期/);
+  // 已過期的層不算進分母
+  r=validateData(fixture(),{now:Date.parse('2027-02-01T12:00:00+08:00')});
+  assert.doesNotMatch(r.warnings.join('\n'),/同時到期/);
+});
+test('card end earlier than its latest tier end is a warning',()=>{
+  const d=fixture();d.cards[0].end='2026-12-31';d.cards[0].tiers[0].end='2027-08-31';
+  const r=validateData(d,{now:NOW});
+  assert.equal(r.errors.length,0);
+  assert.match(r.warnings.join('\n'),/卡片 end（2026-12-31）早於優惠層最晚 end（2027-08-31）/);
+  d.cards[0].end='2027-08-31';
+  assert.doesNotMatch(validateData(d,{now:NOW}).warnings.join('\n'),/早於優惠層最晚/);
+});
+test('scheme-level end is format-checked (warning) and inherited for the card-end comparison',()=>{
+  const d=fixture();const tier={...d.cards[0].tiers[0]};delete tier.end;
+  d.cards[0].tiers=undefined;d.cards[0].end='2026-12-31';
+  d.cards[0].schemes=[{name:'方案A',end:'2027-03-31',tiers:[tier]},{name:'方案B',end:'2027-02-30',tiers:[{...tier,label:'b'}]}];
+  const r=validateData(d,{now:NOW});
+  assert.equal(r.errors.length,0);
+  assert.match(r.warnings.join('\n'),/方案B：方案層 end 日期格式無效/);
+  assert.match(r.warnings.join('\n'),/早於優惠層最晚 end（2027-03-31）/);
+});
+test('real data keeps zero errors and reports the year-end cluster and card-end mismatches',()=>{
+  const {readData}=require('./validate-data.cjs');
+  const r=validateData(readData(),{now:NOW});
+  assert.equal(r.errors.length,0);
+  assert.match(r.warnings.join('\n'),/資料集：\d+\/\d+ 個未到期優惠層/);
+  for(const id of ['unicard','breeze','kumamon'])assert.match(r.warnings.join('\n'),new RegExp(id+'：卡片 end'));
+});

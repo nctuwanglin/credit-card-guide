@@ -8,7 +8,12 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316324f'/%3E%3Crect x='9' y='17' width='46' height='31' rx='6' fill='%2320b6a4'/%3E%3Crect x='9' y='24' width='46' height='6' fill='%2316324f' opacity='.55'/%3E%3Crect x='15' y='35' width='10' height='8' rx='2' fill='%23f2c14e'/%3E%3Ccircle cx='46' cy='39' r='4' fill='%23ffffff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<!-- 字型非阻塞：先以系統字型呈現，字型 CSS 載入後才套用 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap"></noscript>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#16324f">
+<link rel="apple-touch-icon" href="icon-192.png">
 <style>
   :root{
     --bg:#edf3f8;
@@ -423,6 +428,48 @@
     h1{font-size:15px}
     .expiring-pill .ep-days{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
   }
+  /* ---------- 第二波：新鮮度、離線、金額試算、我的卡、方案／登錄、查卡按鈕 ---------- */
+  /* 深色頁首內的焦點框：#61dbc9 對 #16324f 約 7.9:1 */
+  header.hero :focus-visible{outline:2px solid #61dbc9;outline-offset:2px}
+  .status-banners:empty{display:none}
+  .freshness-banner,.offline-banner{margin:10px 0 0;padding:10px 12px;border-radius:10px;font-size:13px;line-height:1.6;overflow-wrap:anywhere}
+  .freshness-banner{background:#fff4d6;border:1px solid #d9a300;color:#5c3d00}
+  .freshness-banner b{color:#5c3d00}
+  .offline-banner{background:#e8eef5;border:1px solid #9fb3c8;color:#16324f}
+  .freshness-banner[hidden],.offline-banner[hidden]{display:none}
+  .merchant-fields label.mf-query{flex:3 1 220px}
+  .merchant-fields label.mf-amount{flex:1 1 130px;min-width:120px;max-width:220px}
+  #merchantAmount{font-size:16px;width:100%}
+  .owned-scope{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}
+  .owned-scope[hidden]{display:none}
+  .owned-scope button[aria-pressed="true"],#merchantChannels button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .m-earn{font-size:13px;font-weight:700;color:var(--ink)}
+  .m-earn .m-net{color:var(--gain)}
+  .split-tip{margin:0 0 12px;padding:10px 12px;border-radius:10px;border:1px solid #9fd8cc;background:#effaf7;font-size:13px;line-height:1.6;color:var(--ink);overflow-wrap:anywhere}
+  .m-tag.switch{background:#fde8d8;color:#8a3b00}
+  .m-tag.reg{background:var(--amber-soft);color:#6b4a02}
+  .m-tag.reg-ok,.m-tag.fx-free{background:var(--gain-soft);color:#075f55}
+  .own-section{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}
+  .own-hint{font-size:12px;color:var(--muted);margin:0 0 8px}
+  .own-pill{cursor:pointer;font-size:12.5px;font-weight:500;padding:6px 11px;border-radius:8px;border:1px dashed var(--line);background:#fff;color:var(--muted);display:inline-flex;align-items:center;gap:5px}
+  .own-pill .own-mark{font-weight:700}
+  .own-pill[aria-pressed="true"]{background:var(--gain);border:1px solid var(--gain);color:#fff}
+  .scheme-pick{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:12px;color:var(--muted);background:#f6f7fa;border:1px solid var(--line);border-radius:9px;padding:8px 10px}
+  .scheme-pick label{font-weight:700;color:var(--ink)}
+  .scheme-pick select{flex:1 1 180px;min-width:0;width:100%;max-width:100%;min-height:44px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);padding:6px 8px;font:inherit;font-size:13px}
+  .scheme-always{flex-basis:100%;font-size:12px;color:var(--muted)}
+  .plan-on{display:inline-block;margin-left:6px;font-size:12px;font-weight:700;letter-spacing:0;text-transform:none;background:var(--gain);color:#fff;border-radius:4px;padding:0 5px;font-family:"Noto Sans TC",sans-serif}
+  .reg-check{display:inline-flex;align-items:center;gap:6px;min-height:32px;margin-top:2px;font-size:12px;font-weight:600;color:var(--muted);cursor:pointer}
+  .reg-check input{width:17px;height:17px;accent-color:var(--gain)}
+  .reco-special{display:contents}
+  .search-fab{display:none}
+  @media(max-width:768px){
+    .search-fab.show{display:inline-flex;align-items:center;justify-content:center;gap:6px;position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;min-height:48px;min-width:48px;padding:0 18px;border-radius:999px;border:2px solid #ffffff;background:#16324f;color:#ffffff;font-size:15px;font-weight:700;box-shadow:0 6px 18px rgba(22,50,79,.35);cursor:pointer}
+  }
+  @media(max-width:680px){
+    .merchant-fields label.mf-query{flex:1 1 100%}
+    .merchant-fields label.mf-amount{flex:1 1 120px;max-width:none}
+  }
   @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
@@ -436,9 +483,13 @@
       <h1>信用卡回饋指南</h1>
     </div>
     <button type="button" class="expiring-pill" id="expiringFilterBtn" aria-pressed="false" onclick="toggleExpiringFilter()">⏳ <span class="ep-days">30 天內</span>到期 <b id="expiringCount">0</b> 張</button>
-    <div class="asof">11月優惠更新 <b>2026/11/13</b> · 各優惠適用條件與期限不同，待確認項目保留提醒</div>
+    <div class="asof"><span data-asof-month>11</span>月優惠更新 <b data-asof-date>2026/11/13</b> · 各優惠適用條件與期限不同，待確認項目保留提醒</div>
   </div>
 </header>
+<div class="wrap status-banners">
+  <div id="freshnessBanner" class="freshness-banner" role="status" hidden></div>
+  <div id="offlineBanner" class="offline-banner" role="status" hidden></div>
+</div>
 
 <div class="wrap">
   <div class="tabs" role="group" aria-label="回饋類型">
@@ -447,15 +498,19 @@
   </div>
 </div>
 <div class="wrap" id="searchTools">
-  <section class="merchant-search" aria-labelledby="merchantHeading">
+  <section class="merchant-search" id="merchantSearch" aria-labelledby="merchantHeading">
     <h2 id="merchantHeading">商家搜尋・該刷哪張？</h2>
     <div class="merchant-fields">
-      <label for="merchantQuery"><span class="mf-label" id="merchantQueryLabel">商家或消費項目</span>
-        <input id="merchantQuery" type="search" placeholder="例如：7-11、LINE Pay、網購、日本" maxlength="80" aria-describedby="merchantHint" oninput="setMerchantQuery(this.value)" oncompositionend="setMerchantQuery(this.value)" onchange="setMerchantQuery(this.value)" onsearch="setMerchantQuery(this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();setMerchantQuery(this.value)}">
+      <label for="merchantQuery" class="mf-query"><span class="mf-label" id="merchantQueryLabel">商家或消費項目</span>
+        <input id="merchantQuery" type="search" placeholder="例如：7-11、LINE Pay、網購、日本" maxlength="80" enterkeyhint="search" autocomplete="off" aria-describedby="merchantHint" oninput="queueMerchantQuery(this.value)" oncompositionend="setMerchantQuery(this.value)" onchange="setMerchantQuery(this.value)" onsearch="setMerchantQuery(this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();setMerchantQuery(this.value)}">
+      </label>
+      <label for="merchantAmount" class="mf-amount"><span class="mf-label">結帳金額（選填，NT$）</span>
+        <input id="merchantAmount" type="text" inputmode="numeric" placeholder="金額 NT$（選填）" maxlength="12" enterkeyhint="done" autocomplete="off" aria-describedby="merchantHint" oninput="queueMerchantAmount(this.value)" onchange="setMerchantAmount(this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();setMerchantAmount(this.value)}">
       </label>
       <button type="button" onclick="clearMerchantSearch()">清除搜尋</button>
     </div>
-    <p class="merchant-hint" id="merchantHint">只列已確認適用且已勾選的卡片；須符合方案條件。可輸入商家或類別（超商、網購、餐飲、日本、韓國）。未扣手續費與已用額度；分期不適用本搜尋。</p>
+    <p class="merchant-hint" id="merchantHint">只列已確認適用且已勾選的卡片；須符合方案條件。可輸入商家或類別（超商、網購、餐飲、日本、韓國）。輸入結帳金額可試算實得回饋（依可刷上限計算，未扣已用額度）；海外查詢另以 1.5% 海外手續費估算淨回饋。分期不適用本搜尋。</p>
+    <div id="ownedScope" class="owned-scope" role="group" aria-label="搜尋與推薦的卡片範圍" hidden></div>
     <div id="merchantChannels" class="merchant-fields" role="group" aria-label="交易方式"></div>
     <p class="merchant-status" id="merchantStatus" role="status" aria-live="polite" aria-atomic="true"></p>
     <div id="merchantResults"></div>
@@ -473,6 +528,11 @@
         </div>
       </div>
       <div class="sel-grid" id="selGrid"></div>
+      <div class="own-section" role="group" aria-labelledby="ownTitle">
+        <div class="sel-head"><div class="sel-title" id="ownTitle">我持有的卡</div></div>
+        <p class="own-hint" id="ownHint">標記你實際持有的卡；搜尋與情境推薦會預設只看這些卡，可隨時切回「全部卡片」。只存在本機瀏覽器。</p>
+        <div class="sel-grid" id="ownGrid"></div>
+      </div>
       <div class="offer-controls" role="group" aria-label="優惠顯示設定">
         <label><input type="checkbox" checked onchange="showLimited=this.checked;refreshOffers()">包含限時優惠</label>
         <label><input type="checkbox" checked onchange="excludeNew=this.checked;refreshOffers()">排除新戶／新卡專屬</label>
@@ -492,11 +552,12 @@
 <div class="wrap"><div class="milestrip hide" id="mileStrip"></div></div>
 
 <main class="wrap" id="mainContent" tabindex="-1">
-  <p class="asof asof-mobile">11月優惠更新 <b>2026/11/13</b></p>
+  <p class="asof asof-mobile"><span data-asof-month>11</span>月優惠更新 <b data-asof-date>2026/11/13</b></p>
   <div class="result-status" id="resultStatus" role="status" aria-live="polite" aria-atomic="true"></div>
   <div class="grid" id="grid"></div>
   <div class="visits" id="visits">瀏覽統計載入中…</div>
 </main>
+<button type="button" class="search-fab" id="searchFab" onclick="jumpToSearch()" aria-label="回到商家搜尋（查卡）">🔍 查卡</button>
 
 <script>
 const cards = [
@@ -16175,7 +16236,8 @@ const cards = [
 function expired(end,now=Date.now()){
   return !!end && now>=Date.parse(end+'T00:00:00+08:00')+86400000;
 }
-function allOffers(c){return (c.tiers||c.schemes?.flatMap(s=>s.tiers)||[]);}
+// 與卡面共用 cardOffers：方案層的 end／source 一律下放到各層，避免推薦把「只寫在方案層」的截止日當成永不過期。
+function allOffers(c){return cardOffers(c).map(o=>o.t);}
 function bestOffer(c,s){
   const options=allOffers(c).filter(t=>t.scenarios?.includes(s)&&offerActive(t)&&offerAllowed(t)&&!t.suspendRanking)
     .map(t=>({...t,value:t.scenarioRates?.[s] ?? (/^[0-9]+(?:[.][0-9]+)?(?:元[/]哩)?$/.test(t.rate)?parseFloat(t.rate):NaN)}))
@@ -16184,8 +16246,17 @@ function bestOffer(c,s){
   return options[0]||null;
 }
 function capOf(c,s){return bestOffer(c,s)?.capSpend ?? null;}
+// 上限比較必須是全序（可遞移），否則 3 項以上混合週期／未知上限時 sort 可能形成 A<B<C<A 的循環。
+// 規則：已知（金額＋週期）優先於未知；不同週期只依固定週期順序排，不拿不同週期的金額互比；同週期金額大者優先。
+const CAP_PERIOD_RANK=['day','month','postingMonth','reportingMonth','paymentMonth','statement','quarter','campaign','benefitYear','year','membership'];
+function capRank(x){
+  if(!x||x.cap==null||!Number.isFinite(x.cap)||!x.period)return null;
+  const i=CAP_PERIOD_RANK.indexOf(x.period);return i<0?CAP_PERIOD_RANK.length:i;
+}
 function compareCaps(a,b){
-  if(!a.period||a.period!==b.period||a.cap==null||b.cap==null)return 0;
+  const ra=capRank(a),rb=capRank(b);
+  if(ra==null||rb==null)return (ra==null)-(rb==null);
+  if(ra!==rb)return ra-rb;
   return b.cap-a.cap;
 }
 function compareCards(a,b,s){
@@ -16197,11 +16268,11 @@ const scenarios = ["全部","LINE Pay","全支付","Pi 拍錢包","台新Pay","A
 let activeScenario = "全部";
 let activeTab = "cash";
 let showLimited=true,excludeNew=true;
-function offerActive(t){
-  return (!t.start || Date.now()>=Date.parse(t.start+'T00:00:00+08:00')) && !expired(t.end);
+function offerActive(t,now=Date.now()){
+  return (!t.start || now>=Date.parse(t.start+'T00:00:00+08:00')) && !expired(t.end,now);
 }
 function offerAllowed(t){return (showLimited||t.kind!=='limited')&&(!excludeNew||t.audience!=='new');}
-function refreshOffers(){recoExpanded=false;updateSelectorUI();renderReco();renderGrid();renderMileStrip();}
+function refreshOffers(){recoExpanded=false;recoSpecialOpen=false;updateSelectorUI();renderReco();renderGrid();renderMileStrip();renderMerchantSearch();}
 function focusCard(id){document.getElementById('card-'+id)?.focus({preventScroll:true});}
 const isMileCard = c => c.tags.includes("哩程");
 const tabCards = () => cards.filter(c => isMileCard(c) === (activeTab==="mile"));
@@ -16225,6 +16296,104 @@ try{
 }catch(e){}
 function saveVisible(){try{localStorage.setItem(LS_KEY,JSON.stringify({version:2,known:cards.map(c=>c.id),selected:[...visibleCards]}))}catch(e){}}
 saveVisible();
+
+// ---------- 個人狀態（只存在本機 localStorage）----------
+// ccg-owned：實際持有的卡（與暫時性的顯示篩選 ccg-visible 分開）
+// ccg-schemes：方案卡目前切換的方案；ccg-registered：已登錄／領券的優惠層 key
+const OWNED_KEY='ccg-owned',SCHEMES_KEY='ccg-schemes',REG_KEY='ccg-registered';
+function readStore(k){try{return JSON.parse(localStorage.getItem(k)||'null');}catch(e){return null;}}
+function writeStore(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+const CARD_IDS=new Set(cards.map(c=>c.id));
+let ownedCards=new Set((Array.isArray(readStore(OWNED_KEY))?readStore(OWNED_KEY):[]).filter(id=>typeof id==='string'&&CARD_IDS.has(id)));
+// 有持有卡時預設「只看我的卡」；沒有標記任何卡（首次使用）時照常顯示全部卡片。
+let ownedOnly=ownedCards.size>0;
+const SWITCHABLE_CARDS=['cube','richart','unicard'];
+// 免切換／不限方案的方案不需要切換；個別活動實際綁定某方案時在此對照（不改 cards 資料）。
+const ALWAYS_ON_SCHEME=/免切換|不限方案|^基本回饋$/;
+const SCHEME_PLAN_OVERRIDE={richart:{'LINE Pay 11–12月領券加碼（Q4活動）':'Pay 著刷 / LINE Pay'}};
+function schemePlan(cardId,scheme){
+  if(!scheme||!SWITCHABLE_CARDS.includes(cardId))return null;
+  const o=SCHEME_PLAN_OVERRIDE[cardId]?.[scheme];if(o)return o;
+  return ALWAYS_ON_SCHEME.test(scheme)?null:scheme;
+}
+const shortPlan=n=>String(n).replace(/^★\s*/,'').split(/[（(]/)[0].trim();
+let activeSchemes={};
+(()=>{
+  const saved=readStore(SCHEMES_KEY);if(!saved||typeof saved!=='object'||Array.isArray(saved))return;
+  for(const id of SWITCHABLE_CARDS){
+    const c=cards.find(x=>x.id===id),v=saved[id];
+    if(c?.schemes&&typeof v==='string'&&c.schemes.some(s=>s.name===v)&&schemePlan(id,v)===v)activeSchemes[id]=v;
+  }
+})();
+let registeredOffers=new Set((Array.isArray(readStore(REG_KEY))?readStore(REG_KEY):[]).filter(k=>typeof k==='string'&&k.length<200));
+const needsRegistration=t=>/登錄|領券/.test([t.label,t.condition].filter(Boolean).join(' ').replace(/(?:免|無須|無需|不用|不需)(?:事先)?(?:登錄|領券)/g,''));
+function saveOwned(){writeStore(OWNED_KEY,[...ownedCards]);}
+function saveSchemes(){writeStore(SCHEMES_KEY,activeSchemes);}
+function saveRegistered(){writeStore(REG_KEY,[...registeredOffers]);}
+// 需切換：方案卡已設定目前方案，而此優惠屬於另一個需切換的方案
+function needsSwitch(r){
+  const plan=schemePlan(r.c.id,r.s),cur=activeSchemes[r.c.id];
+  return plan&&cur&&plan!==cur?plan:null;
+}
+// 搜尋／推薦共用的狀態徽章
+function offerStateTags(r){
+  const out=[],plan=needsSwitch(r);
+  if(plan)out.push({text:'需切換至 '+shortPlan(plan),cls:'switch'});
+  if(r.key&&needsRegistration(r.t))out.push(registeredOffers.has(r.key)?{text:'已登錄',cls:'reg-ok'}:{text:'需登錄',cls:'reg'});
+  return out;
+}
+const ownedFilterOn=()=>ownedOnly&&tabCards().some(c=>ownedCards.has(c.id));
+// 搜尋與推薦的卡片範圍：顯示中的卡，若啟用「只看我的卡」再取持有卡
+function scopeCards(){const own=ownedFilterOn();return tabCards().filter(c=>visibleCards.has(c.id)&&(!own||ownedCards.has(c.id)));}
+
+// ---------- 資料新鮮度與台灣日期 ----------
+const taipeiDate=(now=Date.now())=>new Date(now+8*3600000).toISOString().slice(0,10);
+const FRESH_MIN_RATIO=0.7,FRESH_MAX_AGE_DAYS=45;
+function dataFreshness(now=Date.now()){
+  let total=0,active=0,expiredN=0,latest='';const deadCards=[];
+  for(const c of cards){
+    let live=0;
+    for(const o of cardOffers(c)){
+      total++;
+      if(offerActive(o.t,now)){active++;live++;}
+      if(expired(o.t.end,now))expiredN++;
+      if(typeof o.t.checkedAt==='string'&&o.t.checkedAt>latest)latest=o.t.checkedAt;
+    }
+    if(!live)deadCards.push(c.id);
+  }
+  const ratio=total?active/total:1;
+  const ageDays=latest?Math.round((Date.parse(taipeiDate(now)+'T00:00:00+08:00')-Date.parse(latest+'T00:00:00+08:00'))/86400000):Infinity;
+  return {total,active,expired:expiredN,ratio,latest,ageDays,deadCards,stale:ratio<FRESH_MIN_RATIO||ageDays>FRESH_MAX_AGE_DAYS};
+}
+const slashDate=d=>String(d||'').replace(/-/g,'/');
+function renderFreshness(now=Date.now()){
+  const f=dataFreshness(now);
+  if(f.latest){
+    document.querySelectorAll('[data-asof-date]').forEach(e=>{e.textContent=slashDate(f.latest);});
+    document.querySelectorAll('[data-asof-month]').forEach(e=>{e.textContent=String(Number(f.latest.slice(5,7)));});
+  }
+  const box=document.getElementById('freshnessBanner');
+  if(!box)return f;
+  if(!f.stale){box.hidden=true;box.textContent='';return f;}
+  const reasons=[];
+  if(f.ratio<FRESH_MIN_RATIO)reasons.push(`${f.total} 項優惠中 ${f.total-f.active} 項已到期或尚未生效（目前有效 ${Math.round(f.ratio*100)}%）${f.deadCards.length?`，${f.deadCards.length} 張卡目前沒有有效優惠`:''}`);
+  if(f.ageDays>FRESH_MAX_AGE_DAYS)reasons.push(`最後查證已超過 ${f.ageDays} 天`);
+  box.hidden=false;
+  box.innerHTML=`<b>⚠ 資料可能過期：</b>${escapeText(reasons.join('；'))}。最後更新 <b>${escapeText(slashDate(f.latest)||'未知')}</b>；沒有列出不代表該卡沒有回饋，請以銀行最新公告為準。`;
+  return f;
+}
+let currentTaipeiDate=taipeiDate();
+// 跨過台灣午夜（例如分頁放在背景隔天才回來）時，重新計算到期、新鮮度與所有推薦。
+function checkDateRollover(){
+  const d=taipeiDate();
+  if(d===currentTaipeiDate)return false;
+  currentTaipeiDate=d;
+  renderAll();
+  return true;
+}
+function renderAll(){
+  renderSelector();renderFreshness();renderReco();renderGrid();renderMileStrip();renderMerchantSearch();
+}
 // 選卡器手機版收合（桌機不受影響）
 let selCollapsed = matchMedia('(max-width:680px)').matches;
 function toggleSelector(){selCollapsed=!selCollapsed;updateSelectorUI();}
@@ -16258,7 +16427,11 @@ function updateExpiringUI(){
 }
 function toggleExpiringFilter(){
   expiringOnly=!expiringOnly;
+  // 推薦列、哩程比較列與卡片牆同步，避免膠囊連到被篩掉的卡
+  recoExpanded=false;recoSpecialOpen=false;
+  renderReco();
   renderGrid();
+  renderMileStrip();
   if(expiringOnly)document.getElementById('mainContent')?.scrollIntoView?.({block:'start'});
 }
 
@@ -16283,6 +16456,7 @@ function switchTab(tab){
   renderReco();
   renderGrid();
   renderMileStrip();
+  renderMerchantSearch();
 }
 
 const selGrid = document.getElementById('selGrid');
@@ -16307,10 +16481,41 @@ function renderSelector(){
       renderReco();
       renderGrid();
       renderMileStrip();
+      renderMerchantSearch();
     };
     selGrid.appendChild(pill);
   });
+  renderOwnedPanel();
   updateSelectorUI();
+}
+// 「我持有的卡」：與顯示篩選分開保存（ccg-owned）
+function renderOwnedPanel(){
+  const box=document.getElementById('ownGrid');if(!box)return;
+  box.innerHTML=tabCards().map(c=>`<button type="button" class="own-pill" id="own-${c.id}" aria-pressed="${ownedCards.has(c.id)}" onclick="toggleOwned('${c.id}')"><span class="own-mark" aria-hidden="true">${ownedCards.has(c.id)?'✓':'＋'}</span>${escapeText(c.name)}</button>`).join('');
+  renderOwnedScope();
+}
+function toggleOwned(id){
+  if(!CARD_IDS.has(id))return;
+  const wasEmpty=ownedCards.size===0;
+  if(ownedCards.has(id))ownedCards.delete(id);else ownedCards.add(id);
+  if(wasEmpty&&ownedCards.size)ownedOnly=true;
+  saveOwned();
+  const btn=document.getElementById('own-'+id);
+  if(btn){btn.setAttribute('aria-pressed',String(ownedCards.has(id)));btn.innerHTML=`<span class="own-mark" aria-hidden="true">${ownedCards.has(id)?'✓':'＋'}</span>${escapeText(cards.find(c=>c.id===id).name)}`;}
+  renderOwnedScope();recoExpanded=false;renderReco();renderMerchantSearch();
+}
+function renderOwnedScope(){
+  const box=document.getElementById('ownedScope');if(!box)return;
+  const n=tabCards().filter(c=>ownedCards.has(c.id)).length;
+  if(!n){box.hidden=true;box.innerHTML='';return;}
+  const on=ownedFilterOn();
+  box.hidden=false;
+  box.innerHTML=`<button type="button" id="scopeOwned" aria-pressed="${on}" onclick="setOwnedOnly(true)">只看我的卡（${n} 張）</button><button type="button" id="scopeAll" aria-pressed="${!on}" onclick="setOwnedOnly(false)">全部卡片</button>`;
+}
+function setOwnedOnly(on){
+  ownedOnly=!!on;
+  renderOwnedScope();recoExpanded=false;recoSpecialOpen=false;renderReco();renderMerchantSearch();
+  document.getElementById(on?'scopeOwned':'scopeAll')?.focus?.();
 }
 
 function selectAll(state){
@@ -16323,6 +16528,7 @@ function selectAll(state){
   renderReco();
   renderGrid();
   renderMileStrip();
+  renderMerchantSearch();
 }
 
 function rateSuffix(r){
@@ -16332,9 +16538,8 @@ function rateSuffix(r){
 // 到期角標：30天內到期→紅標「即將到期」；已過期→灰標「已到期」
 function expBadge(c){
   const end=c.end;if(!end)return'';
-  const days=Math.ceil((Date.parse(end+'T00:00:00+08:00')+86400000-Date.now())/86400000);
   if(expired(end))return`<span class="expire ended">已到期 請確認新方案</span>`;
-  if(days<=30)return`<span class="expire">⏳ 即將到期 ${end.slice(5).replace('-','/')}止</span>`;
+  if(daysLeft(end)<=EXPIRING_DAYS)return`<span class="expire">⏳ 即將到期 ${end.slice(5).replace('-','/')}止</span>`;
   return'';
 }
 
@@ -16430,13 +16635,44 @@ function renderCompactTier(t,stale,scheme,cardUrl,key){
     unverified?'<span class="c-warn">待確認</span>':''
   ].join('');
   const rate=displayRate(t);
-  return `<div class="ctier${stale?' stale':''}"><div class="rate ${t.hi&&!stale?'hi':''}">${rate}<small>${rateSuffix(rate)}</small></div><div class="ctier-info">${scheme?`<div class="scheme-name">${scheme}</div>`:''}<div class="ctier-label">${t.label}</div><div class="chips">${chips}</div><details class="more offer-details"${key?` data-detail-key="${key}"`:''}><summary>完整條件與上限<span class="sr-only">：${scheme||''} ${t.label}</span></summary>${renderTier(t,undefined,cardUrl,true)}</details></div></div>`;
+  return `<div class="ctier${stale?' stale':''}"><div class="rate ${t.hi&&!stale?'hi':''}">${rate}<small>${rateSuffix(rate)}</small></div><div class="ctier-info">${scheme?`<div class="scheme-name">${scheme}${planMark(key,scheme)}</div>`:''}<div class="ctier-label">${t.label}</div><div class="chips">${chips}</div>${stale?'':regCheckHTML(t,key)}<details class="more offer-details"${key?` data-detail-key="${key}"`:''}><summary>完整條件與上限<span class="sr-only">：${scheme||''} ${t.label}</span></summary>${renderTier(t,undefined,cardUrl,true)}</details></div></div>`;
+}
+// 需登錄／領券的層：本機記錄「已登錄」（ccg-registered），搜尋與推薦據此顯示徽章
+function regCheckHTML(t,key){
+  if(!key||!needsRegistration(t))return '';
+  return `<label class="reg-check"><input type="checkbox" data-reg-key="${escapeText(key)}"${registeredOffers.has(key)?' checked':''} onchange="toggleRegistered(this.dataset.regKey,this.checked)">已登錄／領券<span class="sr-only">：${escapeText(t.label)}</span></label>`;
+}
+function planMark(key,scheme){
+  const id=String(key||'').split(':')[0];
+  return scheme&&activeSchemes[id]&&scheme===activeSchemes[id]?'<span class="plan-on">目前方案</span>':'';
+}
+function toggleRegistered(key,on){
+  if(typeof key!=='string'||!key)return;
+  if(on)registeredOffers.add(key);else registeredOffers.delete(key);
+  saveRegistered();renderReco();renderMerchantSearch();
+}
+// 方案卡「目前方案」：可切換的方案才列入；免切換／不限方案另列說明
+function planOptions(c){
+  const cur=activeSchemes[c.id];
+  return (c.schemes||[]).filter(s=>schemePlan(c.id,s.name)===s.name&&(s.name===cur||s.tiers.some((t,i)=>!expired(t.end||s.end)))).map(s=>s.name);
+}
+function schemePickerHTML(c){
+  if(!SWITCHABLE_CARDS.includes(c.id)||!c.schemes)return '';
+  const cur=activeSchemes[c.id]||'';
+  const always=c.schemes.map(s=>s.name).filter(n=>schemePlan(c.id,n)===null);
+  return `<div class="scheme-pick"><label for="schemePick-${c.id}">目前方案</label><select id="schemePick-${c.id}" onchange="setActiveScheme('${c.id}',this.value)"><option value="">未設定（比較全部方案）</option>${planOptions(c).map(n=>`<option value="${escapeText(n)}"${n===cur?' selected':''}>${escapeText(n)}</option>`).join('')}</select>${always.length?`<div class="scheme-always">免切換：${always.map(escapeText).join('、')}</div>`:''}</div>`;
+}
+function setActiveScheme(id,name){
+  const c=cards.find(x=>x.id===id);if(!c?.schemes)return;
+  if(name&&c.schemes.some(s=>s.name===name)&&schemePlan(id,name)===name)activeSchemes[id]=name;else delete activeSchemes[id];
+  saveSchemes();renderGrid();renderReco();renderMerchantSearch();
+  document.getElementById('schemePick-'+id)?.focus?.({preventScroll:true});
 }
 function renderOfferList(c,list){
-  if(!c.schemes)return `<div class="tiers">${list.map(o=>renderTier(o.t,undefined,c.url)).join('')}</div>`;
+  if(!c.schemes)return `<div class="tiers">${list.map(o=>renderTier(o.t,undefined,c.url,false,o.key)).join('')}</div>`;
   const groups=[];
   list.forEach(o=>{let g=groups.find(x=>x.s===o.s);if(!g){g={s:o.s,items:[]};groups.push(g);}g.items.push(o);});
-  return groups.map(g=>`<div class="scheme ${c.schemes.find(s=>s.name===g.s)?.hi?'hi':''}"><div class="scheme-name">${g.s}</div><div class="tiers">${g.items.map(o=>renderTier(o.t,undefined,c.url)).join('')}</div></div>`).join('');
+  return groups.map(g=>`<div class="scheme ${c.schemes.find(s=>s.name===g.s)?.hi?'hi':''}"><div class="scheme-name">${g.s}${planMark(c.id+':',g.s)}</div><div class="tiers">${g.items.map(o=>renderTier(o.t,undefined,c.url,false,o.key)).join('')}</div></div>`).join('');
 }
 function renderCardBody(c){
   // 過期的層不再佔卡面（推薦本來就已排除）；限時／新戶篩選沿用 offerAllowed
@@ -16457,7 +16693,7 @@ function renderCardBody(c){
   return html;
 }
 
-function renderTier(t,defaultEnd,cardUrl,detailsOnly=false){
+function renderTier(t,defaultEnd,cardUrl,detailsOnly=false,key=null){
   const end=t.end || defaultEnd;
   const ended=expired(end);
   return `
@@ -16471,6 +16707,7 @@ function renderTier(t,defaultEnd,cardUrl,detailsOnly=false){
         <span class="cap ${t.cap==='無上限'?'none':''}">${t.cap||'上限待確認'}</span>
         ${!t.checkedAt||/待確認|待核實|待驗證|待查證|未確認|未核實|未驗證|未查證/.test(t.verifiedFields||'')?`<div class="tier-meta verification-warning">${t.checkedAt?t.verifiedFields:'待查證'}</div>`:''}
         ${t.source&&t.source!==cardUrl?`<div class="tier-meta"><a href="${t.source}" target="_blank" rel="noopener">活動詳情</a></div>`:''}
+        ${detailsOnly||ended?'':regCheckHTML(t,key)}
       </div>
     </div>`;
 }
@@ -16483,8 +16720,13 @@ function renderGrid(){
   let shown = 0;
   let list = tabCards().filter(c=>visibleCards.has(c.id) && (activeScenario==="全部" || c.tags.includes(activeScenario)) && (!expiringOnly || isExpiringSoon(c)));
   if(activeScenario!=="全部"){
-    const rateOf = c => bestOffer(c,activeScenario)?.value ?? -1;
-    list.sort((a,b)=> rateOf(b)-rateOf(a) || compareCards(a,b,activeScenario));
+    // 與搜尋、情境推薦共用 splitOptions：一般消費最佳優先；只有特殊資格／指定用途的卡排在後面
+    const view=splitOptions(scenarioOptions(activeScenario,list));
+    const gen=new Map(view.main.map(r=>[r.c.id,r])),sp=new Map();
+    view.special.forEach(r=>{if(!sp.has(r.c.id))sp.set(r.c.id,r);});
+    const better=merchantBetter(isMileCard(list[0]||{tags:[]}));
+    const pick=(m,a,b)=>{const x=m.get(a.id),y=m.get(b.id);return x&&y?better(x,y):x?-1:y?1:0;};
+    list.sort((a,b)=>pick(gen,a,b)||pick(sp,a,b)||BANK_IDX[bankOf(a)]-BANK_IDX[bankOf(b)]);
   }else{
     list.sort((a,b)=> BANK_IDX[bankOf(a)]-BANK_IDX[bankOf(b)]);
   }
@@ -16518,6 +16760,7 @@ function renderGrid(){
           </div>
           <div class="valid"><span>適用期間</span>${c.valid}${expBadge(c)?'<br>'+expBadge(c):''}</div>
         </div>
+        ${schemePickerHTML(c)}
         ${soon.length?`<div class="expiring-list"><b>⏳ 30 天內到期：</b>${soon.map(x=>`${x.label}（${x.end.slice(5).replace('-','/')}止）`).join('、')}</div>`:''}
         ${body}
         <details class="meta-fold" data-detail-key="${c.id}:pts-fee"><summary>點數與年費</summary><div class="meta-body">
@@ -16545,7 +16788,7 @@ scenarios.forEach(s=>{
   ch.textContent = s;
   ch.onclick = ()=>{
     activeScenario = s;
-    recoExpanded = false;
+    recoExpanded = false;recoSpecialOpen = false;
     document.querySelectorAll('.chip').forEach(x=>{x.classList.remove('active');x.setAttribute('aria-pressed','false');});
     ch.classList.add('active');
     ch.setAttribute('aria-pressed','true');
@@ -16561,7 +16804,7 @@ scenarios.forEach(s=>{
 function renderMileStrip(){
   const box=document.getElementById('mileStrip');
   if(activeTab!=='mile'){box.classList.add('hide');box.innerHTML='';return;}
-  const rows=cards.filter(c=>isMileCard(c)&&visibleCards.has(c.id))
+  const rows=cards.filter(c=>isMileCard(c)&&visibleCards.has(c.id)&&(!expiringOnly||isExpiringSoon(c)))
     .map(c=>({id:c.id,n:c.name,v:bestOffer(c,'哩程')?.value,fee:c.fee}))
     .filter(c=>Number.isFinite(c.v))
     .sort((a,b)=>a.v-b.v);
@@ -16569,7 +16812,7 @@ function renderMileStrip(){
   box.innerHTML=`<span class="ms-label">常態最優累哩比較 · 元/哩越低越好</span>`+
     rows.map((r,i)=>`<a class="reco-pill" href="#card-${r.id}" onclick="focusCard('${r.id}')"><span class="reco-medal">${i+1}</span>${r.n}<b>NT$${r.v}/哩</b>${r.fee?`<span class="reco-cap">${r.fee}</span>`:''}</a>`).join('');
 }
-let recoExpanded=false;
+let recoExpanded=false,recoSpecialOpen=false;
 let merchantQuery='',merchantChannel='direct',merchantChannelPicked=false;
 const MERCHANT_ALIASES={
   '日本實體一般消費':['日本消費','日本實體消費','日本','旅日'],
@@ -16618,17 +16861,37 @@ const DIRECT_CHANNEL_PARENTS={
   '日本指定實體門市':['physical','direct']
 };
 function searchChannelMatches(allowed,chosen){return (allowed||[]).some(c=>c===chosen||(DIRECT_CHANNEL_PARENTS[chosen]||[]).includes(c));}
-// 一次渲染內會對同一份 cards 反覆查詢（類別查詢、交易方式分組）；僅在渲染期間快取，渲染結束即丟棄。
-let merchantCache=null;
-function withMerchantCache(fn){
-  const outer=merchantCache;if(!outer)merchantCache={dir:null,matches:new Map()};
-  try{return fn();}finally{if(!outer)merchantCache=null;}
+// 商家目錄（972 項、千餘別名）只依 cards 內容建立一次並預先正規化，常駐記憶體；
+// 以輕量資料簽章偵測 cards 變動（新增卡片或商家）才重建。
+let merchantIndex=null;
+function dataSignature(){
+  let n=cards.length*100000;
+  for(const c of cards)for(const t of (c.tiers||[]).concat(...(c.schemes||[]).map(s=>s.tiers||[]))){
+    n+=1+(t.search?.merchants?.length||0)+(t.merchants?.length||0);
+    for(const g of t.search?.rules||[])n+=g.merchants?.length||0;
+  }
+  return n;
 }
-function merchantDirectory(){
-  if(merchantCache?.dir)return merchantCache.dir;
-  const entries=buildMerchantDirectory();
-  if(merchantCache)merchantCache.dir=entries;
-  return entries;
+function merchantDirectory(){return searchIndex().dir;}
+function searchIndex(){
+  const sig=dataSignature();
+  if(merchantIndex?.sig===sig)return merchantIndex;
+  const dir=buildMerchantDirectory();
+  merchantIndex={sig,dir,norm:[...dir].map(([n,a])=>[n,[...a].map(merchantNorm)]),matches:new Map()};
+  return merchantIndex;
+}
+// 搜尋結果快取：只在畫面渲染時使用，且只有 分頁／顯示卡片／我的卡／方案／登錄／優惠篩選／台灣日期 改變時才失效。
+let merchantCache=null,merchantResultStore=null;
+function searchStateKey(){
+  return [activeTab,[...visibleCards].sort().join(','),ownedFilterOn()?[...ownedCards].sort().join(','):'*',showLimited,excludeNew,expiringOnly,
+    JSON.stringify(activeSchemes),registeredOffers.size,taipeiDate(),dataSignature()].join('|');
+}
+function withMerchantCache(fn){
+  if(merchantCache)return fn();
+  const key=searchStateKey();
+  if(merchantResultStore?.key!==key)merchantResultStore={key,results:new Map(),categories:new Map()};
+  merchantCache=merchantResultStore;
+  try{return fn();}finally{merchantCache=null;}
 }
 function buildMerchantDirectory(){
   const entries=new Map();
@@ -16639,18 +16902,20 @@ function buildMerchantDirectory(){
 }
 function merchantMatches(query){
   const q=merchantNorm(query);if(!q)return {name:null,suggestions:[]};
-  if(merchantCache?.matches.has(q))return merchantCache.matches.get(q);
-  const found=findMerchant(q);
-  merchantCache?.matches.set(q,found);
+  const idx=searchIndex();
+  if(idx.matches.has(q))return idx.matches.get(q);
+  const found=findMerchant(q,idx);
+  if(idx.matches.size>500)idx.matches.clear();
+  idx.matches.set(q,found);
   return found;
 }
-function findMerchant(q){
-  const entries=[...merchantDirectory()];
-  const exact=entries.filter(([n,a])=>[...a].some(x=>merchantNorm(x)===q));
+function findMerchant(q,idx=searchIndex()){
+  const entries=idx.norm;
+  const exact=entries.filter(([n,a])=>a.includes(q));
   const canonical=exact.find(([n])=>merchantNorm(n)===q);
   if(canonical)return {name:canonical[0],suggestions:[]};
   if(exact.length===1)return {name:exact[0][0],suggestions:[]};
-  const partial=exact.length?exact:entries.filter(([n,a])=>[...a].some(x=>merchantNorm(x).includes(q)));
+  const partial=exact.length?exact:entries.filter(([n,a])=>a.some(x=>x.includes(q)));
   return {name:null,suggestions:partial.map(([n])=>n).sort((a,b)=>a.localeCompare(b,'zh-Hant')).slice(0,12)};
 }
 function merchantName(query){
@@ -16659,18 +16924,32 @@ function merchantName(query){
 function escapeText(s){return String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
 function defaultMerchantChannel(query){return countryForName(merchantName(query))?'physical':'direct';}
 function merchantResults(query,channel=defaultMerchantChannel(query)){
+  const memo=merchantCache?.results,memoKey=query+'\u0000'+channel;
+  if(memo?.has(memoKey))return memo.get(memoKey);
+  const out=computeMerchantResults(query,channel);
+  memo?.set(memoKey,out);
+  return out;
+}
+function computeMerchantResults(query,channel){
   // options：每張卡所有符合的回饋（ranked 只取各卡最高）；供呈現層把特殊資格／限時／限定用途另列。
   const {name,suggestions}=merchantMatches(query),ranked=[],perks=[],uncertain=[],conditional=[],options=[],channels=new Set(['direct']);
   if(!name)return {name,ranked,perks,uncertain,suggestions,options,channels:[...channels]};
   const country=countryForName(name);
-  const related=country&&channel==='physical'?[name,country+'一般消費','國外一般消費','國外實體一般消費']: [name];
+  // 國家查詢：可選的交易方式一律由「當地＋國外一般消費」全部規則取聯集，與目前選的方式無關；
+  // 一般／線上直接刷卡不套用國外一般消費（避免把海外線上當成當地實體），其餘具名方式（LINE Pay、感應支付…）則套用。
+  const wide=country?[name,country+'一般消費','國外一般消費','國外實體一般消費']:[name];
+  const related=country&&channel!=='direct'&&channel!=='online'?wide:[name];
   if(country)channels.add('physical');
   const mile=activeTab==='mile';
-  for(const c of tabCards().filter(c=>visibleCards.has(c.id))){
+  for(const c of scopeCards()){
     const candidates=[];
     for(const o of cardOffers(c)){
       const t=o.t;
       if(!offerActive(t)||!offerAllowed(t))continue;
+      for(const rule of searchGroups(t)){
+        if(rule.status==='verified'&&rule.checkedAt&&rule.source?.startsWith('https:')&&rule.end&&!expired(rule.end)&&!t.suspendRanking&&wide.some(n=>rule.merchants?.includes(n)))
+          (rule.channels||[]).forEach(x=>channels.add(x));
+      }
       const special=country&&channel==='physical'&&COUNTRY_SPECIALS[c.id]?.[t.label]?.includes(country);
       if(special){
         const rule=searchRule(t);
@@ -16686,7 +16965,6 @@ function merchantResults(query,channel=defaultMerchantChannel(query)){
       if(!matched)continue;
       const valid=rule.status==='verified'&&rule.checkedAt&&rule.source?.startsWith('https:')&&rule.end&&!expired(rule.end)&&!t.suspendRanking;
       if(!valid){uncertain.push({c,t,reason:rule.reason||'適用性尚未確認'});continue;}
-      (rule.channels||[]).forEach(x=>channels.add(x));
       const channelOK=searchChannelMatches(rule.channels,channel);
       if(!channelOK)continue;
       const hasCurrency=t.merchantForeignRate!=null;
@@ -16709,16 +16987,61 @@ function merchantResults(query,channel=defaultMerchantChannel(query)){
   conditional.sort((a,b)=>mile?a.value-b.value:b.value-a.value);
   return {name,ranked,perks,uncertain,conditional,suggestions,options,channels:[...channels]};
 }
+// 輸入去抖動 120ms：注音／拼音組字或連續輸入時不逐字重算，也不逐字朗讀狀態列。
+const INPUT_DEBOUNCE_MS=120;
+let queryTimer=null,amountTimer=null;
+function debounce(timer,fn){
+  if(typeof setTimeout!=='function'){fn();return null;}
+  if(timer)clearTimeout(timer);
+  return setTimeout(fn,INPUT_DEBOUNCE_MS);
+}
+function queueMerchantQuery(value){
+  queryTimer=debounce(queryTimer,()=>{queryTimer=null;setMerchantQuery(document.getElementById('merchantQuery')?.value??value);});
+}
 function setMerchantQuery(value){
+  if(queryTimer){clearTimeout(queryTimer);queryTimer=null;}
   const next=String(value).slice(0,80);
   // A blur/change event with unchanged text must not replace a button between pointerdown and click.
   if(next===merchantQuery)return;
   merchantChannel=defaultMerchantChannel(next);merchantChannelPicked=false;merchantQuery=next;renderMerchantSearch();
 }
+// ---------- 結帳金額試算 ----------
+let merchantAmount=0;
+function parseAmount(value){
+  const s=String(value??'').normalize('NFKC').replace(/[\s,，]/g,'').replace(/^(NT\$|\$|NTD)/i,'').replace(/元$/,'');
+  if(!/^\d+(\.\d+)?$/.test(s))return 0;
+  const n=parseFloat(s);
+  return Number.isFinite(n)&&n>0&&n<1e9?n:0;
+}
+function queueMerchantAmount(value){
+  amountTimer=debounce(amountTimer,()=>{amountTimer=null;setMerchantAmount(document.getElementById('merchantAmount')?.value??value);});
+}
+function setMerchantAmount(value){
+  if(amountTimer){clearTimeout(amountTimer);amountTimer=null;}
+  const next=parseAmount(value);
+  if(next===merchantAmount)return;
+  merchantAmount=next;renderMerchantSearch();
+}
 function chooseMerchant(index){const n=currentSuggestions()[index];if(n){document.getElementById('merchantQuery').value=n;setMerchantQuery(n);}}
-function chooseMerchantChannel(index){const channel=merchantResults(merchantQuery).channels[index];if(channel){merchantChannel=channel;merchantChannelPicked=true;renderMerchantSearch();}}
-function chooseAllMerchantChannels(){merchantChannel=defaultMerchantChannel(merchantQuery);merchantChannelPicked=false;renderMerchantSearch();}
-function clearMerchantSearch(){merchantQuery='';merchantChannel='direct';merchantChannelPicked=false;document.getElementById('merchantQuery').value='';renderMerchantSearch();document.getElementById('merchantQuery').focus();}
+// 交易方式按鈕直接傳「值」（data-channel），不再用陣列索引，避免不同通路下 channels 順序不同而點錯。
+function chooseMerchantChannel(channel,{focus=true}={}){
+  if(typeof channel!=='string'||!channel)return;
+  merchantChannel=channel;merchantChannelPicked=true;renderMerchantSearch();
+  if(focus)focusChannelButton(merchantChannel);
+}
+function chooseAllMerchantChannels(){merchantChannel=defaultMerchantChannel(merchantQuery);merchantChannelPicked=false;renderMerchantSearch();document.getElementById('channelAll')?.focus?.();}
+// 重建按鈕後把鍵盤焦點還給目前選取的交易方式
+function focusChannelButton(channel){
+  const box=document.getElementById('merchantChannels');
+  const btn=(box?.querySelectorAll?[...box.querySelectorAll('button[data-channel]')]:[]).find(b=>b.dataset.channel===channel);
+  (btn||document.getElementById('channelAll'))?.focus?.();
+}
+function clearMerchantSearch(){
+  if(queryTimer){clearTimeout(queryTimer);queryTimer=null;}if(amountTimer){clearTimeout(amountTimer);amountTimer=null;}
+  merchantQuery='';merchantChannel='direct';merchantChannelPicked=false;merchantAmount=0;
+  document.getElementById('merchantQuery').value='';const amount=document.getElementById('merchantAmount');if(amount)amount.value='';
+  renderMerchantSearch();document.getElementById('merchantQuery').focus();
+}
 function showMerchantCard(id){
   // 只有在卡片目前不在列表中（被情境或到期篩選隱藏）時才重設篩選，避免打斷使用者目前的瀏覽狀態。
   const c=cards.find(x=>x.id===id);
@@ -16754,16 +17077,17 @@ function merchantBetter(mile){
 }
 // 每張卡主排名只取「一般消費」最佳；特殊項目只在優於該卡一般回饋（或該卡沒有一般回饋）時另列。
 function splitOptions(options,mile=activeTab==='mile'){
-  const better=merchantBetter(mile),general=new Map(),special=[];
+  const better=merchantBetter(mile),general=new Map(),generalOptions=[],special=[];
   for(const r of options){
     const tags=offerSpecialTags(r.t,r.s);
     if(tags.length){special.push({...r,tags});continue;}
+    generalOptions.push(r);
     const cur=general.get(r.c.id);if(!cur||better(r,cur)<0)general.set(r.c.id,r);
   }
   const seen=new Set();
   const extra=special.filter(r=>{const g=general.get(r.c.id);return !g||better(r,g)<0;}).sort(better)
-    .filter(r=>{const k=r.c.id+'|'+r.t.label+'|'+r.value;if(seen.has(k))return false;seen.add(k);return true;});
-  return {main:[...general.values()].sort(better),special:extra};
+    .filter(r=>{const k=[r.c.id,r.s||'',r.t.label,r.value,r.channel||''].join('|');if(seen.has(k))return false;seen.add(k);return true;});
+  return {generalOptions,main:[...general.values()].sort(better),special:extra};
 }
 function splitMerchantResult(result){
   const view=splitOptions(result.options||result.ranked);
@@ -16786,9 +17110,11 @@ function merchantCategory(query){
   const q=merchantNorm(query);if(!q)return null;
   return MERCHANT_CATEGORIES.find(cat=>cat.keys.some(k=>merchantNorm(k)===q))||null;
 }
-function scenarioOptions(scn){
+// 情境推薦的卡片範圍：搜尋範圍（顯示中＋我的卡）再套用頁首「30 天內到期」篩選，與卡片牆一致
+function recoCards(){return scopeCards().filter(c=>!expiringOnly||isExpiringSoon(c));}
+function scenarioOptions(scn,list=recoCards()){
   const out=[];
-  for(const c of tabCards().filter(c=>visibleCards.has(c.id)&&c.tags.includes(scn)))for(const o of cardOffers(c)){
+  for(const c of list.filter(c=>c.tags.includes(scn)))for(const o of cardOffers(c)){
     const t=o.t;
     if(!t.scenarios?.includes(scn)||!offerActive(t)||!offerAllowed(t)||t.suspendRanking)continue;
     const value=t.scenarioRates?.[scn]??(NUM_RATE.test(t.rate)?parseFloat(t.rate):NaN);
@@ -16798,7 +17124,14 @@ function scenarioOptions(scn){
   return out;
 }
 function categoryResults(cat){
-  if(cat.scenario)return {cat,merchants:[],...splitOptions(scenarioOptions(cat.scenario)),conditional:[],perks:[],drill:(cat.drill||[]).filter(n=>merchantDirectory().has(n))};
+  const memo=merchantCache?.categories;
+  if(memo?.has(cat.label))return memo.get(cat.label);
+  const out=computeCategoryResults(cat);
+  memo?.set(cat.label,out);
+  return out;
+}
+function computeCategoryResults(cat){
+  if(cat.scenario)return {cat,merchants:[],...splitOptions(scenarioOptions(cat.scenario,scopeCards())),conditional:[],perks:[],drill:(cat.drill||[]).filter(n=>merchantDirectory().has(n))};
   const names=cat.merchants([...merchantDirectory().keys()]).filter(n=>merchantDirectory().has(n));
   const options=[],perks=[],hits=new Set();
   for(const n of names){
@@ -16826,12 +17159,84 @@ function rateText(r,mile=activeTab==='mile'){
   if(t.merchantForeignRate!=null&&!r.fromScenario)return '新臺幣 '+t.rate+'%／外幣 '+t.merchantForeignRate+'%';
   return r.value+'%';
 }
+// ---------- 實得回饋試算與海外手續費 ----------
+// 海外手續費假設 1.5%；條款明寫免海外手續費（例如熊本熊 PayPay）者以 0% 計。
+const FX_FEE=1.5;
+const FX_FREE=/免(?:收)?[0-9.]*%?(?:海外|國外)?(?:交易)?(?:手續費|服務費)/;
+const OVERSEAS_CONTEXT=/日本|韓國|美國|海外|國外|外幣|歐洲|旅日|旅韓|旅歐美/;
+function isOverseasContext(name,channel){return !!countryForName(name)||OVERSEAS_CONTEXT.test(String(name||''))||OVERSEAS_CONTEXT.test(String(channel||''));}
+function offerFxFee(t){return FX_FREE.test([t.label,t.condition,t.sub,t.cap].filter(Boolean).join(' '))?0:FX_FEE;}
+// 1 位小數以下的四捨五入（避免 8.5-1.5 出現浮點誤差）
+const round1=x=>Math.round(x*10)/10;
+function roundTwd(x){return Math.abs(x)<10?round1(x):Math.round(x);}
+const fmtTwd=x=>'NT$'+roundTwd(x).toLocaleString('en-US');
+// capSpend 有值：只算到可刷上限；capSpend 為 null：不當作無上限，僅標示「估約（上限未知）」。
+function rewardCalc(r,amount=0,overseas=false){
+  const rate=r.value;if(r.value==null||!Number.isFinite(rate))return null;
+  const fee=overseas?offerFxFee(r.t):0;
+  const out={rate,fee,net:round1(rate-fee),overseas,feeFree:overseas&&fee===0,amount:0};
+  if(amount>0){
+    const capKnown=r.t.capSpend!=null&&Number.isFinite(r.t.capSpend);
+    const capped=capKnown?Math.min(amount,r.t.capSpend):amount;
+    const netValue=(capped*rate-amount*fee)/100;
+    Object.assign(out,{amount,capKnown,capped,
+      gross:capped*rate/100,netValue,
+      earned:roundTwd(capped*rate/100),netEarned:roundTwd(netValue),
+      overflow:capKnown&&amount>r.t.capSpend?amount-r.t.capSpend:0});
+  }
+  return out;
+}
+// 有輸入金額時依「實得（海外為扣手續費後）」排序；海外但未輸入金額時依淨回饋率；平手沿用原排序（可遞移、含卡名）
+function rankByReward(list,amount,overseas,mile=activeTab==='mile'){
+  if(mile||(!amount&&!overseas))return list;
+  const better=merchantBetter(false);
+  const score=r=>{const k=rewardCalc(r,amount,overseas||isOverseasContext(r.merchant,r.channel));return !k?-Infinity:amount>0?k.netValue:k.net;};
+  return list.map(r=>({r,v:score(r)})).sort((a,b)=>(b.v-a.v)||better(a.r,b.r)).map(x=>x.r);
+}
+// 第 1 名超過可刷上限時，找出剩餘金額最划算的第 2 張卡
+function splitSuggestion(main,amount,overseas){
+  const first=main[0];if(!first||!(amount>0))return null;
+  const ovs=r=>overseas||isOverseasContext(r.merchant,r.channel);
+  const k1=rewardCalc(first,amount,ovs(first));
+  if(!k1?.overflow)return null;
+  const overflow=k1.overflow;
+  // Split payments only incur the first card's fee on the amount charged to it.
+  const firstNet=rewardCalc(first,k1.capped,ovs(first)).netValue;
+  let best=null;
+  for(const r of main.slice(1)){
+    if(r.c.id===first.c.id)continue;
+    const k=rewardCalc(r,overflow,ovs(r));if(!k||k.netValue<=0)continue;
+    if(!best||k.netValue>best.k.netValue)best={r,k};
+  }
+  return {first,k1,overflow,second:best?.r||null,k2:best?.k||null,total:best?firstNet+best.k.netValue:firstNet};
+}
+function splitTipHTML(tip){
+  if(!tip)return '';
+  if(!tip.second)return '<p class="split-tip" role="note">💡 超出可刷上限 '+fmtTwd(tip.overflow)+'；超出部分可能只享基本回饋，建議確認條款或改刷其他卡。</p>';
+  const k=tip.k2;
+  const note=!k.capKnown?'（上限未知，僅為估算）':k.overflow?'（只計 '+fmtTwd(k.capped)+'，另有 '+fmtTwd(k.overflow)+' 超出兩卡上限）':'';
+  return '<p class="split-tip" role="note">💡 超出 '+fmtTwd(tip.overflow)+'，剩餘建議改刷 '+escapeText(tip.second.c.name)+'（+'+fmtTwd(k.netValue)+'，合計 '+fmtTwd(tip.total)+'）'+note+'</p>';
+}
+function rewardStrong(r,calc){
+  if(!calc?.overseas)return rateText(r);
+  return (r.t.merchantForeignRate!=null&&!r.fromScenario?rateText(r):'毛 '+r.value+'%')+'｜淨 ≈ '+calc.net.toFixed(1)+'%'+(calc.feeFree?'（免手續費）':'');
+}
+function earnHTML(calc){
+  if(!calc||!(calc.amount>0))return '';
+  const net=calc.overseas?'<span class="m-net">｜淨約 '+fmtTwd(calc.netValue)+(calc.feeFree?'（免手續費）':'（扣 '+FX_FEE+'% 手續費）')+'</span>':'';
+  if(!calc.capKnown)return '<div class="m-earn">估約 '+fmtTwd(calc.gross)+'（上限未知）'+net+'</div>';
+  return '<div class="m-earn">實得約 '+fmtTwd(calc.gross)+(calc.overflow?'（只計可刷上限 '+fmtTwd(calc.capped)+'）':'')+net+'</div>';
+}
+let renderContext={amount:0,overseas:false};
 function merchantItemHTML(r,{index=null,perk=false}={}){
   const id=merchantItems.push(r)-1,t=r.t;
-  const tags=r.tags?.length?'<div class="merchant-tags">'+r.tags.map(x=>'<span class="m-tag '+(SPECIAL_TAG_CLASS[x]||'')+'">'+escapeText(x)+'</span>').join('')+'</div>':'';
+  const overseas=renderContext.overseas||isOverseasContext(r.merchant,r.channel);
+  const calc=!perk&&activeTab!=='mile'?rewardCalc(r,renderContext.amount,overseas):null;
+  const badges=[...(r.tags||[]).map(x=>({text:x,cls:SPECIAL_TAG_CLASS[x]||''})),...offerStateTags(r)];
+  const tags=badges.length?'<div class="merchant-tags">'+badges.map(x=>'<span class="m-tag '+x.cls+'">'+escapeText(x.text)+'</span>').join('')+'</div>':'';
   const context=r.merchant?'<div class="merchant-context">適用：'+escapeText(r.merchant)+'・'+escapeText(channelName(r.channel))+'</div>':'';
   const title=(index!=null?(index+1)+'. ':'')+r.c.name;
-  return '<li class="merchant-item"><h3>'+escapeText(title)+' <strong>'+escapeText(perk?t.rate:rateText(r))+'</strong></h3>'+tags+context+
+  return '<li class="merchant-item"><h3>'+escapeText(title)+' <strong>'+escapeText(perk?t.rate:rewardStrong(r,calc))+'</strong></h3>'+tags+context+earnHTML(calc)+
     '<div>上限：'+escapeText(t.cap||'待確認')+'</div>'+
     '<div>'+escapeText(perk?t.label:(r.s||t.label))+'</div>'+
     (r.qualifier?'<div>'+escapeText(r.qualifier)+'</div>':'')+
@@ -16873,16 +17278,28 @@ function conditionalBlockHTML(list){
 }
 function mainListHTML(list){return list.length?'<ol class="merchant-list">'+list.map((r,i)=>merchantItemHTML(r,{index:i})).join('')+'</ol>':'';}
 function viewHTML(view,heading=''){
-  return (view.main.length?heading:'')+mainListHTML(view.main)+conditionalBlockHTML(view.conditional)+specialBlockHTML(view.special)+perksBlockHTML(view.perks);
+  const {amount,overseas}=renderContext;
+  // Compare all eligible tiers before selecting one result per card.
+  const ranked=rankByReward((amount||overseas)&&activeTab!=='mile'?view.generalOptions||view.main:view.main,amount,overseas);
+  const seen=new Set();
+  const main=ranked.filter(r=>!seen.has(r.c.id)&&seen.add(r.c.id));
+  const conditional=rankByReward(view.conditional||[],amount,overseas);
+  // A category can combine different merchants and payment channels.
+  const tip=activeTab==='mile'||view.category?null:splitSuggestion(ranked,amount,overseas);
+  return (main.length?heading:'')+mainListHTML(main)+splitTipHTML(tip)+conditionalBlockHTML(conditional)+specialBlockHTML(view.special)+perksBlockHTML(view.perks);
 }
+function setStatus(el,text){if(el.textContent!==text)el.textContent=text;}
 function countSummary(view){
   return [view.special.length?'另有'+view.special.length+'項特殊資格／限時／限定用途':'',view.conditional.length?'另有'+view.conditional.length+'項指定條件回饋':'',view.perks.length?'另有'+view.perks.length+'項權益':''].filter(Boolean).join('，');
 }
 function renderMerchantSearch(){withMerchantCache(renderMerchantSearchNow);}
 function renderMerchantSearchNow(){
-  const box=document.getElementById('merchantResults'),status=document.getElementById('merchantStatus');
+  const box=document.getElementById('merchantResults'),statusEl=document.getElementById('merchantStatus');
+  // 狀態列是 aria-live：內容沒變就不重寫，避免重複朗讀
+  const status={set textContent(v){setStatus(statusEl,v);}};
   const channelBox=document.getElementById('merchantChannels');channelBox.innerHTML='';
   merchantItems=[];merchantSuggestions=[];
+  renderContext={amount:merchantAmount,overseas:false};
   if(!merchantQuery.trim()){box.innerHTML='';status.textContent='輸入商家或消費項目查看推薦。';return;}
   const mile=activeTab==='mile',tabNote=mile?'【哩程卡】':'';
   let result=merchantResults(merchantQuery,merchantChannel);
@@ -16890,7 +17307,8 @@ function renderMerchantSearchNow(){
   if(!result.channels.includes(merchantChannel)){
     merchantChannel='direct';merchantChannelPicked=false;result=merchantResults(merchantQuery,merchantChannel);
   }
-  const order=mile?'元／哩越低越優先。':'依回饋率排序（雙幣別採較低比例）。';
+  renderContext={amount:mile?0:merchantAmount,overseas:!mile&&isOverseasContext(result.name||merchantQuery,merchantChannel)};
+  const order=mile?'元／哩越低越優先。':(renderContext.amount>0?'依結帳金額 '+fmtTwd(renderContext.amount)+' 的預估實得回饋排序（只計可刷上限內；上限未知者為估算）'+(renderContext.overseas?'，海外已扣 '+FX_FEE+'% 手續費':'')+'。':renderContext.overseas?'依扣除 '+FX_FEE+'% 海外手續費後的淨回饋排序（免手續費者以 0% 計）。':'依回饋率排序（雙幣別採較低比例）。');
   if(!result.name){
     const cat=merchantCategory(merchantQuery);
     if(cat){renderCategorySearch(cat,result.suggestions,{box,status,tabNote,order});return;}
@@ -16902,15 +17320,17 @@ function renderMerchantSearchNow(){
   // 預設交易方式沒有任何結果、且使用者尚未自行指定時：不先回「0 張」，直接依交易方式分組列出全部有結果的推薦。
   let groups=[];
   if(!view.total&&!merchantChannelPicked){
-    groups=result.channels.map((ch,i)=>({ch,i,view:splitMerchantResult(merchantResults(merchantQuery,ch))})).filter(g=>g.ch!==merchantChannel&&g.view.total);
+    groups=result.channels.map(ch=>({ch,view:splitMerchantResult(merchantResults(merchantQuery,ch))})).filter(g=>g.ch!==merchantChannel&&g.view.total);
   }
   const grouped=groups.length>0;
   if(result.channels.length>1)channelBox.innerHTML=(grouped?'<button type="button" id="channelAll" aria-pressed="true" onclick="chooseAllMerchantChannels()">全部交易方式</button>':'')+
-    result.channels.map((v,i)=>'<button type="button" aria-pressed="'+String(!grouped&&v===merchantChannel)+'" onclick="chooseMerchantChannel('+i+')">'+escapeText(channelName(v))+'</button>').join('');
+    result.channels.map(v=>'<button type="button" data-channel="'+escapeText(v)+'" aria-pressed="'+String(!grouped&&v===merchantChannel)+'" onclick="chooseMerchantChannel(this.dataset.channel)">'+escapeText(channelName(v))+'</button>').join('');
   if(grouped){
     const cardsN=new Set(groups.flatMap(g=>[...g.view.main,...g.view.special,...g.view.conditional,...g.view.perks].map(r=>r.c.id))).size;
     status.textContent=tabNote+result.name+'：「'+channelName(merchantChannel)+'」沒有符合的卡片，已自動依交易方式分組列出 '+groups.length+' 種方式（'+groups.map(g=>channelName(g.ch)).join('、')+'），共 '+cardsN+' 張卡。可點上方交易方式只看單一方式。'+order;
-    box.innerHTML=groups.map(g=>'<section class="merchant-group" aria-label="'+escapeText('交易方式：'+channelName(g.ch))+'"><h3>交易方式：'+escapeText(channelName(g.ch))+' <button type="button" onclick="chooseMerchantChannel('+g.i+')">只看此方式</button></h3>'+viewHTML(g.view)+'</section>').join('');
+    const base=renderContext;
+    box.innerHTML=groups.map(g=>{renderContext={...base,overseas:base.overseas||isOverseasContext(result.name,g.ch)};return '<section class="merchant-group" aria-label="'+escapeText('交易方式：'+channelName(g.ch))+'"><h3>交易方式：'+escapeText(channelName(g.ch))+' <button type="button" data-channel="'+escapeText(g.ch)+'" onclick="chooseMerchantChannel(this.dataset.channel)">只看此方式<span class="sr-only">：'+escapeText(channelName(g.ch))+'</span></button></h3>'+viewHTML(g.view)+'</section>';}).join('');
+    renderContext=base;
     return;
   }
   status.textContent=tabNote+result.name+'：'+view.main.length+'張'+(view.main.length?'':'一般')+'回饋符合'+(countSummary(view)?'，'+countSummary(view):'')+'。'+order;
@@ -16921,7 +17341,7 @@ function renderCategorySearch(cat,suggestions,{box,status,tabNote,order}){
   const res=categoryResults(cat);
   const drill=res.drill.length?res.drill:suggestions.slice(0,8);
   merchantSuggestions=drill;
-  const view={main:res.main,special:res.special,conditional:[],perks:res.perks};
+  const view={generalOptions:res.generalOptions,category:true,main:res.main,special:res.special,conditional:[],perks:res.perks};
   const total=view.main.length+view.special.length+view.perks.length;
   const basis=cat.scenario?'依各卡「'+cat.scenario+'」情境回饋（符合條件時最高），實際適用通路請展開條件確認':'彙整 '+res.merchants.length+' 個'+cat.label+'商家的已確認回饋，每張卡取最高一筆並標示適用商家與交易方式';
   status.textContent=tabNote+'類別查詢「'+cat.label+'」：'+view.main.length+'張'+(view.main.length?'':'一般')+'回饋符合'+(countSummary(view)?'，'+countSummary(view):'')+'。'+order;
@@ -16937,38 +17357,89 @@ function revealReco(){
   if(r.top<barBottom+4||r.bottom>innerHeight)window.scrollBy({top:r.top-barH-8,behavior:'auto'});
 }
 function toggleReco(){recoExpanded=!recoExpanded;renderReco();document.querySelector('.reco-more')?.focus();}
+function toggleRecoSpecial(){recoSpecialOpen=!recoSpecialOpen;renderReco();document.querySelector('.reco-special-toggle')?.focus();}
+// 情境推薦與商家搜尋共用 splitOptions：主排名只放一般消費可取得的優惠；
+// 需理財資格、限定用途（儲值、停車…）、限時活動、新戶專屬收進可展開的「另有 N 項」。
+// 不再於此重建搜尋結果（避免點情境時收合使用者已展開的搜尋條件）。
+const OVERSEAS_SCENARIOS=['旅日','旅韓','旅歐美'];
 function renderReco(){
-  renderMerchantSearch();
   const box = document.getElementById('reco');
   if(activeScenario==="全部"){ box.style.display='none'; box.innerHTML=''; return; }
-  const ranked = tabCards()
-    .filter(c=>visibleCards.has(c.id) && rateActive(c,activeScenario) && c.tags.includes(activeScenario))
-    .sort((a,b)=> bestOffer(b,activeScenario).value-bestOffer(a,activeScenario).value || compareCards(a,b,activeScenario));
-  if(!ranked.length){ box.style.display='none'; box.innerHTML=''; return; }
+  const view=splitOptions(scenarioOptions(activeScenario),false);
+  const overseas=OVERSEAS_SCENARIOS.includes(activeScenario);
+  const ranked=rankByReward(view.main,0,overseas,false),special=view.special;
+  if(!ranked.length&&!special.length){ box.style.display='none'; box.innerHTML=''; return; }
   box.style.display='flex';
-  const pill=(c,i)=>{
-    const offer=bestOffer(c,activeScenario);
-    const special=offerSpecialTags(offer).filter(x=>x!=='限時活動');
-    const meta=[offer.condition||offer.label,offer.kind==='limited'?'限時優惠':'',...special,!offer.checkedAt?'尚待核實':''].filter(Boolean).join(' · ');
+  const pill=(r,i)=>{
+    const offer=r.t,c=r.c,calc=rewardCalc(r,0,overseas);
+    const tags=(r.tags||[]).filter(x=>x!=='限時活動');
+    const meta=[...new Set([r.s?shortPlan(r.s):'',offer.condition||offer.label,offer.kind==='limited'?'限時優惠':'',...tags,...offerStateTags(r).map(x=>x.text),!offer.checkedAt?'尚待核實':''].filter(Boolean))].join(' · ');
     const cap=offer.capSpend;
-    const period=offer.capPeriod;
-    const periodLabel=PERIOD_LABEL[period] || '週期待確認';
-    return`<a class="reco-pill" href="#card-${c.id}" onclick="focusCard('${c.id}')"><span class="reco-medal">${i+1}</span>${c.name}<b>${offer.value}%</b>${cap!=null?`<span class="reco-cap">可刷約${cap.toLocaleString()}（${periodLabel}）</span>`:`<span class="reco-cap">${offer.cap||'上限待確認'}</span>`}${meta?`<span class="reco-meta">${meta}</span>`:''}</a>`;
+    const periodLabel=PERIOD_LABEL[offer.capPeriod] || '週期待確認';
+    const rate=calc?.overseas?`毛 ${r.value}%｜淨 ≈ ${calc.net.toFixed(1)}%${calc.feeFree?'（免手續費）':''}`:`${r.value}%`;
+    return`<a class="reco-pill" href="#card-${c.id}" onclick="focusCard('${c.id}')">${i!=null?`<span class="reco-medal">${i+1}</span>`:''}${c.name}<b>${rate}</b>${cap!=null?`<span class="reco-cap">可刷約${cap.toLocaleString()}（${periodLabel}）</span>`:`<span class="reco-cap">${offer.cap||'上限待確認'}</span>`}${meta?`<span class="reco-meta">${escapeText(plainText(meta))}</span>`:''}</a>`;
   };
   const show = recoExpanded ? ranked : ranked.slice(0,3);
-  box.innerHTML = `<span class="reco-label">${activeScenario} · 符合條件時最高回饋</span>` +
-    show.map(pill).join('') +
-    (ranked.length>3?`<button type="button" class="reco-pill reco-more" aria-expanded="${recoExpanded}" onclick="toggleReco()">${recoExpanded?'收合 ▴':`+${ranked.length-3} 更多 ▾`}</button>`:'');
+  box.innerHTML = `<span class="reco-label">${activeScenario}${ownedFilterOn()?' · 我的卡':''} · 符合條件時最高回饋${overseas?`（淨值已扣 ${FX_FEE}% 海外手續費）`:''}</span>` +
+    show.map((r,i)=>pill(r,i)).join('') +
+    (ranked.length>3?`<button type="button" class="reco-pill reco-more" aria-expanded="${recoExpanded}" onclick="toggleReco()">${recoExpanded?'收合 ▴':`+${ranked.length-3} 更多 ▾`}</button>`:'')+
+    (special.length?`<button type="button" class="reco-pill reco-more reco-special-toggle" aria-expanded="${recoSpecialOpen}" aria-controls="recoSpecial" onclick="toggleRecoSpecial()">${recoSpecialOpen?'收合特殊資格／指定用途 ▴':`另有 ${special.length} 項特殊資格／指定用途 ▾`}</button><span class="reco-special" id="recoSpecial">${recoSpecialOpen?special.map(r=>pill(r,null)).join(''):''}</span>`:'');
 }
 
 renderSelector();
+renderFreshness();
 renderReco();
 renderGrid();
 renderMileStrip();
+renderMerchantSearch();
+
+// 手機「🔍 查卡」浮動按鈕：捲回搜尋區並聚焦輸入框
+function jumpToSearch(){
+  const reduce=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+  document.getElementById('merchantSearch')?.scrollIntoView?.({behavior:reduce?'auto':'smooth',block:'start'});
+  document.getElementById('merchantQuery')?.focus?.({preventScroll:true});
+}
 
 // 瀏覽統計：Abacus（免註冊、免API key）。原用的 CounterAPI v1 已於 2026/07 停用（410），故遷移。
 // /hit/ 會遞增並回傳 {"value":N}；日計數以台灣時間(UTC+8)換日，避免 UTC 造成早上8點才跨日。
+// 以下只在瀏覽器執行（單元測試會在此標記前截斷腳本）。
+
+// 跨午夜自動更新：回到分頁時檢查，並每分鐘輕量檢查一次台灣日期
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='hidden')checkDateRollover();});
+addEventListener('pageshow',checkDateRollover);
+addEventListener('focus',checkDateRollover);
+setInterval(checkDateRollover,60000);
+
+// 離線提示
+function updateOnlineBanner(){
+  const box=document.getElementById('offlineBanner');if(!box)return;
+  const offline=navigator.onLine===false;
+  box.hidden=!offline;
+  box.textContent=offline?'📴 目前離線：顯示本機已快取的資料（最後更新 '+slashDate(dataFreshness().latest)+'），恢復連線後請重新整理以更新。':'';
+}
+addEventListener('online',updateOnlineBanner);
+addEventListener('offline',updateOnlineBanner);
+updateOnlineBanner();
+
+// PWA：離線快取（App Shell stale-while-revalidate；字型 cache-first）
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
+  addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});
+}
+
+// 手機捲過搜尋區後才顯示「🔍 查卡」
 (function(){
+  const fab=document.getElementById('searchFab'),target=document.getElementById('merchantSearch');
+  if(!fab||!target)return;
+  const set=past=>fab.classList.toggle('show',past);
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(([e])=>set(!e.isIntersecting&&e.boundingClientRect.bottom<0)).observe(target);
+  }else{
+    addEventListener('scroll',()=>set(target.getBoundingClientRect().bottom<0),{passive:true});
+  }
+})();
+
+// 瀏覽統計延後到瀏覽器閒置時才送出，不和首屏搶網路
+(window.requestIdleCallback?cb=>requestIdleCallback(cb,{timeout:5000}):cb=>setTimeout(cb,2000))(function(){
   const NS = "nctuwanglin-ccg";
   const base = `https://abacus.jasoncameron.dev/hit/${NS}`;
   const today = new Date(Date.now()+8*3600*1000).toISOString().slice(0,10).replace(/-/g,"");
@@ -16985,7 +17456,7 @@ renderMileStrip();
     if(t) parts.push(`<span>累計瀏覽 <b>${t}</b></span>`);
     el.innerHTML = parts.join('');
   }).catch(()=>{ el.textContent = ""; });
-})();
+});
 </script>
 </body>
 </html>

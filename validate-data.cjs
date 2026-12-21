@@ -5,8 +5,14 @@ function readData(file=process.env.DASHBOARD_FILE||defaultFile){
   const html=fs.readFileSync(file,'utf8');
   return {cards:JSON.parse(html.match(/const cards =\s*(\[[\s\S]*?\n\]);/)[1]),scenarios:JSON.parse(html.match(/const scenarios = (\[[^\n]+\]);/)[1])};
 }
-function validateData({cards,scenarios}){
+// 台灣日期（YYYY-MM-DD）與日期加減，供「到期叢集」等時間相關的 warning 使用
+const taipeiDate=now=>new Date(now+8*3600000).toISOString().slice(0,10);
+const addDays=(d,n)=>new Date(Date.parse(d+'T00:00:00Z')+n*86400000).toISOString().slice(0,10);
+const CLUSTER_DAYS=14,CLUSTER_RATIO=0.5;
+function validateData({cards,scenarios},{now=Date.now()}={}){
   const errors=[],warnings=[],ids=new Set();
+  const today=taipeiDate(now),horizon=addDays(today,CLUSTER_DAYS);
+  let liveTiers=0;const soonTiers=[];
   const periods=new Set(['month','statement','quarter','year','campaign','day','membership','benefitYear','postingMonth','reportingMonth','paymentMonth']);
   const date=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&Number.isFinite(Date.parse(v))&&new Date(v).toISOString().slice(0,10)===v;
   const url=v=>{try{return new URL(v).protocol==='https:';}catch{return false;}};
@@ -23,6 +29,18 @@ function validateData({cards,scenarios}){
     if(!Array.isArray(c.tags)||c.tags.some(s=>!allowed.has(s)))fail('tags 情境無效');
     const offers=[...(c.tiers||[]),...(c.schemes||[]).flatMap(s=>(s.tiers||[]).map(t=>({...t,source:t.source||s.source})))];
     if(!offers.length)fail('缺少優惠層');
+    // 以下為第二波新增檢查，一律只發 WARN（不改變 0 errors 契約）
+    for(const s of c.schemes||[])if(s.end!=null&&!date(s.end))warnings.push(`${c.id}/${s.name||'未命名方案'}：方案層 end 日期格式無效（${s.end}），推薦與卡面無法判斷到期`);
+    const tierEnds=[...(c.tiers||[]).map(t=>t.end),...(c.schemes||[]).flatMap(s=>(s.tiers||[]).map(t=>t.end||(date(s.end)?s.end:null)))];
+    const validEnds=tierEnds.filter(date);
+    const maxEnd=validEnds.length?validEnds.reduce((a,b)=>a>b?a:b):null;
+    if(date(c.end)&&maxEnd&&c.end<maxEnd)warnings.push(`${c.id}：卡片 end（${c.end}）早於優惠層最晚 end（${maxEnd}），到期後卡面會顯示「已到期」但仍有有效優惠，請確認卡片權益期間`);
+    for(const e of tierEnds){
+      if(e!=null&&!date(e))continue;
+      if(e&&e<today)continue;
+      liveTiers++;
+      if(e&&e<=horizon)soonTiers.push(c.id);
+    }
     for(const t of offers){
       const error=m=>fail(`${t.label||'未命名優惠'}：${m}`);
       const warn=m=>warnings.push(`${c.id}/${t.label}：${m}`);
@@ -84,9 +102,12 @@ function validateData({cards,scenarios}){
       for(const [s,v] of Object.entries(t.scenarioRates||{}))if(!(t.scenarios||[]).includes(s)||!Number.isFinite(v)||v<=0)error('scenarioRates 情境或數值無效');
     }
   }
+  if(liveTiers&&soonTiers.length/liveTiers>=CLUSTER_RATIO){
+    warnings.push(`資料集：${soonTiers.length}/${liveTiers} 個未到期優惠層（${Math.round(soonTiers.length/liveTiers*100)}%）將在 ${CLUSTER_DAYS} 天內（${today}～${horizon}）同時到期，涉及 ${new Set(soonTiers).size} 張卡；請排程查證下一期權益（不可直接延長 end）`);
+  }
   return {errors,warnings};
 }
-module.exports={readData,validateData};
+module.exports={readData,validateData,CLUSTER_DAYS,CLUSTER_RATIO};
 if(require.main===module){
   const result=validateData(readData(process.argv[2]));
   for(const e of result.errors)console.error(`ERROR ${e}`);
