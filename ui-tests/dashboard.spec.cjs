@@ -603,3 +603,34 @@ test.describe('service worker',()=>{
     expect(errors).toEqual([]);
   });
 });
+
+for(const width of [390,1280])test('Japan 50000 uses published limits at '+width,async({page})=>{
+  await page.setViewportSize({width,height:844});
+  await page.goto('/');
+  await page.locator('#merchantQuery').fill('日本');
+  await page.locator('#merchantAmount').fill('50000');
+  const rows=page.locator('#merchantResults ol > li');
+  await expect(rows.first()).toContainText('玉山 Unicard');
+  await expect(rows.first()).toContainText('淨約 NT$1,500');
+  const dbs=rows.filter({hasText:'星展 傳說對決'});
+  await expect(dbs).toContainText('實得約 NT$625');
+  await expect(dbs).not.toContainText(/NT\$2,500|上限未知/);
+  const j=rows.filter({hasText:'富邦 J'});
+  await expect(j).toContainText('卡片標示無上限');
+  await expect(j).not.toContainText('上限未知');
+});
+
+test('card registration controls follow subtitle requirements and exemptions',async({page})=>{
+  await page.goto('/');
+  for(const [id,label] of [['pi','Pi 拍錢包合作通路'],['linebank','Uber Eats／foodpanda外送活動'],['costco','世界卡高鐵']]){
+    const row=page.locator('#card-'+id+' :is(.ctier,.tiers > .tier)').filter({hasText:label}).first();
+    const section=row.locator('xpath=ancestor::details[1]');
+    if(await section.count())await section.locator('summary').first().click();
+    await expect(row.locator('.reg')).toBeVisible();
+    await expect(row.locator('.reg')).toHaveText('需登錄');
+    await expect(row.getByRole('checkbox',{name:/已登錄／領券/})).toBeVisible();
+  }
+  const exempt=page.locator('#card-kumamon :is(.ctier,.tiers > .tier)').filter({hasText:/三越伊勢丹|大丸福岡/});
+  expect(await exempt.count()).toBeGreaterThan(0);
+  await expect(exempt.locator('.reg,.reg-check')).toHaveCount(0);
+});

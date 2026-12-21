@@ -460,6 +460,7 @@
   .scheme-always{flex-basis:100%;font-size:12px;color:var(--muted)}
   .plan-on{display:inline-block;margin-left:6px;font-size:12px;font-weight:700;letter-spacing:0;text-transform:none;background:var(--gain);color:#fff;border-radius:4px;padding:0 5px;font-family:"Noto Sans TC",sans-serif}
   .reg-check{display:inline-flex;align-items:center;gap:6px;min-height:32px;margin-top:2px;font-size:12px;font-weight:600;color:var(--muted);cursor:pointer}
+  .reg-check input:checked + .reg{display:none}
   .reg-check input{width:17px;height:17px;accent-color:var(--gain)}
   .reco-special{display:contents}
   .search-fab{display:none}
@@ -16326,7 +16327,7 @@ let activeSchemes={};
   }
 })();
 let registeredOffers=new Set((Array.isArray(readStore(REG_KEY))?readStore(REG_KEY):[]).filter(k=>typeof k==='string'&&k.length<200));
-const needsRegistration=t=>/登錄|領券/.test([t.label,t.condition].filter(Boolean).join(' ').replace(/(?:免|無須|無需|不用|不需)(?:事先)?(?:登錄|領券)/g,''));
+const needsRegistration=t=>/登錄|領券/.test([t.label,t.condition,t.sub].filter(Boolean).join(' ').replace(/(?:免|無須|無需|不用|不需)(?:事先)?(?:登錄|領券)/g,''));
 function saveOwned(){writeStore(OWNED_KEY,[...ownedCards]);}
 function saveSchemes(){writeStore(SCHEMES_KEY,activeSchemes);}
 function saveRegistered(){writeStore(REG_KEY,[...registeredOffers]);}
@@ -16640,7 +16641,7 @@ function renderCompactTier(t,stale,scheme,cardUrl,key){
 // 需登錄／領券的層：本機記錄「已登錄」（ccg-registered），搜尋與推薦據此顯示徽章
 function regCheckHTML(t,key){
   if(!key||!needsRegistration(t))return '';
-  return `<label class="reg-check"><input type="checkbox" data-reg-key="${escapeText(key)}"${registeredOffers.has(key)?' checked':''} onchange="toggleRegistered(this.dataset.regKey,this.checked)">已登錄／領券<span class="sr-only">：${escapeText(t.label)}</span></label>`;
+  return `<label class="reg-check"><input type="checkbox" data-reg-key="${escapeText(key)}"${registeredOffers.has(key)?' checked':''} onchange="toggleRegistered(this.dataset.regKey,this.checked)"><span class="m-tag reg" aria-hidden="true">需登錄</span>已登錄／領券<span class="sr-only">：${escapeText(t.label)}</span></label>`;
 }
 function planMark(key,scheme){
   const id=String(key||'').split(':')[0];
@@ -16976,7 +16977,7 @@ function computeMerchantResults(query,channel){
       const rate=scenario?t.scenarioRates?.[scenario]:parseFloat(t.rate);
       const value=hasCurrency&&!scenario?Math.min(rate,t.merchantForeignRate):rate;
       if(!Number.isFinite(value)||value<=0)continue;
-      candidates.push({c,t,s:o.s,key:o.key,value,qualifier});
+      candidates.push({c,t,s:o.s,key:o.key,value,qualifier,market:name});
       }
     }
     candidates.sort((a,b)=>(mile?a.value-b.value:b.value-a.value)||compareCaps({cap:a.t.capSpend,period:a.t.capPeriod},{cap:b.t.capSpend,period:b.t.capPeriod}));
@@ -17170,19 +17171,40 @@ function offerFxFee(t){return FX_FREE.test([t.label,t.condition,t.sub,t.cap].fil
 const round1=x=>Math.round(x*10)/10;
 function roundTwd(x){return Math.abs(x)<10?round1(x):Math.round(x);}
 const fmtTwd=x=>'NT$'+roundTwd(x).toLocaleString('en-US');
-// capSpend 有值：只算到可刷上限；capSpend 為 null：不當作無上限，僅標示「估約（上限未知）」。
+// 只採用「可刷」引出的消費額。區間取下限，地區不明時取最小值。
+function spendCapFromCopy(t,ctx=''){
+  if(t.capSpend!=null)return null;
+  if(!t.cap?.includes('可刷'))return null;
+  // 目前可查詢的三個國家皆在歐洲以外。其他未指明地區的海外交易取較低上限。
+  const nonEurope=COUNTRY_NAMES.some(name=>ctx.includes(name))||ctx.includes('非歐洲');
+  const europe=ctx.replaceAll('非歐洲','').includes('歐洲');
+  const region=nonEurope===europe?null:nonEurope?'非歐洲':'歐洲';
+  const caps=[];
+  for(const part of (t.cap||'').split(/[，；。]/)){
+    const area=part.match(/非歐洲|歐洲/)?.[0];
+    for(const m of part.matchAll(/可刷\s*約?\s*(\d+(?:,\d{3})*)/g)){
+      caps.push({area,value:Number(m[1].replaceAll(',',''))});
+    }
+  }
+  if(!caps.length)return null;
+  const matches=caps.filter(c=>c.area===region);
+  return Math.min(...(matches.length?matches:caps).map(c=>c.value));
+}
 function rewardCalc(r,amount=0,overseas=false){
   const rate=r.value;if(r.value==null||!Number.isFinite(rate))return null;
   const fee=overseas?offerFxFee(r.t):0;
   const out={rate,fee,net:round1(rate-fee),overseas,feeFree:overseas&&fee===0,amount:0};
   if(amount>0){
-    const capKnown=r.t.capSpend!=null&&Number.isFinite(r.t.capSpend);
-    const capped=capKnown?Math.min(amount,r.t.capSpend):amount;
+    const copyCap=spendCapFromCopy(r.t,r.market||r.merchant);
+    const limit=r.t.capSpend??copyCap;
+    const unlimited=limit==null&&/^(?:無上限|.*回饋無上限)/.test((r.t.cap||'').trim());
+    const capKnown=Number.isFinite(limit)||unlimited;
+    const capped=Number.isFinite(limit)?Math.min(amount,limit):amount;
     const netValue=(capped*rate-amount*fee)/100;
-    Object.assign(out,{amount,capKnown,capped,
+    Object.assign(out,{amount,capKnown,capped,copyCap,unlimited,
       gross:capped*rate/100,netValue,
       earned:roundTwd(capped*rate/100),netEarned:roundTwd(netValue),
-      overflow:capKnown&&amount>r.t.capSpend?amount-r.t.capSpend:0});
+      overflow:amount-capped});
   }
   return out;
 }
@@ -17225,7 +17247,8 @@ function earnHTML(calc){
   if(!calc||!(calc.amount>0))return '';
   const net=calc.overseas?'<span class="m-net">｜淨約 '+fmtTwd(calc.netValue)+(calc.feeFree?'（免手續費）':'（扣 '+FX_FEE+'% 手續費）')+'</span>':'';
   if(!calc.capKnown)return '<div class="m-earn">估約 '+fmtTwd(calc.gross)+'（上限未知）'+net+'</div>';
-  return '<div class="m-earn">實得約 '+fmtTwd(calc.gross)+(calc.overflow?'（只計可刷上限 '+fmtTwd(calc.capped)+'）':'')+net+'</div>';
+  const source=calc.unlimited?'（卡片標示無上限）':calc.copyCap!=null?'（依卡片標示可刷 '+calc.copyCap.toLocaleString('en-US')+' 計算）':'';
+  return '<div class="m-earn">實得約 '+fmtTwd(calc.gross)+source+(calc.overflow?'（只計可刷上限 '+fmtTwd(calc.capped)+'）':'')+net+'</div>';
 }
 let renderContext={amount:0,overseas:false};
 function merchantItemHTML(r,{index=null,perk=false}={}){

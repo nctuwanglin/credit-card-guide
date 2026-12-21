@@ -811,3 +811,56 @@ test('FX fees apply to actual charges and split estimates disclose second-card l
   assert.match(b.run('splitTipHTML(splitSuggestion(pair,10000,true))'),/NT\$2,000 超出兩卡上限/);
   assert.match(b.run('pair[1].t.capSpend=null;splitTipHTML(splitSuggestion(pair,10000,true))'),/上限未知/);
 });
+
+test('published spend limits distinguish regions, ranges and reward amounts',()=>{
+  const b=boot();
+  const cap=(id,ctx)=>b.run(`spendCapFromCopy(cards.find(c=>c.id==='${id}').tiers.find(t=>t.capSpend==null&&/可刷/.test(t.cap)),'${ctx}')`);
+  for(const country of ['日本','韓國','美國'])assert.equal(cap('dbs-aov',country),12500);
+  for(const ctx of ['歐洲','海外','日本／歐洲'])assert.equal(cap('dbs-aov',ctx),10000);
+  assert.equal(cap('dbs-eco',''),5556);
+  assert.equal(cap('pi',''),6000);
+  assert.equal(b.run("spendCapFromCopy({cap:'上限500點，單筆滿2,000，門檻300元，上限200元'})"),null);
+  assert.equal(b.run("rewardCalc({value:5,t:{capSpend:8000,cap:'可刷約6,000'}},10000).capped"),8000);
+});
+
+test('Japan 50000 ranks Unicard first and applies the non-European limit',()=>{
+  const b=boot(undefined,'2026-12-21T12:00:00+08:00');
+  b.run("const rankedJP=rankByReward(splitOptions(merchantResults('日本').options).generalOptions,50000,true)");
+  assert.equal(b.run('rankedJP[0].c.id'),'unicard');
+  const k=b.run("rewardCalc(rankedJP.find(r=>r.c.id==='dbs-aov'),50000,true)");
+  assert.equal(k.earned,625);
+  assert.equal(k.overflow,37500);
+  assert.equal(k.netEarned,-125);
+});
+
+test('unlimited copy is distinct from missing or negated limits',()=>{
+  const b=boot();
+  for(const cap of ['無上限','無上限（一般消費）','海外回饋無上限']){
+    const html=b.run(`earnHTML(rewardCalc({value:3,t:{cap:'${cap}'}},50000))`);
+    assert.match(html,/卡片標示無上限/);
+    assert.doesNotMatch(html,/上限未知/);
+  }
+  const tip=b.run("splitTipHTML(splitSuggestion([{c:{id:'a'},value:5,t:{cap:'可刷約6,000–7,500'}},{c:{id:'b',name:'B'},value:2,t:{cap:'無上限'}}],10000,false))");
+  assert.match(tip,/超出 NT\$4,000/);
+  assert.doesNotMatch(tip,/上限未知/);
+  assert.match(b.run("earnHTML(rewardCalc({value:3,t:{cap:'信用額度（非無上限）'}},50000))"),/上限未知/);
+});
+
+test('registration in subtitles includes all twelve offers and respects exemptions',()=>{
+  const b=boot();
+  const offers={
+    pi:['Pi 拍錢包合作通路一般消費','保費'],
+    linebank:['Uber Eats／foodpanda外送活動'],
+    mcard:['指定國家實體超額消費加碼'],
+    jihe:['指定國家實體超額消費加碼','日本三大交通卡儲值'],
+    costco:['世界卡高鐵／臺鐵最高回饋','鈦商／鈦金卡高鐵／臺鐵最高回饋'],
+    'fubon-j':['日本三大交通卡 Apple Pay 儲值','網路投保','亞洲精選實體滿6,000元','Q4新戶首刷禮・25吋行李箱']
+  };
+  for(const [id,labels] of Object.entries(offers))for(const label of labels)
+    assert.equal(b.run(`needsRegistration(cards.find(c=>c.id==='${id}').tiers.find(t=>t.label==='${label}'))`),true,id+label);
+  for(const prefix of ['日本三越伊勢丹','大丸福岡'])
+    assert.equal(b.run(`needsRegistration(cards.find(c=>c.id==='kumamon').tiers.find(t=>t.label.startsWith('${prefix}')))`),false);
+  assert.equal(b.run("needsRegistration(cards.find(c=>c.id==='cathay-eva').tiers.find(t=>t.sub?.includes('2026免登錄')))"),false);
+  assert.equal(b.run("needsRegistration({condition:'免切換免登錄'})"),false);
+  assert.equal(b.run("needsRegistration({sub:'免登錄，需領券'})"),true);
+});
