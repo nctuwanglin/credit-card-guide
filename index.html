@@ -38,7 +38,7 @@
     -webkit-font-smoothing:antialiased;
     padding-bottom:60px;
   }
-  .wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+  .wrap{max-width:912px;margin:0 auto;padding:0 16px}
 
   /* ---------- HERO (minimal) ---------- */
   header.hero{
@@ -69,13 +69,9 @@
   .tab:hover{border-color:var(--ink);color:var(--ink)}
   .tab.active{background:var(--ink);color:#fff;border-color:var(--ink)}
 
-  /* ---------- CARD MULTI-SELECTOR ---------- */
-  .selector{
-    background:var(--surface);
-    border:1px solid var(--line);border-radius:14px;
-    padding:14px 16px;margin:18px 0 6px;
-    box-shadow:var(--shadow);
-  }
+  /* ---------- 我的卡（搜尋列右側按鈕展開） ---------- */
+  .selector{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-top:8px;box-shadow:var(--shadow)}
+  .selector.collapsed{display:none}
   .sel-grid{display:flex;flex-wrap:wrap;gap:6px}
 
   /* ---------- SCENARIO FILTER ---------- */
@@ -103,13 +99,9 @@
 
   .expire{display:inline-block;font-size:12px;font-weight:700;border-radius:5px;padding:2px 8px;line-height:1.4;background:#4b5263;color:#fff}
 
-  /* ---------- SELECTOR COLLAPSE (mobile) ---------- */
-  .sel-toggle{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:44px;cursor:pointer;font-size:14px;font-weight:700;color:var(--ink);background:transparent;border:0;padding:0;text-align:left}
+  .sel-toggle{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;min-height:48px;padding:0 16px;cursor:pointer;font:inherit;font-size:14px;font-weight:700;color:var(--ink);background:#fff;border:1px solid var(--field-line);border-radius:999px;white-space:nowrap}
+  .sel-toggle b{color:var(--gain)}
   .sel-toggle .sel-toggle-meta{font-size:12px;font-weight:600;color:var(--muted)}
-  .selector{padding:6px 16px}
-  .sel-body{padding:6px 0 10px;border-top:1px solid var(--line)}
-  .selector.collapsed .sel-body{display:none}
-
 
   /* ---------- CHIP SCROLL FADE ---------- */
   .chip-scroll{position:relative}
@@ -206,12 +198,23 @@
   .skip-link:focus{top:8px}
   /* 摘要＋展開：卡面預設只列重點優惠，其餘收進原生 details */
   .ctiers{display:flex;flex-direction:column;gap:10px}
-  .merchant-search{margin:16px 0;padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--paper,#fff)}
-  .merchant-search h2{margin:0 0 10px;font-size:17px}
-  .merchant-search{border-top:3px solid var(--gain)}
+  /* 搜尋：平時只有一列（搜尋框＋我的卡），有查詢才展開結果區 */
+  .merchant-search{--field-line:#8296a9}
+  .vh{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  .search-row{display:flex;align-items:center;gap:8px}
+  .search-box{position:relative;flex:1 1 auto;min-width:0}
+  #merchantQuery{width:100%;min-height:48px;padding:8px 48px 8px 44px;border:1px solid var(--field-line);border-radius:999px;color:var(--ink);font:inherit;font-size:16px;text-overflow:ellipsis;-webkit-appearance:none;appearance:none;
+    background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%2354677a' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='8' cy='8' r='6'/%3E%3Cpath d='m13 13 4 4'/%3E%3C/svg%3E") no-repeat 16px center}
+  #merchantQuery:placeholder-shown{padding-right:14px}
+  #merchantQuery::-webkit-search-cancel-button{display:none}
+  .merchant-search .search-clear{position:absolute;top:2px;right:4px;width:44px;min-height:44px;padding:0;border:0;border-radius:999px;background:transparent;color:var(--muted);font-size:15px;cursor:pointer}
+  .search-clear[hidden]{display:none}
+  .search-out{margin-top:10px;padding:14px 16px 8px;border:1px solid var(--line);border-radius:14px;background:#fff}
+  .search-out[hidden]{display:none}
+  #merchantAmount{width:100%;max-width:260px;min-height:44px;padding:8px 12px;border:1px solid var(--field-line);border-radius:8px;background:#fff;color:var(--ink);font:inherit;font-size:16px}
+  #merchantAmount[hidden]{display:none}
   .merchant-fields{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
-  .merchant-fields label{display:flex;flex-direction:column;gap:5px;font-size:13px;flex:1;min-width:150px}
-  .merchant-fields input,.merchant-fields select,.merchant-search button{min-height:44px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);padding:8px;font:inherit;max-width:100%}
+  .merchant-fields button,.search-out button,.owned-scope button{min-height:44px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);padding:8px;font:inherit;max-width:100%}
   .merchant-hint,.merchant-status{font-size:12px;line-height:1.7;color:var(--muted);margin:8px 0}
   .merchant-status:empty{display:none}
   .merchant-search #merchantChannels button{font-size:13px}
@@ -261,7 +264,7 @@
   .offer-controls label{display:flex;align-items:center;gap:6px;min-height:32px;cursor:pointer}
   .offer-controls input{width:17px;height:17px;accent-color:var(--gain)}
   .result-status{font-size:12px;color:var(--muted);margin-top:14px}
-  @media(max-width:680px){.own-pill,.chip,.sel-toggle{min-height:44px}.card-toggle{gap:10px;padding:10px 12px}.card-body{padding:4px 12px 14px}.todo-list{padding:0 12px 8px 26px}.rate{flex-basis:68px;font-size:18px}.pts{max-width:100%;flex-wrap:wrap}}
+  @media(max-width:680px){.own-pill,.chip{min-height:44px}.card-toggle{gap:10px;padding:10px 12px}.card-body{padding:4px 12px 14px}.todo-list{padding:0 12px 8px 26px}.rate{flex-basis:68px;font-size:18px}.pts{max-width:100%;flex-wrap:wrap}}
   /* ---------- 第一波：頁首到期膠囊、搜尋優先、就地展開 ---------- */
   .hero-inner{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 18px}
   .hero-inner .asof{flex-basis:100%;margin-top:0}
@@ -271,7 +274,6 @@
   .todo-pill:hover{background:rgba(255,255,255,.1)}
   .todo-pill[aria-pressed="true"]{background:#b91c1c;border-color:#ffffff}
   .asof-mobile{display:none}
-  #merchantQuery{font-size:16px}
   .merchant-search{margin:12px 0}
   .meta-fold{border-top:1px dashed var(--line);font-size:12px;color:var(--muted)}
   .meta-fold>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--muted);list-style:none}
@@ -310,10 +312,8 @@
     .todo-pill{font-size:12px;padding:0 10px}
     .tabs{margin-top:8px}
     .tab{padding:10px 16px;min-height:44px}
-    .merchant-search{margin:8px 0;padding:12px}
-    .merchant-search h2{font-size:16px;margin-bottom:6px}
-    .merchant-fields .mf-label{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-    .merchant-fields label{gap:0}
+    .merchant-search{margin:10px 0}
+    #merchantAmount{max-width:none}
   }
   @media(max-width:380px){
     h1{font-size:15px}
@@ -327,11 +327,9 @@
   .freshness-banner b{color:#5c3d00}
   .offline-banner{background:#e8eef5;border:1px solid #9fb3c8;color:#16324f}
   .freshness-banner[hidden],.offline-banner[hidden]{display:none}
-  .merchant-fields label.mf-query{flex:3 1 220px}
-  .merchant-fields label.mf-amount{flex:1 1 130px;min-width:120px;max-width:220px}
-  #merchantAmount{font-size:16px;width:100%}
   .owned-scope{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}
   .owned-scope[hidden]{display:none}
+  .owned-scope button{font-size:13px}
   .owned-scope button[aria-pressed="true"],#merchantChannels button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
   .m-earn{display:block;font-size:12px;font-weight:600}
   .split-tip{margin:10px 0 0;padding:10px 12px;border-radius:10px;border:1px solid #9fd8cc;background:#effaf7;font-size:13px;line-height:1.6;color:var(--ink);overflow-wrap:anywhere}
@@ -353,10 +351,6 @@
   .search-fab{display:none}
   @media(max-width:768px){
     .search-fab.show{display:inline-flex;align-items:center;justify-content:center;gap:6px;position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;min-height:48px;min-width:48px;padding:0 18px;border-radius:999px;border:2px solid #ffffff;background:#16324f;color:#ffffff;font-size:15px;font-weight:700;box-shadow:0 6px 18px rgba(22,50,79,.35);cursor:pointer}
-  }
-  @media(max-width:680px){
-    .merchant-fields label.mf-query{flex:1 1 100%}
-    .merchant-fields label.mf-amount{flex:1 1 120px;max-width:none}
   }
   @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
@@ -386,27 +380,15 @@
 </div>
 <div class="wrap" id="searchTools">
   <section class="merchant-search" id="merchantSearch" aria-labelledby="merchantHeading">
-    <h2 id="merchantHeading">商家搜尋・該刷哪張？</h2>
-    <div class="merchant-fields">
-      <label for="merchantQuery" class="mf-query"><span class="mf-label" id="merchantQueryLabel">商家或消費項目</span>
-        <input id="merchantQuery" type="search" placeholder="例如：7-11、LINE Pay、網購、日本" maxlength="80" enterkeyhint="search" autocomplete="off" aria-describedby="merchantHint" oninput="queueMerchantQuery(this.value)" oncompositionend="setMerchantQuery(this.value)" onchange="setMerchantQuery(this.value)" onsearch="setMerchantQuery(this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();setMerchantQuery(this.value)}">
-      </label>
-      <label for="merchantAmount" class="mf-amount"><span class="mf-label">結帳金額（選填，NT$）</span>
-        <input id="merchantAmount" type="text" inputmode="numeric" placeholder="金額 NT$（選填）" maxlength="12" enterkeyhint="done" autocomplete="off" aria-describedby="merchantHint" oninput="queueMerchantAmount(this.value)" onchange="setMerchantAmount(this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();setMerchantAmount(this.value)}">
-      </label>
-      <button type="button" id="merchantClear" onclick="clearMerchantSearch()" hidden>清除搜尋</button>
+    <h2 id="merchantHeading" class="vh">商家搜尋・該刷哪張？</h2>
+    <div class="search-row">
+      <div class="search-box">
+        <input id="merchantQuery" type="search" placeholder="搜尋商家，如 7-11、日本" aria-label="商家或消費項目" maxlength="80" enterkeyhint="search" autocomplete="off" aria-describedby="merchantHint" oninput="queueMerchantQuery(this.value)" oncompositionend="setMerchantQuery(this.value)" onchange="setMerchantQuery(this.value)" onsearch="setMerchantQuery(this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();setMerchantQuery(this.value)}">
+        <button type="button" id="merchantClear" class="search-clear" aria-label="清除搜尋" onclick="clearMerchantSearch()" hidden>✕</button>
+      </div>
+      <button type="button" class="sel-toggle" id="selToggle" aria-controls="filterPanel" aria-expanded="false" onclick="toggleSelector()">我的卡</button>
     </div>
-    <div id="ownedScope" class="owned-scope" role="group" aria-label="卡片範圍" hidden></div>
-    <div id="merchantChannels" class="merchant-fields" role="group" aria-label="交易方式"></div>
-    <p class="merchant-status" id="merchantStatus" role="status" aria-live="polite" aria-atomic="true"></p>
-    <div id="merchantResults"></div>
-    <p class="merchant-hint" id="merchantHint" hidden>點一下卡片看完整條件。分期付款不適用。</p>
-  </section>
-</div>
-<div class="wrap">
-  <div class="selector" id="filterPanel">
-    <button type="button" class="sel-toggle" id="selToggle" aria-controls="filterPanelBody" aria-expanded="false" onclick="toggleSelector()">我的卡</button>
-    <div class="sel-body" id="filterPanelBody">
+    <div class="selector collapsed" id="filterPanel">
       <p class="own-hint" id="ownHint">點選你有的卡，搜尋和卡片就只顯示這些。只存在這台裝置。</p>
       <div class="sel-grid" id="ownGrid" role="group" aria-label="我的卡"></div>
       <div class="offer-controls" role="group" aria-label="優惠顯示設定">
@@ -414,7 +396,15 @@
         <label><input type="checkbox" checked onchange="excludeNew=this.checked;refreshOffers()">排除新戶／新卡專屬</label>
       </div>
     </div>
-  </div>
+    <div id="ownedScope" class="owned-scope" role="group" aria-label="卡片範圍" hidden></div>
+    <div class="search-out" id="searchOut" hidden>
+      <input id="merchantAmount" type="text" inputmode="numeric" placeholder="結帳金額 NT$（選填）" aria-label="結帳金額（選填，NT$）" maxlength="12" enterkeyhint="done" autocomplete="off" aria-describedby="merchantHint" oninput="queueMerchantAmount(this.value)" onchange="setMerchantAmount(this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();setMerchantAmount(this.value)}">
+      <div id="merchantChannels" class="merchant-fields" role="group" aria-label="交易方式"></div>
+      <p class="merchant-status" id="merchantStatus" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div id="merchantResults"></div>
+      <p class="merchant-hint" id="merchantHint" hidden>點一下卡片看完整條件。分期付款不適用。</p>
+    </div>
+  </section>
 </div>
 
 <div class="filter">
@@ -18097,7 +18087,9 @@ let selCollapsed=true;
 function toggleSelector(){selCollapsed=!selCollapsed;updateSelectorUI();}
 function updateSelectorUI(){
   document.querySelector('.selector').classList.toggle('collapsed',selCollapsed);
-  document.getElementById('selToggle').innerHTML=`<span>${ownedCards.size?`我的卡（${ownedCards.size} 張）`:'選出我的卡'}</span><span class="sel-toggle-meta" aria-hidden="true">${selCollapsed?'▾':'▴'}</span>`;
+  const toggle=document.getElementById('selToggle'),n=ownedCards.size;
+  toggle.innerHTML=`<span>我的卡${n?` <b>${n}</b>`:''}</span><span class="sel-toggle-meta" aria-hidden="true">${selCollapsed?'▾':'▴'}</span>`;
+  toggle.setAttribute('aria-label',n?`我的卡（${n} 張）`:'選出我的卡');
   document.getElementById('selToggle').setAttribute('aria-expanded',String(!selCollapsed));
 }
 
@@ -18138,8 +18130,8 @@ function switchTab(tab){
   // 搜尋字保留，但交易方式依分頁重新判定，並在輸入框明確標示目前搜尋的是哪一類卡
   merchantChannel=defaultMerchantChannel(merchantQuery);merchantChannelPicked=false;
   const input=document.getElementById('merchantQuery');
-  input.placeholder=tab==='mile'?'搜尋哩程卡適用商家／消費，例如：Agoda、國外一般消費':'例如：7-11、LINE Pay、網購、日本';
-  document.getElementById('merchantQueryLabel').textContent=tab==='mile'?'哩程卡適用商家或消費項目':'商家或消費項目';
+  input.placeholder=tab==='mile'?'搜尋哩程，如 國外、Agoda':'搜尋商家，如 7-11、日本';
+  input.setAttribute('aria-label',tab==='mile'?'哩程卡適用商家或消費項目':'商家或消費項目');
   renderSelector();
   renderGrid();
   renderMerchantSearch();
@@ -19003,9 +18995,12 @@ function renderMerchantSearchNow(){
   const status={set textContent(v){setStatus(statusEl,v);}};
   const channelBox=document.getElementById('merchantChannels');channelBox.innerHTML='';
   const hint=document.getElementById('merchantHint');hint.hidden=true;
-  document.getElementById('merchantClear').hidden=!merchantQuery&&!merchantAmount;
+  const idle=!merchantQuery.trim();
+  document.getElementById('merchantClear').hidden=idle;
+  document.getElementById('searchOut').hidden=idle;
+  document.getElementById('merchantAmount').hidden=activeTab==='mile'; // 哩程不換算金額
   merchantItems=[];merchantSuggestions=[];
-  if(!merchantQuery.trim()){box.innerHTML='';status.textContent='';return;}
+  if(idle){box.innerHTML='';status.textContent='';return;}
   const mile=activeTab==='mile',amount=mile?0:merchantAmount;
   let result=merchantResults(merchantQuery,merchantChannel);
   // Selection/tab/filter changes can remove the previously chosen channel.

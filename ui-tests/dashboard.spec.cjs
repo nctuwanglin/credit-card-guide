@@ -215,12 +215,12 @@ test('CSS zoom 200 percent: both tabs, hidden audit records and no clipping',asy
 });
 test('sequential Tab and Shift Tab reach selectors, scenarios and settings',async({page})=>{
   await ownCards(page,['jihe']);await page.goto('/');const key=test.info().project.name==='webkit'?'Alt+Tab':'Tab';
-  // 搜尋優先：頁首待登錄 → 分頁 → 搜尋（商家、結帳金額、卡片範圍）→ 我的卡 → 情境
+  // 頁首待登錄 → 分頁 → 搜尋框 → 我的卡（展開的選項）→ 卡片範圍 → 情境；結帳金額要有查詢才出現
   await page.evaluate(()=>toggleSelector());
-  const targets=[page.locator('.skip-link'),page.locator('#todoFilterBtn'),page.locator('#tabCash'),page.locator('#tabMile'),page.locator('#merchantQuery'),page.locator('#merchantAmount'),page.locator('#scopeOwned'),page.locator('#scopeAll'),page.locator('#selToggle')];
+  const targets=[page.locator('.skip-link'),page.locator('#todoFilterBtn'),page.locator('#tabCash'),page.locator('#tabMile'),page.locator('#merchantQuery'),page.locator('#selToggle')];
   for(const target of targets){await page.keyboard.press(key);await expect(target).toBeFocused();}
   await page.keyboard.press(test.info().project.name==='webkit'?'Alt+Shift+Tab':'Shift+Tab');await expect(targets.at(-2)).toBeFocused();await page.keyboard.press(key);
-  for(const selector of ['.own-pill','.offer-controls input','#chips button','.card-toggle']){
+  for(const selector of ['.own-pill','.offer-controls input','#scopeOwned','#scopeAll','#chips button','.card-toggle']){
     for(const target of await page.locator(selector).all()){await page.keyboard.press(key);await expect(target).toBeFocused();}
   }
 });
@@ -290,7 +290,7 @@ test('mobile 390: compact header, search-first layout and collapsed filter panel
   expect(await page.locator('#merchantQuery').evaluate(e=>e.getBoundingClientRect().top)).toBeLessThanOrEqual(200);
   expect(await page.locator('#merchantQuery').evaluate(e=>getComputedStyle(e).fontSize)).toBe('16px');
   await expect(page.locator('#selToggle')).toHaveAttribute('aria-expanded','false');
-  await expect(page.locator('#selToggle')).toContainText('我的卡（1 張）');
+  await expect(page.locator('#selToggle')).toHaveAccessibleName('我的卡（1 張）');
   await expect(page.getByLabel('包含限時優惠')).toBeHidden();
   await page.locator('#selToggle').click();
   await expect(page.getByLabel('包含限時優惠')).toBeVisible();await expect(page.locator('#ownGrid')).toBeVisible();
@@ -483,10 +483,20 @@ test('checkout amount: earned TWD, overflow split tip, and 1.5% net FX on overse
   expect(await noOverflow(page)).toBe(true);
   expect(errors).toEqual([]);
 });
-test('desktop 1280: query and amount sit on one row without overflow',async({page})=>{
-  await page.setViewportSize({width:1280,height:800});await page.goto('/');
-  const q=await page.locator('#merchantQuery').boundingBox(),a=await page.locator('#merchantAmount').boundingBox();
-  expect(Math.abs(q.y-a.y)).toBeLessThan(4);expect(a.x).toBeGreaterThan(q.x+q.width-1);
+for(const width of [320,390,1280])test('search row stays one compact line; amount appears only with a cash query at '+width,async({page})=>{
+  await page.setViewportSize({width,height:844});await page.goto('/');
+  const query=page.locator('#merchantQuery'),mine=page.locator('#selToggle'),out=page.locator('#searchOut'),amount=page.locator('#merchantAmount'),clear=page.getByRole('button',{name:'清除搜尋',exact:true});
+  await expect(out).toBeHidden();await expect(amount).toBeHidden();await expect(clear).toBeHidden();
+  const q=await query.boundingBox(),m=await mine.boundingBox();
+  expect(Math.abs(q.y+q.height/2-m.y-m.height/2)).toBeLessThan(4);expect(m.x).toBeGreaterThan(q.x+q.width-1);
+  expect(q.height).toBeGreaterThanOrEqual(44);expect(m.height).toBeGreaterThanOrEqual(44);
+  // 輸入後最上面一列不跳動
+  await query.fill('全聯');await expect(out).toBeVisible();await expect(amount).toBeVisible();
+  const q2=await query.boundingBox();expect(Math.abs(q2.width-q.width)+Math.abs(q2.y-q.y)).toBeLessThan(2);
+  const c=await clear.boundingBox();expect(Math.min(c.width,c.height)).toBeGreaterThanOrEqual(44);
+  await page.locator('#tabMile').click();await expect(amount).toBeHidden();await page.locator('#tabCash').click();
+  await amount.fill('1000');await clear.click();
+  await expect(out).toBeHidden();await expect(query).toBeFocused();await expect(query).toHaveValue('');await expect(amount).toHaveValue('');
   expect(await noOverflow(page)).toBe(true);
 });
 test('owned cards, active plan and registration persist in localStorage and drive badges',async({page})=>{
@@ -503,7 +513,7 @@ test('owned cards, active plan and registration persist in localStorage and driv
   await expect(page.locator('#scopeOwned')).toContainText('只看我的卡（1 張）');
   await expect(page.locator('.card')).toHaveCount(1);
   for(const text of await page.locator('#merchantResults ol > li .m-name').allTextContents())expect(text).toContain('熊本熊');
-  await expect(page.locator('#selToggle')).toContainText('我的卡（1 張）');
+  await expect(page.locator('#selToggle')).toHaveAccessibleName('我的卡（1 張）');
   await page.locator('#scopeAll').click();
   await expect(page.locator('#scopeAll')).toHaveAttribute('aria-pressed','true');
   await expect(page.locator('#scopeAll')).toBeFocused();
