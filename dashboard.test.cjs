@@ -719,15 +719,15 @@ test('Japan query: channel buttons pass values, union is stable and LINE Pay / N
 test('dataFreshness: fresh on 2026-12-21, stale on 2027-01-01 with banner and derived update date',()=>{
   const dec=boot(undefined,DEC);
   const f=dec.run('dataFreshness()');
-  assert.equal(f.total,199);assert.equal(f.latest,'2026-12-25');assert.equal(f.stale,false);assert.ok(f.ratio>0.9);
+  assert.equal(f.total,206);assert.equal(f.latest,'2026-12-25');assert.equal(f.stale,false);assert.ok(1-f.expired/f.total>0.9); // 尚未開始的 2027 優惠不算過期
   dec.run('renderFreshness()');assert.equal(dec.get('freshnessBanner').hidden,true);
   const jan=boot(undefined,'2027-01-01T08:00:00+08:00');
   const g=jan.run('dataFreshness()');
-  assert.equal(g.active,57);assert.equal(g.total-g.active,142);assert.equal(g.deadCards.length,9);assert.equal(g.stale,true);assert.ok(g.ratio<0.7);
+  assert.equal(g.active,69);assert.equal(g.total-g.active,137);assert.equal(g.expired,137);assert.equal(g.deadCards.length,4);assert.equal(g.stale,true);assert.ok(g.ratio<0.7);
   jan.run('renderFreshness()');
   assert.equal(jan.get('freshnessBanner').hidden,false);
-  assert.match(jan.get('freshnessBanner').innerHTML,/199 項優惠中 142 項/);
-  assert.match(jan.get('freshnessBanner').innerHTML,/9 張卡/);
+  assert.match(jan.get('freshnessBanner').innerHTML,/206 項優惠中 137 項/);
+  assert.match(jan.get('freshnessBanner').innerHTML,/4 張卡/);
   assert.match(jan.get('freshnessBanner').innerHTML,/2026\/12\/25/);
   // 查證天數達 46 天才視為過舊
   assert.equal(dec.run("dataFreshness(Date.parse('2027-02-09T12:00:00+08:00')).ageDays>FRESH_MAX_AGE_DAYS"),true);

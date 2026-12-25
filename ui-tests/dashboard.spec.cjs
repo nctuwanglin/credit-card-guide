@@ -433,8 +433,8 @@ test('2027-01-01 shows an accessible freshness warning banner',async({page})=>{
   await expect(banner).toBeVisible();
   await expect(banner).toHaveAttribute('role','status');
   await expect(banner).toContainText('資料可能過期');
-  await expect(banner).toContainText('199 項優惠中 142 項');
-  await expect(banner).toContainText('9 張卡');
+  await expect(banner).toContainText('206 項優惠中 137 項');
+  await expect(banner).toContainText('4 張卡');
   await expect(banner).toContainText('2026/12/25');
   expect(await noOverflow(page)).toBe(true);
   expect(errors).toEqual([]);
@@ -448,7 +448,7 @@ test('returning after Taipei midnight re-renders expiry and freshness automatica
   await expect(page.locator('#grid')).toContainText('富邦 J 卡');
   await page.clock.setFixedTime(new Date('2027-01-01T00:00:30+08:00'));
   await page.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));
-  await expect(page.locator('#freshnessBanner')).toContainText('199 項優惠中 142 項');
+  await expect(page.locator('#freshnessBanner')).toContainText('206 項優惠中 137 項');
   await expect(page.locator('#grid')).not.toContainText('富邦 J 卡');
 });
 test('checkout amount: earned TWD, overflow split tip, and 1.5% net FX on overseas queries',async({page})=>{

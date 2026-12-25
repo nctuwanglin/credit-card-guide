@@ -532,14 +532,14 @@
     "scheme": null,
     "label": "機場接送6次／曆年",
     "status": "verified",
-    "reason": "手冊PDF第28頁核對年度、次數及帳單門檻；只提供權益服務查詢，指定區域、預約及加價規則仍適用。",
+    "reason": "卡片頁核對2027年次數與帳單門檻；只提供權益服務查詢，指定區域、預約及加價規則仍適用。",
     "merchants": [
       "國泰長榮卡機場接送服務"
     ],
     "aliases": {},
-    "source": "https://www.cathaybk.com.tw/cathaybk/-/media/fddd4d9d98754438a663ee9129eb345a.pdf",
-    "checkedAt": "2026-10-21",
-    "end": "2026-12-31",
+    "source": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/eva",
+    "checkedAt": "2026-12-25",
+    "end": "2027-12-31",
     "channels": [
       "direct"
     ],
@@ -627,14 +627,14 @@
     "scheme": null,
     "label": "世界卡機場接送：一般2趟／指定理財會員最高4趟",
     "status": "verified",
-    "reason": "官方動態世界卡區塊確認一般2趟、指定理財最高4趟；正附及指定世界卡共用，限區域並需預約。只提供服務查詢。",
+    "reason": "2027禮遇服務頁世界卡列確認一般2趟、指定理財最高4趟；正附及指定世界卡共用，限區域並需預約。只提供服務查詢。",
     "merchants": [
       "玉山世界卡機場接送服務"
     ],
     "aliases": {},
-    "source": "https://www.esunbank.com/zh-tw/personal/credit-card/benefit/airport-pickup",
-    "checkedAt": "2026-10-21",
-    "end": "2026-12-31",
+    "source": "https://www.esunbank.com/zh-tw/personal/credit-card/discount/shopInfo?sno=20226",
+    "checkedAt": "2026-12-25",
+    "end": "2027-12-31",
     "channels": [
       "direct"
     ],
@@ -942,5 +942,41 @@
         "qualifier": "限台港澳指定商品、指定入口與代碼CTBCLP26CH5；LINE Pay Visa卡；每帳號一次"
       }
     ]
+  },
+  {
+    "cardId": "cathay-eva",
+    "scheme": null,
+    "label": "U.First全球貴賓室10次／曆年（2027）",
+    "status": "verified",
+    "reason": "卡片頁2027年度U.First段落；只提供服務查詢。",
+    "merchants": [
+      "國泰長榮卡U.First貴賓室服務"
+    ],
+    "aliases": {},
+    "source": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/eva",
+    "checkedAt": "2026-12-25",
+    "end": "2027-12-31",
+    "channels": [
+      "direct"
+    ],
+    "searchType": "perk"
+  },
+  {
+    "cardId": "cathay-eva",
+    "scheme": null,
+    "label": "機場外圍停車：每次最高30天（2027）",
+    "status": "verified",
+    "reason": "卡片頁2027停車優惠段落；停車場以卡友權益頁為準，只提供服務查詢。",
+    "merchants": [
+      "國泰長榮卡機場外圍停車服務"
+    ],
+    "aliases": {},
+    "source": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/eva",
+    "checkedAt": "2026-12-25",
+    "end": "2027-12-31",
+    "channels": [
+      "direct"
+    ],
+    "searchType": "perk"
   }
 ]

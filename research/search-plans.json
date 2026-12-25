@@ -116,7 +116,7 @@
     "cardId": "sport",
     "scheme": null,
     "label": "一般消費（基本）",
-    "end": "2026-12-31",
+    "end": "2027-06-30",
     "source": "https://bank.sinopac.com/sinopacBT/personal/credit-card/introduction/bankcard/sportcard.html",
     "status": "verified",
     "reason": "國內外同率；僅一般消費查詢，不泛配商家。須電子帳單及DACARD串接，不含分期。",
@@ -125,7 +125,7 @@
       "國外一般消費"
     ],
     "aliases": {},
-    "checkedAt": "2026-10-21",
+    "checkedAt": "2026-12-25",
     "channels": [
       "direct"
     ],
@@ -135,7 +135,7 @@
     "cardId": "sport",
     "scheme": null,
     "label": "達運動條件",
-    "end": "2026-12-31",
+    "end": "2027-06-30",
     "source": "https://bank.sinopac.com/sinopacBT/personal/credit-card/introduction/bankcard/sportcard.html",
     "status": "verified",
     "reason": "國內外同率；運動達標、自扣及電子帳單條件沿用tier，不含保費與分期，不泛配商家。",
@@ -144,7 +144,7 @@
       "國外一般消費"
     ],
     "aliases": {},
-    "checkedAt": "2026-10-21",
+    "checkedAt": "2026-12-25",
     "channels": [
       "direct"
     ],
@@ -154,10 +154,10 @@
     "cardId": "sport",
     "scheme": null,
     "label": "達運動條件＋指定支付／通路",
-    "end": "2026-12-31",
+    "end": "2027-06-30",
     "source": "https://bank.sinopac.com/sinopacBT/personal/credit-card/introduction/bankcard/sportcard.html",
     "status": "unresolved",
-    "reason": "商家與四種支付共用一tier但不能作商家×支付笛卡兒積。喬山限街邊門市、Nuli限官網訂閱、Google Play僅應用程式並排除Google One/YouTube等；運動中心只有城市類別，未列各營運商。需拆服務/門市/支付規則；活動頁仍無可靠新期50/300點上限完整佐證。",
+    "reason": "商家與四種支付共用一tier但不能作商家×支付笛卡兒積。喬山限街邊門市、Nuli限官網訂閱、Google Play僅應用程式並排除Google One/YouTube等；運動中心只有城市類別，未列各營運商。需拆服務/門市/支付規則。",
     "merchants": [
       "World Gym",
       "健身工廠",
@@ -186,7 +186,7 @@
       "Steam"
     ],
     "aliases": {},
-    "checkedAt": "2026-10-21",
+    "checkedAt": "2026-12-25",
     "channels": [
       "direct",
       "Apple Pay",
