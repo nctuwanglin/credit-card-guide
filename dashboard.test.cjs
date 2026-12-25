@@ -245,6 +245,8 @@ test('November Kumamon gifts are visible without inflating Japan reward ranking'
   assert.doesNotMatch(rendered,/披肩毯|環球影城10月/);
 });
 test('cards do not display audit records while retaining official links',()=>{const b=boot();const rendered=b.get('grid').children.map(c=>c.innerHTML).join('');assert.doesNotMatch(rendered,/資料來源與查證紀錄|class="audit"/);assert.match(rendered,/信用卡官網/);});
+// 目前卡片清單的列：[{id,html}]；html 是點開前看得到的那一行
+const wall=(b,scn)=>{if(scn)b.run(`setScenario(${JSON.stringify(scn)})`);return JSON.parse(b.run("JSON.stringify(wallRows(todoOnly?todoCards():scopeCards().filter(c=>activeScenario==='全部'||inScenario(c.tags,activeScenario))).map(r=>({id:r.c.id,value:r.value,html:cardRowHTML(r)})))"));};
 function boot(saved, now='2026-09-08T12:00:00+08:00', extraStorage={}){
   let current=now;
   const elements=new Map();
@@ -255,9 +257,10 @@ function boot(saved, now='2026-09-08T12:00:00+08:00', extraStorage={}){
   vm.runInContext(script,ctx);
   return {run:s=>vm.runInContext(s,ctx),get,storage,setNow:t=>{current=t;}};
 }
-test('expired offers do not appear in LINE Pay recommendations',()=>{
-  const b=boot();b.run("cards.push({id:'expired-fixture',name:'過期測試卡',tags:['LINE Pay'],tiers:[{rate:'99',scenarios:['LINE Pay'],end:'2026-08-31'}]});activeScenario='LINE Pay';renderReco()");
-  assert.doesNotMatch(b.get('reco').innerHTML,/過期測試卡/);
+test('expired offers do not appear in the payment scenario',()=>{
+  const b=boot();b.run("cards.push({id:'expired-fixture',name:'過期測試卡',tags:['LINE Pay'],tiers:[{rate:'99',scenarios:['LINE Pay'],end:'2026-08-31'}]})");
+  assert.ok(wall(b,'行動支付').length>3);
+  assert.ok(!wall(b).some(r=>r.id==='expired-fixture'));
 });
 test('expiry changes immediately after Taiwan midnight',()=>{
   const b=boot(undefined,'2026-09-01T00:00:00+08:00');
@@ -284,13 +287,12 @@ test('old display selection becomes my cards once, without losing anything',()=>
     assert.equal(all.run('scopeCards().length'),19);
   }
 });
-test('my cards drive the card wall and the mile strip as well',()=>{
+test('my cards drive the card wall in both tabs',()=>{
   const b=boot(undefined,undefined,{'ccg-owned':['kumamon','ctbc-ci']});
   assert.deepEqual([...b.run('scopeCards().map(c=>c.id)')],['kumamon']);
   assert.equal(b.get('grid').children.filter(e=>e.id).map(e=>e.id).at(-1),'card-kumamon');
   b.run("switchTab('mile')");
-  assert.equal((b.get('mileStrip').innerHTML.match(/href="#card-/g)||[]).length,1);
-  assert.match(b.get('mileStrip').innerHTML,/card-ctbc-ci/);
+  assert.deepEqual(wall(b).map(r=>r.id),['ctbc-ci']);
 });
 test('unknown cap is not unlimited',()=>assert.equal(boot().run("capOf({id:'unknown'},'旅日')"),null));
 test('different cap periods never compare amounts across periods',()=>{
@@ -307,8 +309,8 @@ test('same period finite caps compare larger first',()=>{
   assert.equal(boot().run("compareCaps({cap:10000,period:'month'},{cap:30000,period:'month'})"),20000);
 });
 test('unknown period is explicit in ranking',()=>{
-  const b=boot();b.run("cards.push({id:'unknown-period',name:'未知週期測試卡',tags:['網購'],tiers:[{rate:'99',scenarios:['網購'],capSpend:1000}]});activeScenario='網購';renderReco()");
-  assert.match(b.get('reco').innerHTML,/週期待確認/);
+  const b=boot();b.run("cards.push({id:'unknown-period',name:'未知週期測試卡',tags:['網購'],tiers:[{rate:'99',scenarios:['網購'],capSpend:1000}]})");
+  assert.match(wall(b,'網購')[0].html,/未知週期測試卡[^]*週期待確認/);
 });
 test('tier does not repeat the card homepage but preserves a different activity link',()=>{
   const b=boot();
@@ -363,13 +365,14 @@ test('LINE Pay card overseas and Klook offers appear in their scenarios',()=>{
   assert.notEqual(early.run("bestOffer(cards.find(c=>c.id==='ctbc-linepay'),'旅遊機票')?.value??0"),12);
 });
 test('known formula cap remains visible without numeric spending capacity',()=>{
-  const b=boot();b.run("cards.push({id:'formula-cap',name:'公式上限',tags:['網購'],tiers:[{rate:'99',scenarios:['網購'],cap:'信用額度加50萬元'}]});activeScenario='網購';renderReco()");
-  assert.match(b.get('reco').innerHTML,/信用額度加50萬元/);
+  const b=boot();b.run("cards.push({id:'formula-cap',name:'公式上限',tags:['網購'],tiers:[{rate:'99',scenarios:['網購'],cap:'信用額度加50萬元'}]})");
+  assert.match(wall(b,'網購')[0].html,/公式上限[^]*上限依信用額度/);
+  assert.match(b.run("renderCardBody(cards.find(c=>c.id==='formula-cap'))"),/信用額度加50萬元/);
 });
 test('all tier scenarios are reachable and every card can render in every scenario',()=>{
   const b=boot();
   assert.equal(b.run("cards.flatMap(c=>allOffers(c)).flatMap(t=>t.scenarios||[]).filter(s=>s!=='哩程'&&!scenarios.includes(s)).join(',')"),'');
-  b.run("for(const scenario of scenarios){activeScenario=scenario;renderGrid();renderReco()}activeTab='mile';renderGrid();renderMileStrip()");
+  b.run("for(const scenario of [...scenarios,...SCENARIO_CHIPS.map(x=>x[0])]){activeScenario=scenario;renderGrid()}activeTab='mile';renderGrid()");
 });
 test('card selector and scenarios use native buttons with pressed states',()=>{
   const b=boot();
@@ -383,11 +386,74 @@ test('tabs expose native keyboard controls',()=>{
   assert.match(html,/<button[^>]*id="tabCash"[^>]*aria-pressed="true"/);
   assert.match(html,/<button[^>]*id="tabMile"[^>]*aria-pressed="false"/);
 });
-test('ranking navigates to focusable card and labels conditional maximum',()=>{
-  const b=boot();b.run("activeScenario='LINE Pay';renderReco();renderGrid()");
-  assert.match(b.get('reco').innerHTML,/符合條件時最高回饋/);
-  assert.match(b.get('reco').innerHTML,/<a[^>]*href="#card-/);
-  assert.ok(b.get('grid').children.some(e=>e.id?.startsWith('card-')&&e.tabIndex===-1));
+test('scenario buttons stay few, and every other category is still searchable',()=>{
+  const b=boot(undefined,DEC);
+  const chips=b.get('chips').children;
+  assert.ok(chips.length<=9,'chips: '+chips.length);
+  const covered=new Set(JSON.parse(b.run("JSON.stringify(SCENARIO_CHIPS.flatMap(([s])=>scenarioParts(s)))")));
+  for(const s of JSON.parse(b.run('JSON.stringify(scenarios)'))){
+    if(covered.has(s))continue;
+    b.run(`setMerchantQuery(${JSON.stringify(s)})`);
+    assert.match(b.get('merchantStatus').textContent,/\d+ 張卡適用/,s);
+  }
+  // 停車時數不是百分比，仍要列出
+  b.run("setMerchantQuery('停車')");
+  assert.match(b.get('merchantResults').innerHTML,/微風無限[^]*4H/);
+  // 搜 LINE Pay 要列出所有支援的卡，不只有列名商家的那幾張
+  b.run("setMerchantQuery('LINE Pay')");
+  for(const name of ['中信 LINE Pay 卡','玉山 Unicard','玉山 U Bear'])assert.match(b.get('merchantResults').innerHTML,new RegExp(name));
+});
+test('merged scenarios say which payment tool or region the rate needs',()=>{
+  const b=boot(undefined,DEC);
+  const pay=wall(b,'行動支付');
+  assert.match(pay.find(r=>r.id==='sport').html,/限 Apple\/Google\/Samsung Pay/);
+  assert.match(pay.find(r=>r.id==='ubear').html,/限 LINE Pay、全支付/);
+  assert.match(wall(b,'旅韓／歐美').find(r=>r.id==='fubon-j').html,/限 韓國/);
+  assert.doesNotMatch(wall(b,'旅日').find(r=>r.id==='fubon-j').html,/限 韓國/);
+});
+test('one row per card: name, rate, cap; details only after opening',()=>{
+  const b=boot(undefined,DEC);
+  const all=wall(b,'全部');
+  assert.equal(all.length,19);assert.equal(new Set(all.map(r=>r.id)).size,19);
+  // 代表數字不用小眾或限定用途的回饋（親子課程、悠遊卡加值）
+  assert.equal(all.find(r=>r.id==='cube').value,3);assert.equal(all.find(r=>r.id==='fubon-j').value,3);
+  for(const scn of ['網購','旅日','美食外送']){const ids=wall(b,scn).map(r=>r.id);assert.equal(new Set(ids).size,ids.length,scn);}
+  b.run("setScenario('全部');renderGrid()");
+  const card=b.get('grid').children.at(-1).innerHTML;
+  assert.match(card,/class="card-toggle"[^>]*aria-expanded="false"/);assert.match(card,/class="card-body"[^>]* hidden>/);
+  b.run("toggleCard('pi');renderGrid()");
+  assert.match(b.get('grid').children.filter(e=>e.id==='card-pi').at(-1).innerHTML,/aria-expanded="true"/);
+  assert.ok(b.get('grid').children.some(e=>e.id==='card-pi'&&e.tabIndex===-1));
+});
+test('scenario rows match the search ranking and flag narrow offers',()=>{
+  const b=boot(undefined,DEC);
+  const jp=wall(b,'旅日'),kumamon=jp.find(r=>r.id==='kumamon');
+  assert.match(kumamon.html,/限指定商店 8\.5%/);assert.notEqual(kumamon.value,8.5);
+  assert.equal(jp[0].id,'fubon-j');assert.equal(jp[0].value,6);assert.match(jp[0].html,/需登錄/);
+  assert.match(jp.at(-1).html,/扣手續費後不划算/);
+  // 免手續費的 3.5% 淨值高於要扣 1.5% 的 4.5%，排在前面時要說明原因
+  assert.match(kumamon.html,/免海外手續費/);assert.doesNotMatch(jp.find(r=>r.id==='unicard').html,/免海外手續費/);
+  assert.match(wall(b,'美食外送').find(r=>r.id==='cube').html,/限生日月 3\.5%/);
+  assert.match(wall(b,'網購').find(r=>r.id==='richart').html,/限 Pinkoi 5%/);
+  // 沒有適用優惠的卡不列，但要交代張數
+  b.run("setScenario('百貨');renderGrid()");
+  assert.ok(!wall(b).some(r=>r.id==='breeze'));
+  assert.match(b.get('resultStatus').textContent,/另 1 張目前沒有適用優惠/);
+});
+test('mile cards are ordered from the lowest cost per mile',()=>{
+  const b=boot(undefined,DEC);b.run("switchTab('mile')");
+  const v=wall(b).map(r=>r.value);
+  assert.equal(v.length,4);assert.deepEqual(v,[...v].sort((a,z)=>a-z));assert.match(wall(b)[0].html,/9元\/哩/);
+});
+test('card face carries usage tips, not maintenance notes',()=>{
+  const b=boot(undefined,DEC);
+  assert.equal(b.run("cards.some(c=>'note' in c||'alert' in c)"),false);
+  b.run("excludeNew=false;grid.innerHTML='';renderGrid()");const cash=b.get('grid').children.slice(-19).map(e=>e.innerHTML).join('');
+  b.run("switchTab('mile')");const text=cash+b.get('grid').children.slice(-4).map(e=>e.innerHTML).join('');
+  assert.doesNotMatch(text,/HTTP|另建|本層|本案|已撤下|更正舊|已逐格|不列排行|不進推薦|細則已|已核實[；，]/);
+  assert.ok(b.run("cards.every(c=>!c.tips||(c.tips.length<=3&&c.tips.every(t=>t.length<=110)))"));
+  // 查證紀錄只露出還沒確認的部分
+  assert.equal(b.run("openQuestions({checkedAt:'2026-10-19',verifiedFields:'國外1.2%與截止日已核實；國外上限待確認'})"),'國外上限待確認');
 });
 test('future offers are not active',()=>{
   const b=boot();assert.equal(b.run("offerActive({start:'2026-10-01',end:'2026-12-31'})"),false);
@@ -403,7 +469,7 @@ test('relevant tier highlighted without hiding other benefits',()=>{
 });
 test('missing offer cap/date/source verification are explicit',()=>{
   const result=boot().run("renderTier({rate:'1',label:'一般'})");
-  assert.match(result,/上限待確認/);assert.match(result,/日期待確認/);assert.match(result,/待查證/);
+  assert.match(result,/上限待確認/);assert.match(result,/日期待確認/);assert.match(result,/尚未查證/);
 });
 test('recommendations derive rate and expiry from the same displayed tier',()=>{
   const b=boot();
@@ -625,9 +691,9 @@ test('overseas results rank by the 1.5 percent net, and respect FX-fee-free offe
   b.run("setMerchantQuery('淘寶')");
   assert.doesNotMatch(b.get('merchantResults').innerHTML,/淨約/);
   assert.doesNotMatch(b.get('merchantStatus').textContent,/海外手續費/);
-  // 旅日情境推薦也顯示淨值
-  b.run("activeScenario='旅日';renderReco()");
-  assert.match(b.get('reco').innerHTML,/毛 [0-9.]+%｜淨 ≈/);
+  // 旅日情境同樣依扣除手續費後排序，並說明
+  b.run("setScenario('旅日');renderGrid()");
+  assert.match(b.get('resultStatus').textContent,/已扣 1\.5% 海外手續費/);
 });
 test('Japan query: channel buttons pass values, union is stable and LINE Pay / NFC / online stay selected',()=>{
   const b=boot(undefined,DEC);
@@ -681,7 +747,7 @@ test('crossing Taipei midnight recalculates expiry, freshness and recommendation
   assert.equal(b.run("bestOffer(cards.find(c=>c.id==='fubon-j'),'旅韓')"),null);
   assert.equal(b.run('checkDateRollover()'),false);
 });
-test('owned cards are stored separately and drive search/reco scope with a one-click all-cards toggle',()=>{
+test('owned cards are stored separately and drive search and card scope with a one-click all-cards toggle',()=>{
   const fresh=boot(undefined,DEC);
   assert.equal(fresh.run('ownedOnly'),false);
   assert.ok(fresh.run("merchantResults('日本消費').ranked.length")>5,'first-time users see all cards');
@@ -690,12 +756,10 @@ test('owned cards are stored separately and drive search/reco scope with a one-c
   assert.equal(b.run('ownedOnly'),true);
   assert.ok(b.run("merchantResults('日本消費').ranked.every(r=>['kumamon','unicard'].includes(r.c.id))"));
   assert.match(b.get('ownedScope').innerHTML,/只看我的卡（2 張）/);
-  b.run("activeScenario='旅日';renderReco()");
-  assert.match(b.get('reco').innerHTML,/我的卡/);
-  assert.doesNotMatch(b.get('reco').innerHTML,/card-dbs-eco/);
+  assert.deepEqual(wall(b,'旅日').map(r=>r.id).sort(),['kumamon','unicard']);
   b.run('setOwnedOnly(false)');
   assert.ok(b.run("merchantResults('日本消費').ranked.some(r=>r.c.id==='dbs-eco')"));
-  assert.match(b.get('reco').innerHTML,/card-dbs-eco|card-jihe/);
+  assert.ok(wall(b).some(r=>r.id==='dbs-eco'));
   b.run("toggleOwned('pi')");
   assert.deepEqual(JSON.parse(b.storage.get('ccg-owned')).sort(),['kumamon','pi','unicard']);
   // 第一次標記持有卡時自動切成「只看我的卡」
@@ -705,14 +769,13 @@ test('owned cards are stored separately and drive search/reco scope with a one-c
 test('active plan and registration state persist and produce switch / registration badges',()=>{
   const b=boot(undefined,DEC,{'ccg-schemes':{cube:'玩數位（4大常駐之一）',richart:'不存在的方案',unicard:'限時活動（不限方案，需領券／登錄）'}});
   assert.equal(b.run('JSON.stringify(activeSchemes)'),JSON.stringify({cube:'玩數位（4大常駐之一）'}));
-  const cube=b.run("splitOptions(scenarioOptions('美食外送')).main.find(r=>r.c.id==='cube')");
+  const cube=b.run("rankRows({options:scenarioOptions('美食外送')}).find(r=>r.c.id==='cube')");
   assert.ok(cube,'cube in 美食外送');
   assert.match(b.run(`offerStateTags(${JSON.stringify(cube)}).map(x=>x.text).join()`),/需切換至/);
   assert.equal(b.run("schemePlan('richart','保費（免切換）')"),null);
   assert.equal(b.run("schemePlan('unicard','限時活動（不限方案，需領券／登錄）')"),null);
   assert.equal(b.run("schemePlan('richart','LINE Pay 11–12月領券加碼（Q4活動）')"),'Pay 著刷 / LINE Pay');
-  b.run("activeScenario='美食外送';recoExpanded=true;renderReco()");
-  assert.match(b.get('reco').innerHTML,/國泰世華 CUBE[^]*?需切換至/);
+  assert.match(wall(b,'美食外送').find(r=>r.id==='cube').html,/需切換至/);
   b.run("setActiveScheme('cube','樂饗購（4大常駐之一）')");
   assert.equal(JSON.parse(b.storage.get('ccg-schemes')).cube,'樂饗購（4大常駐之一）');
   b.run("setActiveScheme('richart','保費（免切換）')");
@@ -733,22 +796,15 @@ test('active plan and registration state persist and produce switch / registrati
   assert.equal(again.run(`registeredOffers.has(${JSON.stringify(reg.key)})`),true);
   assert.match(again.run("renderCardBody(cards.find(c=>c.id==='kumamon'))"),/checked onchange="toggleRegistered/);
 });
-test('scenario recommendations share splitOptions: special qualifications collapse into a toggle',()=>{
+test('special qualifications never become the headline of a card that has a general rate',()=>{
   const b=boot(undefined,DEC);
-  b.run("activeScenario='LINE Pay';renderReco()");
-  const main=b.get('reco').innerHTML.split('reco-special-toggle')[0];
-  assert.doesNotMatch(main,/需理財資格/);
-  assert.match(b.get('reco').innerHTML,/另有 \d+ 項特殊資格／指定用途/);
-  b.run('toggleRecoSpecial()');
-  assert.match(b.get('reco').innerHTML,/需理財資格/);
+  const dawho=wall(b,'無腦日常').find(r=>r.id==='dawho');
+  assert.equal(dawho.value,1);assert.match(dawho.html,/需理財資格 5%/);
   // 方案名稱含「大戶」等字樣時，即使 label 很一般也要歸入特殊資格
   b.run("cards.push({id:'qual-scheme',name:'測試 大戶方案卡',tags:['網購'],schemes:[{name:'大戶Plus 專屬',tiers:[{label:'一般網購',rate:'20',scenarios:['網購'],kind:'regular',audience:'all',end:'2026-12-31'}]}]})");
-  const v=b.run("splitOptions(scenarioOptions('網購'))");
-  assert.ok(!v.main.some(r=>r.c.id==='qual-scheme'));
-  assert.ok(v.special.some(r=>r.c.id==='qual-scheme'&&r.tags.includes('需理財資格')));
-  // 去重鍵含方案與交易方式：同卡同名同率但不同方案的特殊優惠都要保留
-  const kept=b.run("splitOptions([{c:{id:'x',name:'x'},t:{label:'L',kind:'limited'},s:'方案一',value:5},{c:{id:'x',name:'x'},t:{label:'L',kind:'limited'},s:'方案二',value:5},{c:{id:'x',name:'x'},t:{label:'L',kind:'limited'},s:'方案二',value:5,channel:'LINE Pay'}]).special.length");
-  assert.equal(kept,3);
+  const rows=wall(b,'網購');
+  assert.match(rows.find(r=>r.id==='qual-scheme').html,/需理財資格/);
+  assert.equal(rows.at(-1).id,'qual-scheme','只有特殊資格的卡排在一般可用的卡後面');
 });
 test('allOffers inherits scheme-level end and source like the card face',()=>{
   const b=boot(undefined,DEC);
@@ -756,27 +812,34 @@ test('allOffers inherits scheme-level end and source like the card face',()=>{
   assert.equal(b.run("allOffers({id:'s',url:'https://bank.example',schemes:[{name:'A',source:'https://bank.example/a',end:'2027-01-31',tiers:[{rate:'9'}]}]})[0].end"),'2027-01-31');
   assert.equal(b.run("allOffers({id:'s',url:'https://bank.example',schemes:[{name:'A',source:'https://bank.example/a',tiers:[{rate:'9'}]}]})[0].source"),'https://bank.example/a');
 });
-test('expiring filter syncs grid, recommendations and mile strip',()=>{
-  const b=boot(undefined,'2026-12-20T12:00:00+08:00');
-  b.run("activeScenario='網購';toggleExpiringFilter()");
-  assert.equal(b.run('expiringOnly'),true);
-  const ids=[...b.get('reco').innerHTML.matchAll(/href="#card-([^"]+)"/g)].map(m=>m[1]);
-  const gridIds=b.get('grid').children.map(e=>e.id.replace('card-',''));
-  for(const id of ids)assert.ok(gridIds.includes(id),'reco links to hidden card '+id);
-  b.run("activeTab='mile';renderMileStrip()");
-  const mileIds=[...b.get('mileStrip').innerHTML.matchAll(/href="#card-([^"]+)"/g)].map(m=>m[1]);
-  for(const id of mileIds)assert.ok(b.run(`isExpiringSoon(cards.find(c=>c.id==='${id}'))`),id);
-  assert.equal(b.run('EXPIRING_DAYS'),30);
-  // daysLeft 與 expBadge 共用同一個 30 天門檻
-  assert.equal(b.run("daysLeft('2027-01-18')"),30);
-  assert.match(b.run("expBadge({end:'2027-01-18'})"),/即將到期/);
-  assert.doesNotMatch(b.run("expBadge({end:'2027-01-19'})"),/即將到期/);
+test('reminder lists only my cards with offers still waiting for registration',()=>{
+  // 沒選我的卡時不提醒
+  const none=boot(undefined,DEC);none.run('renderGrid()');
+  assert.equal(none.get('todoFilterBtn').hidden,true);
+  const b=boot(undefined,DEC,{'ccg-owned':['jihe','fubon-j','dawho']});
+  assert.equal(b.get('todoFilterBtn').hidden,false);assert.equal(b.get('todoCount').textContent,'2');
+  b.run('toggleTodoFilter()');
+  assert.deepEqual(wall(b).map(r=>r.id).sort(),['fubon-j','jihe']);
+  const jihe=JSON.parse(b.run("JSON.stringify(pendingOffers(cards.find(c=>c.id==='jihe')))"));
+  // 即將結束與即將開始的都算；純到期（不用登錄）的不算
+  assert.ok(jihe.some(o=>o.when==='到 12/31'));assert.ok(jihe.some(o=>o.when==='1/1 開始'));
+  assert.ok(!jihe.some(o=>/國內日系名店/.test(o.label)));
+  assert.match(b.get('grid').children.at(-1).innerHTML,/class="todo-list"/);
+  // 勾選後不再提醒
+  for(const id of ['jihe','fubon-j'])for(const o of JSON.parse(b.run(`JSON.stringify(pendingOffers(cards.find(c=>c.id==='${id}')))`)))b.run(`toggleRegistered('${o.key}',true)`);
+  assert.equal(b.get('todoCount').textContent,'0');
+  assert.match(b.get('grid').innerHTML,/都登錄好了/);
+  // 選任何情境就離開提醒清單
+  b.run("setScenario('網購');renderGrid()");
+  assert.equal(b.run('todoOnly'),false);assert.equal(b.get('todoFilterBtn').hidden,true);
+  assert.equal(b.run("daysLeft('2027-01-19')"),30);
+  assert.equal(b.run("expBadge({end:'2027-01-01'})"),'','快到期不另外標示');
 });
 test('scenario chips do not rebuild search results; search index persists until data changes',()=>{
   const b=boot(undefined,DEC);
   b.run("setMerchantQuery('淘寶')");
   b.get('merchantResults').innerHTML+='<!--expanded-->';
-  b.run("activeScenario='網購';renderReco();renderGrid()");
+  b.run("setScenario('網購');renderGrid()");
   assert.match(b.get('merchantResults').innerHTML,/<!--expanded-->/);
   assert.equal(b.run('searchIndex()===searchIndex()'),true);
   const before=b.run('searchIndex().sig');
@@ -842,7 +905,7 @@ test('published spend limits distinguish regions, ranges and reward amounts',()=
 
 test('Japan 50000 ranks Unicard first and applies the non-European limit',()=>{
   const b=boot(undefined,'2026-12-21T12:00:00+08:00');
-  b.run("const rankedJP=rankByReward(merchantResults('日本').options.filter(r=>!offerSpecialTags(r.t,r.s).length),50000,true)");
+  b.run("const rankedJP=rankRows({options:merchantResults('日本').options},50000,true).filter(r=>!r.narrow)");
   assert.equal(b.run('rankedJP[0].c.id'),'unicard');
   const k=b.run("rewardCalc(rankedJP.find(r=>r.c.id==='dbs-aov'),50000,true)");
   assert.equal(k.earned,625);

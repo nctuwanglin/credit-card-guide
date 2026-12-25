@@ -97,35 +97,11 @@
   .chip:hover{border-color:var(--ink);color:var(--ink)}
   .chip.active{background:var(--gain);color:#fff;border-color:var(--gain)}
 
-  /* ---------- RECOMMENDATION ---------- */
-  .reco{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
-  .reco-label{
-    font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700;
-    color:var(--muted);letter-spacing:.1em;text-transform:uppercase;
-  }
-  .reco-pill{
-    display:inline-flex;align-items:center;gap:6px;
-    font-size:12.5px;font-weight:600;color:var(--ink);
-    background:var(--gain-soft);border:1px solid #cfe9db;
-    padding:4px 11px;border-radius:999px;
-  }
-  .reco-pill b{color:var(--gain);font-family:"JetBrains Mono",monospace;font-size:13px;margin-left:2px}
-  .reco-medal{color:var(--gain);font-weight:700}
-  .reco-meta{font-size:12px;font-weight:600;color:var(--amber);background:#f7eed7;border-radius:4px;padding:0 5px;margin-left:2px}
-  .reco-more{cursor:pointer;background:#f6f7fa;border:1px dashed var(--line);color:var(--muted);user-select:none}
-  .reco-more:hover{border-color:var(--ink);color:var(--ink)}
-
   /* ---------- DATA AS OF ---------- */
   .asof{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.18em;color:var(--faint);margin-top:10px;text-transform:uppercase}
   .asof b{color:var(--gain);font-weight:700}
 
-  /* ---------- EXPIRY BADGE ---------- */
-  .expire,.valid .expire{display:inline-block;margin-top:4px;font-size:12px;font-weight:700;letter-spacing:.03em;border-radius:5px;padding:2px 8px;color:#ffffff;background:#b91c1c;font-family:"Noto Sans TC",sans-serif;line-height:1.4}
-  /* 白字 #fff／#b91c1c 對比 6.47:1（WCAG AA ≥4.5:1）*/
-  .expire.ended,.valid .expire.ended{background:#4b5263;color:#ffffff}
-
-  /* ---------- RECO CAP HINT ---------- */
-  .reco-cap{font-size:12px;color:var(--faint);margin-left:3px;font-family:"JetBrains Mono",monospace}
+  .expire{display:inline-block;font-size:12px;font-weight:700;border-radius:5px;padding:2px 8px;line-height:1.4;background:#4b5263;color:#fff}
 
   /* ---------- SELECTOR COLLAPSE (mobile) ---------- */
   .sel-toggle{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:44px;cursor:pointer;font-size:14px;font-weight:700;color:var(--ink);background:transparent;border:0;padding:0;text-align:left}
@@ -139,49 +115,28 @@
   .chip-scroll{position:relative}
   .chip-scroll::after{content:"";position:absolute;top:0;right:0;width:44px;height:100%;background:linear-gradient(90deg,rgba(231,233,238,0),rgba(231,233,238,.95));pointer-events:none}
 
-  /* ---------- MILE STRIP ---------- */
-  .hide{display:none!important}
-  .milestrip{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:12px 16px;margin-top:12px;font-size:13px;display:flex;gap:8px 10px;flex-wrap:wrap;align-items:center;box-shadow:var(--shadow)}
-  .milestrip .ms-label{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.15em;color:var(--muted);width:100%;text-transform:uppercase}
-
-  /* ---------- GRID ---------- */
-  .grid{
-    display:grid;gap:16px;padding:26px 0 0;
-    grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));
-  }
-  @media(max-width:560px){.grid{grid-template-columns:1fr;gap:14px}}
-
-  .card{
-    position:relative;background:var(--surface);border-radius:16px;
-    box-shadow:var(--shadow);overflow:hidden;
-    border:1px solid var(--line);
-    transition:opacity .25s, transform .25s, box-shadow .25s;
-    display:flex;flex-direction:column;
-  }
-  .card .rail{height:5px;width:100%}
-  .card-body{padding:18px 18px 16px;display:flex;flex-direction:column;gap:11px;flex:1}
-
-  .tags{display:flex;flex-wrap:wrap;gap:6px}
-  .tag{
-    font-size:12px;font-weight:700;letter-spacing:.04em;
-    background:#f1f2f6;color:var(--muted);
-    padding:3px 8px;border-radius:6px;text-transform:uppercase;
-    font-family:"JetBrains Mono",monospace;
-  }
-  .tag.jp{background:#fbe9e9;color:#b5322f}
-  .tag.kr{background:#ece4f7;color:#6534a5}
-  .tag.eu{background:#dfeaf7;color:#1e5fa3}
-
-  .head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-  .name-block{min-width:0;flex:1 1 auto}
-  .name-block .name{font-weight:900;font-size:19px;letter-spacing:.01em;line-height:1.25}
-  .name-block .issuer{font-size:12px;color:var(--faint);margin-top:2px}
-  .valid{
-    flex:0 0 auto;max-width:44%;text-align:right;
-    font-family:"JetBrains Mono",monospace;font-size:12px;
-    color:var(--muted);line-height:1.4;
-  }
-  .valid span{display:block;color:var(--faint);font-size:12px;letter-spacing:.1em}
+  /* ---------- 卡片清單：一張卡一行 ---------- */
+  .grid{margin-top:8px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+  .card{scroll-margin-top:76px}
+  .card+.card{border-top:1px solid var(--line)}
+  .card-toggle{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:10px 14px;border:0;background:transparent;color:var(--ink);text-align:left;font-size:13px;font-weight:400;line-height:1.55;cursor:pointer}
+  .card-toggle::after{content:"▾";flex:0 0 auto;font-size:18px;line-height:1;color:var(--muted)}
+  .card-toggle[aria-expanded="true"]::after{content:"▴"}
+  .card-toggle:hover .m-name{text-decoration:underline}
+  .rail{flex:0 0 4px;align-self:stretch;border-radius:2px}
+  .card-toggle .m-cap{display:flex;gap:8px;min-width:0}
+  .m-label{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .m-limit{flex:0 0 auto;max-width:60%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .card-toggle .m-value{white-space:nowrap}
+  .card-body{max-width:760px;padding:4px 14px 14px 30px;display:flex;flex-direction:column;gap:11px}
+  .card-body[hidden]{display:none}
+  .card-meta{font-size:12px;color:var(--muted)}
+  .tips{margin:0;padding-left:1.2em;font-size:12.5px;line-height:1.6;color:var(--ink)}
+  .tips li+li{margin-top:4px}
+  .todo-list{list-style:none;margin:0;padding:0 14px 10px 30px}
+  .todo-list .reg-check{display:flex;gap:10px;min-height:44px;color:var(--ink);font-size:13px;font-weight:500}
+  .todo-list .reg-check span:first-of-type{flex:1;min-width:0}
+  .todo-when{flex:0 0 auto;color:var(--amber);font-weight:700}
 
   .pts{
     display:inline-flex;align-self:flex-start;align-items:center;gap:5px;
@@ -225,22 +180,6 @@
   }
   .cap.none{background:#eef0f4;color:var(--muted)}
 
-  .note{
-    font-size:12px;color:var(--muted);line-height:1.5;
-    border-top:1px dashed var(--line);padding-top:10px;
-  }
-  .alert{
-    display:flex;gap:8px;font-size:12px;line-height:1.5;
-    background:var(--amber-soft);color:#6b4a02;
-    border-radius:9px;padding:9px 11px;
-  }
-  .alert b{color:var(--amber)}
-  .alert .ic{flex:0 0 auto;font-weight:700}
-
-  .footer-link{
-    margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px;
-    border-top:1px solid var(--line);padding-top:10px;
-  }
   .official{
     font-size:12px;font-weight:600;color:var(--gain);
     text-decoration:none;display:inline-flex;align-items:center;gap:5px;
@@ -265,8 +204,6 @@
   :focus-visible{outline:3px solid #1763c9;outline-offset:3px}
   .skip-link{position:absolute;left:16px;top:-80px;background:white;padding:12px;z-index:100}
   .skip-link:focus{top:8px}
-  .card{scroll-margin-top:90px}
-  .grid{align-items:start}
   /* 摘要＋展開：卡面預設只列重點優惠，其餘收進原生 details */
   .ctiers{display:flex;flex-direction:column;gap:10px}
   .merchant-search{margin:16px 0;padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--paper,#fff)}
@@ -302,7 +239,6 @@
   details.more>summary::after{content:"▾";font-size:12px}
   details.more[open]>summary::after{content:"▴"}
   details.more>.more-body{display:flex;flex-direction:column;gap:11px;padding:2px 0 8px}
-  .tag.more-tag{background:transparent;border:1px dashed var(--line)}
   .ctier.stale .rate{color:#5b6070}
   .ctier.stale .ctier-label{text-decoration:line-through;text-decoration-color:#9aa1b1}
   .tier.relevant{background:var(--gain-soft);border-radius:8px;padding:8px 4px;border-left:3px solid var(--gain)}
@@ -320,24 +256,23 @@
   .audit-sources{padding-left:20px;line-height:2;margin:8px 0}
   .audit-sources a{color:var(--gain);overflow-wrap:anywhere;display:inline-block;min-height:44px;padding:10px 0}
   .tier-meta a,.official{min-height:44px;display:inline-flex;align-items:center}
-  .card-body,.pts,.cap,.note,.alert,.tier-sub{overflow-wrap:anywhere;min-width:0}
-  a.reco-pill{text-decoration:none;flex-wrap:wrap;max-width:100%}
+  .card-body,.pts,.cap,.tier-sub{overflow-wrap:anywhere;min-width:0}
   .offer-controls{display:flex;gap:16px;flex-wrap:wrap;padding-top:12px;font-size:12px;color:var(--muted)}
   .offer-controls label{display:flex;align-items:center;gap:6px;min-height:32px;cursor:pointer}
   .offer-controls input{width:17px;height:17px;accent-color:var(--gain)}
   .result-status{font-size:12px;color:var(--muted);margin-top:14px}
-  @media(max-width:680px){.own-pill,.chip,.sel-toggle{min-height:44px}.reco-pill{border-radius:12px}.head{flex-wrap:wrap}.valid{overflow-wrap:anywhere}.card-body{padding:16px 14px}.rate{flex-basis:68px;font-size:18px}.pts{max-width:100%;flex-wrap:wrap}}
+  @media(max-width:680px){.own-pill,.chip,.sel-toggle{min-height:44px}.card-toggle{gap:10px;padding:10px 12px}.card-body{padding:4px 12px 14px}.todo-list{padding:0 12px 8px 26px}.rate{flex-basis:68px;font-size:18px}.pts{max-width:100%;flex-wrap:wrap}}
   /* ---------- 第一波：頁首到期膠囊、搜尋優先、就地展開 ---------- */
   .hero-inner{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 18px}
   .hero-inner .asof{flex-basis:100%;margin-top:0}
-  .expiring-pill{cursor:pointer;display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid #ffb4a8;background:transparent;color:#ffffff;font-size:13px;font-weight:700;white-space:nowrap}
-  .expiring-pill b{font-family:"JetBrains Mono",monospace;font-size:14px}
-  .expiring-pill:hover{background:rgba(255,255,255,.1)}
-  .expiring-pill[aria-pressed="true"]{background:#b91c1c;border-color:#ffffff}
+  .todo-pill{cursor:pointer;display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid #ffb4a8;background:transparent;color:#ffffff;font-size:13px;font-weight:700;white-space:nowrap}
+  .todo-pill[hidden]{display:none}
+  .todo-pill b{font-family:"JetBrains Mono",monospace;font-size:14px}
+  .todo-pill:hover{background:rgba(255,255,255,.1)}
+  .todo-pill[aria-pressed="true"]{background:#b91c1c;border-color:#ffffff}
   .asof-mobile{display:none}
   #merchantQuery{font-size:16px}
   .merchant-search{margin:12px 0}
-  .tag.more-tag{cursor:pointer;min-height:24px;font-family:"JetBrains Mono",monospace}
   .meta-fold{border-top:1px dashed var(--line);font-size:12px;color:var(--muted)}
   .meta-fold>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--muted);list-style:none}
   .meta-fold>summary::-webkit-details-marker{display:none}
@@ -345,7 +280,6 @@
   .meta-fold[open]>summary::after{content:"▴"}
   .meta-fold>.meta-body{display:flex;flex-direction:column;gap:6px;padding:0 0 8px}
   .meta-fold>.meta-body .pts{align-self:stretch}
-  .expiring-list{font-size:12px;line-height:1.6;background:#fdecea;color:#7f1d1d;border-radius:8px;padding:6px 10px;overflow-wrap:anywhere}
   .merchant-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
   .m-tag{display:inline-block;font-size:12px;font-weight:600;line-height:1.5;padding:0 7px;border-radius:5px;background:#eef1f6;color:#3d4660}
   .merchant-search .merchant-more{display:flex;align-items:flex-start;gap:10px;width:100%;padding:12px 2px;border:0;border-radius:0;background:transparent;text-align:left;cursor:pointer}
@@ -365,7 +299,6 @@
   .merchant-detail .detail-links{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:4px}
   .merchant-detail .detail-links a{color:var(--gain);font-weight:600}
   #channelAll{font-weight:700}
-  #reco{scroll-margin-top:84px}
   #mainContent{scroll-margin-top:84px}
   @media(max-width:680px){
     header.hero{padding:8px 0;border-bottom-width:3px}
@@ -374,7 +307,7 @@
     h1{font-size:17px;padding-bottom:0;white-space:nowrap}
     header.hero .asof{display:none}
     .asof-mobile{display:block;margin:6px 0 0;font-size:12px;letter-spacing:.04em}
-    .expiring-pill{font-size:12px;padding:0 10px}
+    .todo-pill{font-size:12px;padding:0 10px}
     .tabs{margin-top:8px}
     .tab{padding:10px 16px;min-height:44px}
     .merchant-search{margin:8px 0;padding:12px}
@@ -384,7 +317,6 @@
   }
   @media(max-width:380px){
     h1{font-size:15px}
-    .expiring-pill .ep-days{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
   }
   /* ---------- 第二波：新鮮度、離線、金額試算、我的卡、方案／登錄、查卡按鈕 ---------- */
   /* 深色頁首內的焦點框：#61dbc9 對 #16324f 約 7.9:1 */
@@ -418,7 +350,6 @@
   .reg-check{display:inline-flex;align-items:center;gap:6px;min-height:32px;margin-top:2px;font-size:12px;font-weight:600;color:var(--muted);cursor:pointer}
   .reg-check input:checked + .reg{display:none}
   .reg-check input{width:17px;height:17px;accent-color:var(--gain)}
-  .reco-special{display:contents}
   .search-fab{display:none}
   @media(max-width:768px){
     .search-fab.show{display:inline-flex;align-items:center;justify-content:center;gap:6px;position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;min-height:48px;min-width:48px;padding:0 18px;border-radius:999px;border:2px solid #ffffff;background:#16324f;color:#ffffff;font-size:15px;font-weight:700;box-shadow:0 6px 18px rgba(22,50,79,.35);cursor:pointer}
@@ -438,7 +369,7 @@
     <div class="title-row">
       <h1>信用卡回饋指南</h1>
     </div>
-    <button type="button" class="expiring-pill" id="expiringFilterBtn" aria-pressed="false" onclick="toggleExpiringFilter()">⏳ <span class="ep-days">30 天內</span>到期 <b id="expiringCount">0</b> 張</button>
+    <button type="button" class="todo-pill" id="todoFilterBtn" aria-pressed="false" onclick="toggleTodoFilter()" hidden>待登錄 <b id="todoCount">0</b> 張</button>
     <div class="asof"><span data-asof-month>12</span>月優惠更新 <b data-asof-date>2026/12/25</b></div>
   </div>
 </header>
@@ -491,10 +422,6 @@
     <div class="chip-scroll"><div class="filter-inner" id="chips" role="group" aria-label="消費情境"></div></div>
   </div>
 </div>
-<div class="wrap" id="cashTools">
-  <div class="reco" id="reco"></div>
-</div>
-<div class="wrap"><div class="milestrip hide" id="mileStrip"></div></div>
 
 <main class="wrap" id="mainContent" tabindex="-1">
   <p class="asof asof-mobile"><span data-asof-month>12</span>月優惠更新 <b data-asof-date>2026/12/25</b></p>
@@ -597,7 +524,8 @@ const cards = [
             "direct"
           ],
           "searchType": "cash"
-        }
+        },
+        "narrow": "限台北101館內"
       },
       {
         "rate": "1",
@@ -839,8 +767,10 @@ const cards = [
         }
       }
     ],
-    "note": "館內2%購物金排除禮券、三聯式發票、點數／券折抵部分及官網列示店家（含停車管理處等）。另有國際購物合作、時尚活動邀請、卡氏美容優惠，依101現場規則。",
-    "alert": "市區停車與機場接送／停車／貴賓室的卡別、門檻及額度尚待核實，未套用新鼎極或尊榮鼎極數字；次年免年費門檻亦待確認。"
+    "tips": [
+      "2%購物金不含禮券、三聯式發票、點數或券折抵的部分，以及官網列示的店家（含停車管理處）。",
+      "市區停車、機場接送、機場停車與貴賓室的門檻和額度待確認。"
+    ]
   },
   {
     "id": "unicard",
@@ -3285,12 +3215,15 @@ const cards = [
         ]
       }
     ],
-    "note": "簡單選／任意選每月最多切換30次，按月底最終方案結算。升級UP選當月不可改回，預設次月續訂。上限依官方e point說明表；基本回饋不含歐盟實體與其他非一般消費。 7–9月核卡的新卡友電子支付加碼按核卡次月起3個月適用，9月核卡者為10–12月；申辦已於9/30截止，不能視為10月新申辦優惠。",
     "end": "2027-06-30",
     "fee": "正卡3,000元；首年免，每年消費／玉山自扣／帳單e化可免，附卡免",
     "feeSource": "https://www.esunbank.com/zh-tw/personal/credit-card/intro/bank-card/unicard",
     "feeCheckedAt": "2026-09-08",
-    "alert": "2027/1/1起UP選訂閱費由149點調為199點／月；屈臣氏、昇恆昌、街口支付移出百大，新增美廉社、秀泰影城、好樂迪KTV。"
+    "tips": [
+      "方案每月最多切換30次，以月底最後的方案計算；升級UP選後當月不能改回，次月自動續訂。",
+      "基本回饋不含歐盟實體消費。",
+      "2027/1/1起百大通路移除屈臣氏、昇恆昌、街口支付，新增美廉社、秀泰影城、好樂迪KTV。"
+    ]
   },
   {
     "id": "dawho",
@@ -3537,12 +3470,15 @@ const cards = [
         }
       }
     ],
-    "note": "大戶：月平均財富30萬元、指定信貸自扣或單筆臺幣換外幣5,000元等途徑，次月升級；臺股交割途徑限2026/7/1–12/31新開DAWHO網銀會員。Plus須月平均財富100萬元，再完成單筆換匯5,000元或DAWHO交割臺股現貨交易。新會員至次月底享大戶。",
-    "alert": "外幣海外一般交易才適用國外2%；分期排除，任務加碼另排除保費。加碼按帳單週期，非日曆月；大戶與Plus須依分級FAQ認定。",
     "end": "2027-06-30",
     "fee": "正卡3,000元（不發附卡）；首年免，電子／行動帳單免；否則前12月15萬元或12筆免次年",
     "feeSource": "https://bank.sinopac.com/sinopacBT/personal/credit-card/introduction/bankcard/DAWHO.html",
-    "feeCheckedAt": "2026-10-01"
+    "feeCheckedAt": "2026-10-01",
+    "tips": [
+      "大戶資格：月平均財富30萬元、指定信貸自扣，或單筆臺幣換外幣5,000元等，次月升級；新會員到次月底前享大戶。",
+      "大戶Plus資格：月平均財富100萬元，再加單筆換匯5,000元或用DAWHO交割臺股現貨。",
+      "國外回饋限外幣的海外一般交易；分期不回饋，保費不計任務加碼。"
+    ]
   },
   {
     "id": "sport",
@@ -3721,12 +3657,14 @@ const cards = [
         }
       }
     ],
-    "note": "兩個加碼額度都未使用時：前5,000元5%，其後至10,000元部分享4%，超出剩基本1%；其他消費會先占用運動額度。卡路里須大於0並符合1萬大卡或畫圈10次，最晚次月5日上傳，回饋前完成指定帳戶自扣。 每10天需開啟App更新數據；指定通路亦與支付共用3%加碼池。",
     "end": "2026-12-31",
     "fee": "正卡3,000元／附卡1,500元（6張內免）；首年免、電子／行動帳單取消紙本免。次年商務御璽前12月15萬元或12次；商務鈦金36,000元或12次免",
     "feeSource": "https://bank.sinopac.com/sinopacBT/personal/credit-card/introduction/bankcard/sportcard.html",
     "feeCheckedAt": "2026-10-01",
-    "alert": "官方活動頁混有2025推薦活動及2026上半年橫幅；本案期間取產品頁2026/7/1–12/31，不續約舊期活動。 50／300點上限沿用既有已查證數值；本次活動頁混期，未宣稱另獲Q4上限公告。"
+    "tips": [
+      "兩個加碼都還沒用時：前5,000元5%，到10,000元的部分4%，超過剩基本1%；其他消費也會先用掉運動加碼額度。",
+      "卡路里或畫圈紀錄最晚次月5日上傳，每10天要開一次App更新數據。"
+    ]
   },
   {
     "id": "richart",
@@ -5457,7 +5395,8 @@ const cards = [
                 "online"
               ],
               "searchType": "cash"
-            }
+            },
+            "narrow": "限 Pinkoi"
           }
         ]
       },
@@ -5568,8 +5507,6 @@ const cards = [
         ]
       }
     ],
-    "note": "7大刷至2027/12/31；Chill延至2026/12/31。每日一次，按台灣23:59方案認定，正附卡歸戶。LEVEL2依台新帳戶自扣生效規則；新申辦核卡起60天試用。官網試用範例日期不一致，以60天條文並向銀行確認個人到期日。",
-    "alert": "保費與切換刷合併計算每期消費額上限。Richart Life單筆消費點數折抵：1點1元、每筆最高30%，須結帳前申請（2026/1/6–12/31）；不是整期帳單30%。 Q4 LINE Pay券頁有「不用重複領券」與逐月領券表並存；本表按每月各自領券（11月券10/30、12月券11/30 10:00起）保守處理。",
     "end": "2027-12-31",
     "fee": "依卡等：商務鈦金／商務御璽4,500；御璽／鈦金／晶緻3,000；白金1,500；世界商務6,000元。首年免，次年電子／行動帳單免（公告2026/1/1–2027/12/31）",
     "feeSource": "https://mkp.taishinbank.com.tw/TsCms/marketing/expose/WM_20260708095300794/index.html",
@@ -5577,7 +5514,11 @@ const cards = [
     "pointSources": [
       "https://richartlife.taishinbank.com.tw/taishin-point/rights"
     ],
-    "pointsCheckedAt": "2026-09-08"
+    "pointsCheckedAt": "2026-09-08",
+    "tips": [
+      "每天可切換一次，以台灣時間23:59的方案計算。",
+      "消費可用點數折抵：1點1元、單筆最高30%，要在結帳前申請（2026/12/31止）。"
+    ]
   },
   {
     "id": "cube",
@@ -7676,13 +7617,14 @@ const cards = [
                 "direct"
               ],
               "searchType": "cash"
-            }
+            },
+            "narrow": "限生日月"
           },
           {
             "rate": "3.5",
             "label": "慶生月：新光三越／Uber Eats／Klook",
             "sub": "生日月切換；新光三越不含SKM Park及店中櫃。平台以實際扣款日方案認定。",
-            "cap": "每月消費日信用額度＋50萬元消費额上限",
+            "cap": "每月消費日信用額度＋50萬元消費額上限",
             "start": "2026-10-01",
             "end": "2026-12-31",
             "kind": "limited",
@@ -7738,13 +7680,14 @@ const cards = [
                   "qualifier": "正卡生日月切慶生月；限平台實際扣款"
                 }
               ]
-            }
+            },
+            "narrow": "限生日月"
           },
           {
             "rate": "5",
             "label": "慶生月：FunNow",
             "sub": "限正卡生日月，實際扣款當日切換慶生月；非所有訂位平台適用。",
-            "cap": "每月消費日信用額度＋50萬元消費额上限",
+            "cap": "每月消費日信用額度＋50萬元消費額上限",
             "start": "2026-10-01",
             "end": "2026-12-31",
             "kind": "limited",
@@ -7772,7 +7715,8 @@ const cards = [
                 "online"
               ],
               "searchType": "cash"
-            }
+            },
+            "narrow": "限生日月"
           }
         ]
       },
@@ -7974,8 +7918,6 @@ const cards = [
         ]
       }
     ],
-    "note": "LEVEL2為3%，秋日遊獨立列限時方案，不混入常態。童樂匯需家長為法定代理人／監護人，雙方有效存戶，子女2008/6/1以後出生；每月20日前符合次月生效。固定回饋切入有鎖定，其他方案通常共用每日一次切換。",
-    "alert": "2027新制：趣旅行移除Booking.com與Airbnb；3/1起每月適用消費額由信用額度＋50萬降為＋20萬。不同方案需切換，不能疊加。",
     "end": "2027-06-30",
     "fee": "正卡1,800元／附卡免；首年免，電子帳單或正卡年12筆或正附年18萬元任一免",
     "feeSource": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube",
@@ -7984,7 +7926,11 @@ const cards = [
       "https://www.cathaybk.com.tw/cathaybk/promo/event/credit-card/discount/2026/pointannounceInfo05/index.html",
       "https://www.cathaybk.com.tw/eservice/bonus/IndexS0?act=view&id=1"
     ],
-    "pointsCheckedAt": "2026-09-08"
+    "pointsCheckedAt": "2026-09-08",
+    "tips": [
+      "不同方案要先切換、不能疊加；通常每天可切換一次，固定回饋切入後會鎖定。",
+      "童樂匯：家長須為法定代理人或監護人、雙方都是有效存戶、子女2008/6/1以後出生；每月20日前符合，次月生效。"
+    ]
   },
   {
     "id": "dbs-aov",
@@ -8442,7 +8388,7 @@ const cards = [
       {
         "rate": "+5",
         "label": "摘星假期：國旅滿2萬元限量回饋",
-        "sub": "指定國內住宿／交通／遊樂通路月滿20,000元；每月消費總額由高至低取500名，同額按首笔交易日。住宿排除訂房平台、旅行社代訂及附設餐廳；Klook／KKday限台灣且台幣交易。不推算其他疊加。",
+        "sub": "指定國內住宿／交通／遊樂通路月滿20,000元；每月消費總額由高至低取500名，同額按首筆交易日。住宿排除訂房平台、旅行社代訂及附設餐廳；Klook／KKday限台灣且台幣交易。不推算其他疊加。",
         "cap": "每人每月1,000元、活動4,000元；每月500名",
         "capPeriod": "month",
         "start": "2026-09-01",
@@ -8643,12 +8589,15 @@ const cards = [
         }
       }
     ],
-    "note": "生活玩家精選通路不含一般LINE Pay，但另有星耀資格活動。小額支付特店僅享9%加碼，不能一律當10%。",
-    "alert": "指定地區與生活玩家加碼分別計月上限，歐洲加碼算法不同。",
     "end": "2027-06-30",
     "fee": "正卡3,000元／附卡免；首年免，年度12筆或3萬元或全年電子帳單免次年（年度起算待確認）",
     "feeSource": "https://www.dbs.com.tw/personal-zh/cards/dbs-aov/index.html",
-    "feeCheckedAt": "2026-10-01"
+    "feeCheckedAt": "2026-10-01",
+    "tips": [
+      "生活玩家精選通路不含一般LINE Pay。",
+      "小額支付特店只享9%加碼，不是10%。",
+      "指定地區與生活玩家的加碼上限分開計算。"
+    ]
   },
   {
     "id": "dbs-eco",
@@ -9023,7 +8972,7 @@ const cards = [
       {
         "rate": "+5",
         "label": "摘星假期：國旅滿2萬元限量回饋",
-        "sub": "指定國內住宿／交通／遊樂通路月滿20,000元；每月消費總額由高至低取500名，同額按首笔交易日。住宿排除訂房平台、旅行社代訂及附設餐廳；Klook／KKday限台灣且台幣交易。不推算其他疊加。",
+        "sub": "指定國內住宿／交通／遊樂通路月滿20,000元；每月消費總額由高至低取500名，同額按首筆交易日。住宿排除訂房平台、旅行社代訂及附設餐廳；Klook／KKday限台灣且台幣交易。不推算其他疊加。",
         "cap": "每人每月1,000元、活動4,000元；每月500名",
         "capPeriod": "month",
         "start": "2026-09-01",
@@ -9224,8 +9173,6 @@ const cards = [
         }
       }
     ],
-    "note": "海外及eco加碼為帳單期。聚餐用星刷與Apple Pay北捷皆需每月登錄、名額依排序，列於限時活動，不進推薦排名。",
-    "alert": "星耀理財優惠另有資格，非人人適用。8/31到期的16%行動支付加碼與9/30到期的新戶LINE Pay加碼已移除，官網未見續辦。",
     "end": "2026-12-31",
     "fee": "正卡3,000元／附卡免；首年免，年度12筆或3萬元或全年電子帳單免次年（年度起算待確認）",
     "feeSource": "https://www.dbs.com.tw/personal-zh/cards/dbs_eco/index.html",
@@ -9676,11 +9623,13 @@ const cards = [
         }
       }
     ],
-    "note": "指定通路國內1%＋3%、國外2.5%＋3%，依通路／國別判定。扣款禮5%是首次申辦180天內前三次自扣各200元，非永久消費加碼。",
     "end": "2027-07-31",
     "fee": "正附各1,000元；首年免，有效電子帳單期間免，或年消費6萬元免次年",
     "feeSource": "https://activity.ubot.com.tw/LINEBankCard/index.htm",
-    "feeCheckedAt": "2026-10-01"
+    "feeCheckedAt": "2026-10-01",
+    "tips": [
+      "扣款禮5%：首次申辦180天內，前三次自扣各200元，不是長期加碼。"
+    ]
   },
   {
     "id": "breeze",
@@ -9840,7 +9789,7 @@ const cards = [
       {
         "rate": "9折",
         "label": "館內精選專櫃／美食／超市折扣",
-        "sub": "百間精選專櫃、美食餐廳、微風超市，9折起台大館櫃位清單另載僅至2026/7/24，不視為十月仍適用。",
+        "sub": "百間精選專櫃、美食餐廳、微風超市，9折起；台大館櫃位清單只寫到2026/7/24。",
         "cap": "官方未載次數／金額上限；部分專櫃及商品除外，不與其他折扣並用",
         "scenarios": [],
         "end": "2026-12-31",
@@ -10182,12 +10131,13 @@ const cards = [
         }
       }
     ],
-    "note": "百貨免費停車與市區停車為獨立權益；無限卡館內4H不限金額已逐格核對。舊滿額刷卡金仍僅至2024/12/31；市區停車新主表與舊細則期間矛盾，均保留待核實。",
     "end": "2026-12-31",
     "fee": "正附各5,000元；首年免。每張卡年費到期日往前一年，依同身分證一般消費達30萬元免、15萬至未滿30萬收2,500元，否則5,000元",
-    "alert": "百貨停車不限消費4小時；市區停車另需前月8,000元。市區停車主公告至2027/1/31，但細則仍殘留舊年度日期。舊滿額刷卡金2026續行待確認，不列排行。",
     "feeSource": "https://card.ubot.com.tw/eCard/fee/24B/index.html",
-    "feeCheckedAt": "2026-10-01"
+    "feeCheckedAt": "2026-10-01",
+    "tips": [
+      "市區停車公告到2027/1/31，但細則仍寫舊日期，使用前請先確認。"
+    ]
   },
   {
     "id": "mcard",
@@ -10739,12 +10689,13 @@ const cards = [
         }
       }
     ],
-    "note": "交通旅遊6%的300元是整體回饋上限，不是僅5%加碼。跨場景250元活動至12/31，每戶每月一次、整段最多兩份；每月1,000份，需三場景及滿5,000元。",
     "end": "2026-12-31",
     "fee": "正附各1,000元；首年免，年6萬元或6次免次年，或有效電子帳單免",
     "feeSource": "https://activity.ubot.com.tw/2026Mcard/index.htm",
     "feeCheckedAt": "2026-10-01",
-    "alert": "舊一般消費表仍載海外非實體1.5%，本層採2026/2/1起海外升級條款3%。Mastercard最高20%各商戶細項未核實，不列通用推薦。"
+    "tips": [
+      "跨場景250元活動（2026/12/31止）：每月1,000份，需三種場景且滿5,000元；每戶每月一次、整段最多兩份。"
+    ]
   },
   {
     "id": "jihe",
@@ -11682,12 +11633,14 @@ const cards = [
         }
       }
     ],
-    "note": "2027上半年日本實體3.5%，加 Apple／Google Pay 為6%，熱門商店最高9%；自扣與行動支付兩項加碼都要先登錄。",
     "end": "2027-06-30",
     "fee": "正附各1,000元；首年免，年消費1萬元或10次免次年，或有效電子帳單免",
     "feeSource": "https://activity.ubot.com.tw/2026JiHoCard/japan.htm",
     "feeCheckedAt": "2026-10-01",
-    "alert": "2027是新一期活動，1/1起須另外登錄，登錄前的消費不補。交通卡儲值1.5%官網只寫到2026/12/31，之後是否續辦待核實。"
+    "tips": [
+      "2027/1/1起是新一期活動，要另外登錄，登錄前的消費不補。",
+      "交通卡儲值1.5%官網只寫到2026/12/31，之後是否續辦待確認。"
+    ]
   },
   {
     "id": "green",
@@ -12338,11 +12291,13 @@ const cards = [
         }
       }
     ],
-    "note": "綠色6%的300元不可直接當5%加碼額度而保證可刷6,000元，已撤下此試算。代扣回饋按入帳月；大眾運輸按資料回傳月。",
     "end": "2026-12-31",
     "fee": "正附各1,000元；首年免。每張卡年費到期日往前一年，依同身分證消費滿6萬元或6次免，或有效電子化帳單期間免",
     "feeSource": "https://card.ubot.com.tw/eCard/fee/64A/index.html",
-    "feeCheckedAt": "2026-10-01"
+    "feeCheckedAt": "2026-10-01",
+    "tips": [
+      "代扣繳回饋按入帳月計算。"
+    ]
   },
   {
     "id": "costco",
@@ -12547,7 +12502,7 @@ const cards = [
         "hi": true,
         "label": "精選航空／旅行社／訂房／免稅店（需登錄）",
         "sub": "中華、長榮、星宇等航空／易遊網、雄獅等旅行社／昇恆昌、采盟免稅店，基本1% + 加碼2%",
-        "cap": "與海外實體共用600元／消費日曆月；只刷本層可刷30,000",
+        "cap": "與海外實體共用600元／消費日曆月；只刷這一項可刷30,000",
         "scenarios": [
           "旅遊機票"
         ],
@@ -12658,7 +12613,8 @@ const cards = [
             "online"
           ],
           "searchType": "cash"
-        }
+        },
+        "narrow": "限好市多專區"
       },
       {
         "rate": "0.5",
@@ -12841,12 +12797,14 @@ const cards = [
         }
       }
     ],
-    "note": "旅遊兩層共用600元消費月額度，雙月請款／發放不代表雙月重置。年費依等級，不含好市多會員費；好多金有年度到期機制。",
-    "alert": "10月精選旅遊加碼登錄代碼1002，10/1起限5萬名；5%／3%兩層共用每戶每月600元加碼上限。名額餘額未確認。",
     "end": "2027-12-31",
     "fee": "鈦金1,800／鈦商3,000／世界5,000元，附卡免、首年免。次年鈦金／鈦商6萬或12次、世界36萬；會員／電子帳單替代豁免不含世界卡",
     "feeSource": "https://www.fubon.com/banking/Personal/credit_card/all_card/Costco/costco.htm",
-    "feeCheckedAt": "2026-09-08"
+    "feeCheckedAt": "2026-09-08",
+    "tips": [
+      "年費不含好市多會員費；好多金有年度到期機制。",
+      "精選旅遊加碼限5萬名（10/1起），登錄代碼1002。"
+    ]
   },
   {
     "id": "fubon-j",
@@ -13060,7 +13018,7 @@ const cards = [
       {
         "rate": "2",
         "label": "一卡通票證大眾運輸2%",
-        "sub": "2026全年，每卡消費月累積100元、正附分算，不含高鐵；舊加油2%另待確認。",
+        "sub": "2026全年，每卡消費月累積100元、正附分算，不含高鐵。",
         "cap": "無上限",
         "scenarios": [],
         "end": "2026-12-31",
@@ -13223,12 +13181,14 @@ const cards = [
         }
       }
     ],
-    "note": "已以即時官網確認第四季續行。日韓泰基本3%須電子帳單或本行自扣；J Points另須綁定LINE Pay。6%加碼每季1,000元，交通卡7%加碼200元／戶跨季定義仍待確認。",
     "end": "2026-12-31",
     "fee": "正卡1,800元，附卡免、首年免；年6萬元或12次免次年。至2026年底另可電子帳單／銀行LINE好友／本行自扣任一免",
     "feeSource": "https://www.fubon.com/banking/personal/credit_card/all_card/omiyage/omiyage.htm",
     "feeCheckedAt": "2026-09-08",
-    "alert": "Q4日韓泰6%與日本交通卡10%均續至12/31；10/20 16:00與10/18 16:00分別開放登錄，不同活動須各自登錄。"
+    "tips": [
+      "J Points另須綁定LINE Pay。",
+      "不同活動要各自登錄。"
+    ]
   },
   {
     "id": "ubear",
@@ -14002,12 +13962,13 @@ const cards = [
         }
       }
     ],
-    "note": "網購加碼上限與訂閱總回饋上限分開計算，均為帳單週期。新申辦加碼另有資格與期限，不併入常態推薦。",
-    "alert": "新戶加碼有各自核卡後適用期間；非所有舊卡友都能享有。常態網購3%、訂閱10%續至2027/02/28。",
     "end": "2027-02-28",
     "fee": "正卡3,000元；首年免，帳單e化／玉山自扣／任一消費可免，附卡免",
     "feeSource": "https://www.esunbank.com/zh-tw/personal/credit-card/intro/bank-card/u-bear",
-    "feeCheckedAt": "2026-09-08"
+    "feeCheckedAt": "2026-09-08",
+    "tips": [
+      "網購加碼與訂閱回饋的上限分開計算，都以帳單週期計。"
+    ]
   },
   {
     "id": "pi",
@@ -14447,12 +14408,13 @@ const cards = [
         }
       }
     ],
-    "note": "一般消費加碼依日曆月累計、每月擇優一次，舊一期已登錄者不用重登。Pi拍錢包加碼單筆需滿499元。保費不計入一般消費加碼。 新登錄自登錄月份生效，之前月份不追溯；10/1未查到核心方案異動。",
-    "alert": "本期至2027/02/28；Pi拍錢包最高5%仍須單筆499元、登錄與自扣。300 P幣是否含基本回饋的封頂算法待確認。",
     "end": "2027-02-28",
     "fee": "正卡3,000元，首年免；附卡免。每年有消費可免年費（Pi官方FAQ；其他減免途徑待確認）",
     "feeSource": "https://web.piapp.com.tw/faq/ic18122204/",
-    "feeCheckedAt": "2026-09-08"
+    "feeCheckedAt": "2026-09-08",
+    "tips": [
+      "一般消費加碼每月擇優一次，不含保費；上一期登錄過的不用重登，新登錄從當月生效、不回溯。"
+    ]
   },
   {
     "id": "kumamon",
@@ -15688,12 +15650,15 @@ const cards = [
         }
       }
     ],
-    "note": "日本指定商店加碼依帳單期，PayPay回饋依日曆季，兩者不共用也不疊加。指定商店須能辨識請款名稱，訂房須由日本商店請款。",
-    "alert": "2027/1/1起指定商店加碼上限由每期500元降為400元。日本PayPay現有3.5%只到2026/12/31，新制條款前後不一，用前先向玉山確認。",
     "end": "2027-06-30",
     "fee": "正卡3,000元；首年免，次年帳單e化／玉山自扣／任一消費可免，附卡免",
     "feeSource": "https://www.esunbank.com/zh-tw/personal/credit-card/intro/bank-card/kumamon_card",
-    "feeCheckedAt": "2026-09-08"
+    "feeCheckedAt": "2026-09-08",
+    "tips": [
+      "指定商店加碼依帳單期、PayPay回饋依季計算，兩者不共用也不疊加。",
+      "指定商店須能從請款名稱辨識，訂房須由日本商店請款。",
+      "日本PayPay 3.5%只到2026/12/31；新制條款前後不一，用前先向玉山確認。"
+    ]
   },
   {
     "id": "hsbc-travel",
@@ -15813,7 +15778,7 @@ const cards = [
       {
         "rate": "權益",
         "label": "機場接送4次／權益年度",
-        "sub": "刷全额機票或達官方團費門檻；限定服務區域，預約條件以原文為準。",
+        "sub": "刷全額機票或達官方團費門檻；限定服務區域，預約條件以原文為準。",
         "cap": "2026/07/01～2027/06/30共4次",
         "start": "2026-07-01",
         "end": "2027-06-30",
@@ -15843,11 +15808,13 @@ const cards = [
         }
       }
     ],
-    "note": "2026Q4累哩細則已讀取，國內18元／海外10元每旅遊積分不變。官網首刷禮期間2026/10/1–12/31：核卡30天消費1萬元及登入Card+、60天內繳全額年費並設定電子或行動帳單，送8,000積分；新舊戶完整資格未核實（活動詳情讀取失敗），不推定人人適用。",
     "end": null,
     "fee": "正卡8,000元（無年費優惠辦法）",
     "feeCheckedAt": "2026-09-08",
-    "feeSource": "https://www.hsbc.com.tw/content/dam/hsbc/tw/docs/credit-cards/product-tour.pdf"
+    "feeSource": "https://www.hsbc.com.tw/content/dam/hsbc/tw/docs/credit-cards/product-tour.pdf",
+    "tips": [
+      "首刷禮（2026/10/1–12/31）：核卡30天內消費1萬元並登入Card+，60天內繳全額年費並設定電子或行動帳單，送8,000積分；新舊戶資格待確認。"
+    ]
   },
   {
     "id": "ctbc-ci",
@@ -16057,16 +16024,18 @@ const cards = [
         }
       }
     ],
-    "note": "首次申辦之華夏金卡2年需繳年費、綁定會員、首刷後申請，並非續卡每年再送。首刷最優20,000哩，原30天8,888元與17,000＋3,000拆分尚待確認；不視為已核實。",
     "end": null,
     "fee": "正卡22,000元，附卡免；鼎尊無免年費辦法",
     "feeCheckedAt": "2026-09-08",
     "feeSource": "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/CTBCCI/feature.html",
-    "alert": "指定2倍與生日3倍加碼共用每月額度，正附上限分算；基本上限及加碼月份重置定義仍待確認。",
     "pointSources": [
       "https://www.ctbcbank.com/twrbo/zh_tw/cc_index/cc_feedback/cc_mileage_index/cc_mileage_cal.html"
     ],
-    "pointsCheckedAt": "2026-10-01"
+    "pointsCheckedAt": "2026-10-01",
+    "tips": [
+      "首次申辦送的2年華夏金卡，須繳年費、綁定會員、首刷後申請；續卡不會每年再送。",
+      "首刷最優20,000哩，門檻待確認。"
+    ]
   },
   {
     "id": "cathay-eva",
@@ -16333,12 +16302,14 @@ const cards = [
         }
       }
     ],
-    "note": "官網首刷細則已確認2026年核卡：繳全額年費，60日內消費且請款滿1萬元送35,000哩；首次申辦長榮正卡新戶滿5萬元共50,000哩，每戶一次，同日核發正附卡合併，保費等排除。手冊續卡全額年費20,000哩；官網另列最高30,000哩，滿額加碼門檻本輪未核實。2027 U.First預告不套入2026權益。",
     "end": null,
     "fee": "正卡20,000元",
     "feeCheckedAt": "2026-10-01",
     "feeSource": "https://www.cathaybk.com.tw/cathaybk/-/media/fddd4d9d98754438a663ee9129eb345a.pdf",
-    "alert": "10元／哩僅適用指定類別、共用每年20萬哩總回饋額度；不推定2027政策。"
+    "tips": [
+      "首刷禮（2026年核卡）：繳全額年費，60日內消費且請款滿1萬元送35,000哩；首次申辦長榮正卡的新戶滿5萬元共50,000哩。每戶一次，保費等不計。",
+      "續卡繳全額年費送20,000哩；最高30,000哩的加碼門檻待確認。"
+    ]
   },
   {
     "id": "esun-starlux",
@@ -16757,12 +16728,14 @@ const cards = [
         }
       }
     ],
-    "note": "本卡為世界卡：貴賓室12次，一般資格接送2趟。私銀／極致會員與登峰／菁英會員條件另列官網。續卡繳全額年費送5,000哩（2026）。 2026/9/1–12/31首次申辦及核卡、符合首刷禮且核卡30天內首次設定玉山帳戶自扣，加贈1,000哩，每正卡一次。前期續卡優惠碼開票及旅遊滿額活動至9/30，十月續行未核實。",
     "end": null,
     "fee": "正卡6,000元，附卡免；世界卡無免年費條件",
-    "alert": "更正舊資料：並非貴賓室6次、所有人接送4趟；已分別連結世界卡專屬細則。",
     "feeCheckedAt": "2026-10-01",
-    "feeSource": "https://www.esunbank.com/zh-tw/personal/credit-card/intro/co-branded-card/starlux-card"
+    "feeSource": "https://www.esunbank.com/zh-tw/personal/credit-card/intro/co-branded-card/starlux-card",
+    "tips": [
+      "續卡繳全額年費送5,000哩（2026年）。",
+      "2026/9/1–12/31首次申辦並核卡、符合首刷禮，且核卡30天內首次設定玉山帳戶自扣，加贈1,000哩（每正卡一次）。"
+    ]
   },
   {
     "id": "ctbc-linepay",
@@ -17011,15 +16984,14 @@ const cards = [
               "qualifier": "限台港澳指定商品、指定入口與代碼CTBCLP26CH5；LINE Pay Visa卡；每帳號一次"
             }
           ]
-        }
+        },
+        "narrow": "限 Klook 指定商品"
       }
     ],
-    "note": "即時HTTP已確認海外5%續行2026/10/1–12/31，另建Q4層；450點是加碼2.2%的整檔歸戶上限，非每週重置。每週登錄3000名不等於保證回饋，另限總20000名。部分歐洲國家排除清單待複核。Q3海外舊層與中秋／國慶Klook檔均已到期移除；Klook聖誕檔11/20–12/31另建一層。",
     "end": "2026-12-31",
     "fee": "一般卡正卡1,800元／附卡900元；電子／行動帳單或LINE Pay綁卡可享免年費資格，依年費產生時公告",
     "feeSource": "https://service.ctbcbank.com/FAQ/Page01?kmid=11631@km",
-    "feeCheckedAt": "2026-09-08",
-    "alert": "基本1%不受「海外面對面」限制；Klook不得將12%點數與8%折扣碼相加成20%回饋。"
+    "feeCheckedAt": "2026-09-08"
   }
 ];
 
@@ -17050,12 +17022,22 @@ function compareCaps(a,b){
   if(ra!==rb)return ra-rb;
   return b.cap-a.cap;
 }
-function compareCards(a,b,s){
- const x=bestOffer(a,s),y=bestOffer(b,s);
- return compareCaps({cap:x?.capSpend,period:x?.capPeriod},{cap:y?.capSpend,period:y?.capPeriod});
-}
-function rateActive(c,s){return !!bestOffer(c,s);}
 const scenarios = ["全部","LINE Pay","全支付","Pi 拍錢包","台新Pay","Apple/Google/Samsung Pay","無腦日常","網購","影音訂閱","美食外送","旅遊機票","旅日","旅韓","旅歐美","售票電玩","好市多","百貨","悠遊卡加值","綠色消費","停車","保費"];
+// 上面是資料分類（validate-data 也會讀）；畫面上的按鈕只留常用的，支付工具合併成一個，其餘分類用搜尋找（MERCHANT_CATEGORIES）。
+const SCENARIO_GROUPS={'行動支付':['LINE Pay','全支付','Pi 拍錢包','台新Pay','Apple/Google/Samsung Pay'],'旅韓／歐美':['旅韓','旅歐美']};
+const SCENARIO_CHIPS=[['全部','全部'],['無腦日常','日常消費'],['網購','網購'],['行動支付','行動支付'],['美食外送','美食外送'],['百貨','百貨'],['旅遊機票','旅遊機票'],['旅日','旅日'],['旅韓／歐美','旅韓／歐美']];
+const OVERSEAS_SCENARIOS=['旅日','旅韓','旅歐美','旅韓／歐美'];
+const PART_LABEL={'旅韓':'韓國','旅歐美':'歐美'};
+const scenarioParts=s=>SCENARIO_GROUPS[s]||[s];
+const inScenario=(list,s)=>scenarioParts(s).some(p=>(list||[]).includes(p));
+// 情境的回饋數字；合併情境取最高的一項，若只有部分項目適用則列在 parts（畫面標「限 …」）
+function scenarioValue(t,s){
+  const all=scenarioParts(s),base=NUM_RATE.test(t.rate)?parseFloat(t.rate):NaN;
+  const found=all.filter(p=>t.scenarios?.includes(p)).map(p=>({p,v:t.scenarioRates?.[p]??base})).filter(x=>Number.isFinite(x.v));
+  if(!found.length)return null;
+  const value=Math.max(...found.map(x=>x.v)),parts=found.filter(x=>x.v===value).map(x=>x.p);
+  return {value,parts:parts.length<all.length?parts:[]};
+}
 let activeScenario = "全部";
 let activeTab = "cash";
 let showLimited=true,excludeNew=true;
@@ -17063,8 +17045,11 @@ function offerActive(t,now=Date.now()){
   return (!t.start || now>=Date.parse(t.start+'T00:00:00+08:00')) && !expired(t.end,now);
 }
 function offerAllowed(t){return (showLimited||t.kind!=='limited')&&(!excludeNew||t.audience!=='new');}
-function refreshOffers(){recoExpanded=false;recoSpecialOpen=false;updateSelectorUI();renderReco();renderGrid();renderMileStrip();renderMerchantSearch();}
-function focusCard(id){document.getElementById('card-'+id)?.focus({preventScroll:true});}
+function refreshOffers(){updateSelectorUI();renderGrid();renderMerchantSearch();}
+function setScenario(scn){
+  activeScenario=scn;todoOnly=false;
+  document.querySelectorAll('.chip').forEach(x=>{const on=x.dataset.scn===scn;x.classList.toggle('active',on);x.setAttribute('aria-pressed',String(on));});
+}
 const isMileCard = c => c.tags.includes("哩程");
 const tabCards = () => cards.filter(c => isMileCard(c) === (activeTab==="mile"));
 // 「全部」視圖依發卡行分組（以資料中首次出現順序為組序，組內維持原順序）
@@ -17177,7 +17162,7 @@ function checkDateRollover(){
   return true;
 }
 function renderAll(){
-  renderSelector();renderFreshness();renderReco();renderGrid();renderMileStrip();renderMerchantSearch();
+  renderSelector();renderFreshness();renderGrid();renderMerchantSearch();
 }
 let selCollapsed=true;
 function toggleSelector(){selCollapsed=!selCollapsed;updateSelectorUI();}
@@ -17187,57 +17172,47 @@ function updateSelectorUI(){
   document.getElementById('selToggle').setAttribute('aria-expanded',String(!selCollapsed));
 }
 
-// ---------- 頁首「30 天內到期」快速篩選 ----------
-const EXPIRING_DAYS=30;
-let expiringOnly=false;
+// ---------- 頁首「待登錄」：只提醒需要動手的事 ----------
+// 我的卡裡還沒登錄／領券、而且 30 天內結束或開始的優惠；單純到期不提醒（多數優惠同一天到期，提醒等於沒有提醒）。
+const TODO_DAYS=30;
+let todoOnly=false;
 function daysLeft(end){return Math.ceil((Date.parse(end+'T00:00:00+08:00')+86400000-Date.now())/86400000);}
-function endingSoon(end){return !!end&&!expired(end)&&daysLeft(end)<=EXPIRING_DAYS;}
-// 卡片本身 end，或任一目前啟用（已開始、未過期、符合篩選）的子方案／優惠層 end 落在今天起 30 天內
-function expiringOffers(c){
-  const list=[];
-  if(endingSoon(c.end))list.push({label:'卡片權益',end:c.end});
-  for(const o of cardOffers(c))if(offerActive(o.t)&&offerAllowed(o.t)&&endingSoon(o.t.end))list.push({label:(o.s?o.s+'／':'')+o.t.label,end:o.t.end});
-  return list;
+const shortDate=d=>Number(d.slice(5,7))+'/'+Number(d.slice(8));
+function pendingOffers(c){
+  const near=d=>!!d&&daysLeft(d)<=TODO_DAYS;
+  return cardOffers(c).filter(o=>needsRegistration(o.t)&&offerAllowed(o.t)&&!o.t.suspendRanking&&!registeredOffers.has(o.key)&&!expired(o.t.end)&&near(offerActive(o.t)?o.t.end:o.t.start))
+    .map(o=>({key:o.key,label:plainText(o.t.label),when:offerActive(o.t)?'到 '+shortDate(o.t.end):shortDate(o.t.start)+' 開始'}));
 }
-const isExpiringSoon=c=>expiringOffers(c).length>0;
-function expiringCount(){return scopeCards().filter(isExpiringSoon).length;}
-function updateExpiringUI(){
-  const btn=document.getElementById('expiringFilterBtn');
-  document.getElementById('expiringCount').textContent=String(expiringCount());
-  btn.setAttribute('aria-pressed',String(expiringOnly));
-  btn.title=expiringOnly?'再按一次取消「30 天內到期」篩選':'只顯示 30 天內到期的卡片';
+const todoCards=()=>tabCards().filter(c=>ownedCards.has(c.id)&&pendingOffers(c).length);
+function updateTodoUI(){
+  const btn=document.getElementById('todoFilterBtn'),n=todoCards().length;
+  document.getElementById('todoCount').textContent=String(n);
+  btn.hidden=!n&&!todoOnly;
+  btn.setAttribute('aria-pressed',String(todoOnly));
 }
-function toggleExpiringFilter(){
-  expiringOnly=!expiringOnly;
-  // 推薦列、哩程比較列與卡片牆同步，避免膠囊連到被篩掉的卡
-  recoExpanded=false;recoSpecialOpen=false;
-  renderReco();
+function toggleTodoFilter(){
+  const on=!todoOnly;
+  setScenario('全部');todoOnly=on;
   renderGrid();
-  renderMileStrip();
-  if(expiringOnly)document.getElementById('mainContent')?.scrollIntoView?.({block:'start'});
+  if(on)document.getElementById('mainContent')?.scrollIntoView?.({block:'start'});
 }
 
 function switchTab(tab){
   if(tab===activeTab) return;
   activeTab = tab;
-  activeScenario = "全部";
-  recoExpanded = false;
+  setScenario('全部');
   document.getElementById('tabCash').classList.toggle('active', tab==='cash');
   document.getElementById('tabMile').classList.toggle('active', tab==='mile');
   document.getElementById('tabCash').setAttribute('aria-pressed',String(tab==='cash'));
   document.getElementById('tabMile').setAttribute('aria-pressed',String(tab==='mile'));
-  document.getElementById('cashTools').style.display=tab==='mile'?'none':'';
   document.querySelector('.filter').style.display = tab==='mile' ? 'none' : '';
-  document.querySelectorAll('.chip').forEach(x=>{x.classList.toggle('active', x.textContent==='全部');x.setAttribute('aria-pressed',String(x.textContent==='全部'));});
   // 搜尋字保留，但交易方式依分頁重新判定，並在輸入框明確標示目前搜尋的是哪一類卡
   merchantChannel=defaultMerchantChannel(merchantQuery);merchantChannelPicked=false;
   const input=document.getElementById('merchantQuery');
   input.placeholder=tab==='mile'?'搜尋哩程卡適用商家／消費，例如：Agoda、國外一般消費':'例如：7-11、LINE Pay、網購、日本';
   document.getElementById('merchantQueryLabel').textContent=tab==='mile'?'哩程卡適用商家或消費項目':'商家或消費項目';
   renderSelector();
-  renderReco();
   renderGrid();
-  renderMileStrip();
   renderMerchantSearch();
 }
 
@@ -17251,7 +17226,7 @@ function renderSelector(){
   updateSelectorUI();
 }
 function renderScope(){
-  renderOwnedScope();recoExpanded=false;recoSpecialOpen=false;renderReco();renderGrid();renderMileStrip();renderMerchantSearch();
+  renderOwnedScope();renderGrid();renderMerchantSearch();
 }
 function toggleOwned(id){
   if(!CARD_IDS.has(id))return;
@@ -17280,13 +17255,8 @@ function rateSuffix(r){
   return /^\+?[0-9.]+$/.test(r) ? '%' : '';
 }
 
-// 到期角標：30天內到期→紅標「即將到期」；已過期→灰標「已到期」
-function expBadge(c){
-  const end=c.end;if(!end)return'';
-  if(expired(end))return`<span class="expire ended">已到期 請確認新方案</span>`;
-  if(daysLeft(end)<=EXPIRING_DAYS)return`<span class="expire">⏳ 即將到期 ${end.slice(5).replace('-','/')}止</span>`;
-  return'';
-}
+// 整張卡的權益期間已過才標示；快到期不另外提醒（期間就寫在旁邊）
+function expBadge(c){return c.end&&expired(c.end)?'<span class="expire ended">已到期 請確認新方案</span>':'';}
 
 function renderAudit(c){
   const sources=new Map();
@@ -17306,7 +17276,7 @@ function renderAudit(c){
 // ---------- 摘要＋展開 ----------
 const PERIOD_LABEL={month:'日曆月',postingMonth:'入帳月',reportingMonth:'回報月',paymentMonth:'繳款月',statement:'每期帳單',quarter:'日曆季',campaign:'活動期間',year:'曆年',benefitYear:'權益年度'};
 const NUM_RATE=/^[0-9]+(?:\.[0-9]+)?(?:元\/哩)?$/;
-const SUMMARY_MAX=3,TAG_MAX=5;
+const SUMMARY_MAX=3;
 // 把 schemes/tiers 攤平成 [{t,s}]，並把方案層的 source/end 下放到每層（與 renderTier 既有邏輯一致）
 function cardOffers(c){
   if(c.schemes)return c.schemes.flatMap((s,si)=>s.tiers.map((t,ti)=>({key:`${c.id}:scheme:${si}:${ti}`,t:{...t,source:t.source||s.source||c.url,end:t.end||s.end},s:s.name})));
@@ -17316,13 +17286,13 @@ function cardOffers(c){
 // 「全部」→一般方案依 hi／回饋高低，方案卡每個方案只取一層。t.highlight===true 可手動釘選。
 function pickHighlights(c,scn,live){
   const mile=isMileCard(c);
-  const val=o=>o.t.scenarioRates?.[scn] ?? parseFloat(o.t.rate);
+  const val=o=>scenarioValue(o.t,scn)?.value ?? parseFloat(o.t.rate);
   const better=(a,b)=>mile?val(a)-val(b):val(b)-val(a);
   const ok=live.filter(o=>offerActive(o.t)&&!o.t.suspendRanking);
   const picks=[];
   const add=o=>{if(picks.length<SUMMARY_MAX&&!picks.includes(o)&&!picks.some(p=>p.t.label===o.t.label))picks.push(o);};
-  ok.filter(o=>o.t.highlight&&(scn==='全部'||o.t.scenarios?.includes(scn))).forEach(add);
-  if(scn!=='全部')ok.filter(o=>NUM_RATE.test(o.t.rate)&&o.t.scenarios?.includes(scn)).sort(better).forEach(add);
+  ok.filter(o=>o.t.highlight&&(scn==='全部'||inScenario(o.t.scenarios,scn))).forEach(add);
+  if(scn!=='全部')ok.filter(o=>NUM_RATE.test(o.t.rate)&&inScenario(o.t.scenarios,scn)).sort(better).forEach(add);
   // 選了情境就只列該情境的層，避免拿其他通路的高回饋「補滿」造成誤導；完全沒有相關層才退回一般層
   if(scn==='全部'||picks.length===0){
     const seen=new Set(picks.map(o=>o.s).filter(Boolean));
@@ -17350,11 +17320,6 @@ function toggleChipText(btn){
   btn.textContent=open?btn.dataset.full:btn.dataset.short;
   btn.setAttribute('aria-expanded',String(open));
 }
-function expandTags(btn){
-  const box=btn.parentNode;
-  btn.remove();
-  for(const t of JSON.parse(btn.dataset.tags||'[]')){const s=document.createElement('span');s.className='tag';s.textContent=t;box.appendChild(s);}
-}
 // 上限文字若已內含「可刷…」估算，且另有 capSpend 估算籌碼時，去掉重複的可刷子句
 function capDisplay(t){
   const cap=t.cap||'上限待確認';
@@ -17366,15 +17331,22 @@ function capChip(t){
   return t.cap||'上限待確認';
 }
 function displayRate(t){
-  return String(t.scenarioRates?.[activeScenario] ?? t.rate);
+  return String(scenarioValue(t,activeScenario)?.value ?? t.rate);
+}
+// 查證紀錄裡只有「還沒確認」的部分對刷卡有用；其餘是維護資料，不顯示
+const UNVERIFIED=/待確認|待核實|待驗證|待查證|未確認|未核實|未驗證|未查證/;
+function openQuestions(t){
+  if(!t.checkedAt)return '尚未查證';
+  return String(t.verifiedFields||'').split(/[；，。]/).map(x=>x.trim()).filter(x=>UNVERIFIED.test(x)).join('；');
 }
 function renderCompactTier(t,stale,scheme,cardUrl,key){
-  const unverified=!t.checkedAt||/待確認|待核實|待驗證|待查證|未確認|未核實|未驗證|未查證/.test(t.verifiedFields||'');
+  const unverified=!!openQuestions(t);
   const chips=[
     stale?`<span class="c-warn">條款期間已至${t.end}，續行待確認</span>`:'',
     !stale&&t.kind==='limited'?`<span class="c-lim">限時${t.end?'至'+t.end.slice(5).replace('-','/'):''}</span>`:'',
     t.audience==='new'?'<span class="c-lim">新戶專屬</span>':'',
-    t.condition?chipSpan('c-cond',t.condition,12):'',
+    // 只寫「需登錄」的條件已由下方勾選列表示，不重複
+    t.condition&&!(!stale&&needsRegistration(t)&&/^(需|須)(先)?(登錄|領券)$/.test(t.condition.trim()))?chipSpan('c-cond',t.condition,12):'',
     `<span class="${t.cap==='無上限'?'':'c-cap'}">${capDisplay(t)}</span>`,
     t.capSpend!=null?chipSpan('c-cap',capChip(t),40):'',
     unverified?'<span class="c-warn">待確認</span>':''
@@ -17394,7 +17366,10 @@ function planMark(key,scheme){
 function toggleRegistered(key,on){
   if(typeof key!=='string'||!key)return;
   if(on)registeredOffers.add(key);else registeredOffers.delete(key);
-  saveRegistered();renderReco();renderMerchantSearch();
+  saveRegistered();renderGrid();renderMerchantSearch();
+  // 重畫後把焦點放回原本的勾選框；待登錄清單裡做完的會消失，改移到下一項
+  const same=todoOnly?null:[...document.querySelectorAll('#grid .card-body:not([hidden]) [data-reg-key]')].find(x=>x.dataset.regKey===key);
+  (same||document.querySelector('#grid .todo-list input')||document.getElementById('mainContent'))?.focus?.({preventScroll:true});
 }
 // 方案卡「目前方案」：可切換的方案才列入；免切換／不限方案另列說明
 function planOptions(c){
@@ -17410,7 +17385,7 @@ function schemePickerHTML(c){
 function setActiveScheme(id,name){
   const c=cards.find(x=>x.id===id);if(!c?.schemes)return;
   if(name&&c.schemes.some(s=>s.name===name)&&schemePlan(id,name)===name)activeSchemes[id]=name;else delete activeSchemes[id];
-  saveSchemes();renderGrid();renderReco();renderMerchantSearch();
+  saveSchemes();renderGrid();renderMerchantSearch();
   document.getElementById('schemePick-'+id)?.focus?.({preventScroll:true});
 }
 function renderOfferList(c,list){
@@ -17431,9 +17406,7 @@ function renderCardBody(c){
   const rows=picks.map(o=>renderCompactTier(o.t,false,o.s,c.url,o.key));
   let html=rows.length?`<div class="ctiers">${rows.join('')}</div>`:'';
   if(limited.length)html+=`<details class="more" data-detail-key="${c.id}:limited"><summary>🎁 限時／活動優惠 ${limited.length} 項</summary><div class="more-body">${renderOfferList(c,limited)}</div></details>`;
-  const noteHtml=c.note?`<div class="note">${c.note}</div>`:'';
-  if(regular.length)html+=`<details class="more" data-detail-key="${c.id}:regular"><summary>顯示更多優惠（${regular.length} 項）${c.note?'與說明':''}</summary><div class="more-body">${renderOfferList(c,regular)}${noteHtml}</div></details>`;
-  else html+=noteHtml;
+  if(regular.length)html+=`<details class="more" data-detail-key="${c.id}:regular"><summary>顯示更多優惠（${regular.length} 項）</summary><div class="more-body">${renderOfferList(c,regular)}</div></details>`;
   if(stale.length)html+=`<details class="more" data-detail-key="${c.id}:stale"><summary>過期待確認 ${stale.length} 項</summary><div class="more-body">${stale.map(o=>renderCompactTier(o.t,true,o.s,c.url,o.key)).join('')}</div></details>`;
   return html;
 }
@@ -17442,7 +17415,7 @@ function renderTier(t,defaultEnd,cardUrl,detailsOnly=false,key=null){
   const end=t.end || defaultEnd;
   const ended=expired(end);
   return `
-    <div class="tier${activeScenario!=='全部'&&t.scenarios?.includes(activeScenario)?' relevant':''}${ended?' inactive':''}">
+    <div class="tier${activeScenario!=='全部'&&inScenario(t.scenarios,activeScenario)?' relevant':''}${ended?' inactive':''}">
       ${detailsOnly?'':`<div class="rate ${offerActive({...t,end})&&t.hi?'hi':''}">${displayRate(t)}<small>${rateSuffix(displayRate(t))}</small></div>`}
       <div class="tier-info">
         ${detailsOnly?'':`<div class="tier-label">${t.label}</div>`}
@@ -17450,114 +17423,105 @@ function renderTier(t,defaultEnd,cardUrl,detailsOnly=false,key=null){
         ${t.sub?`<div class="tier-sub">${t.sub}</div>`:''}
         ${t.condition?`<div class="tier-sub">${t.condition}</div>`:''}
         <span class="cap ${t.cap==='無上限'?'none':''}">${t.cap||'上限待確認'}</span>
-        ${!t.checkedAt||/待確認|待核實|待驗證|待查證|未確認|未核實|未驗證|未查證/.test(t.verifiedFields||'')?`<div class="tier-meta verification-warning">${t.checkedAt?t.verifiedFields:'待查證'}</div>`:''}
+        ${openQuestions(t)?`<div class="tier-meta verification-warning">${openQuestions(t)}</div>`:''}
         ${t.source&&t.source!==cardUrl?`<div class="tier-meta"><a href="${t.source}" target="_blank" rel="noopener">活動詳情</a></div>`:''}
         ${detailsOnly||ended?'':regCheckHTML(t,key)}
       </div>
     </div>`;
 }
 
+// ---------- 卡片清單：一張卡一行，點開才看細節 ----------
+// 選了情境就是該情境的排名（與搜尋共用 rankRows），只列目前有適用優惠的卡；「全部」依銀行排列、列出每張卡最高的一項；哩程依元／哩由低到高。
+function wallRows(list){
+  const mile=activeTab==='mile',scn=activeScenario;
+  const live=c=>cardOffers(c).filter(o=>offerAllowed(o.t)&&offerActive(o.t)&&!o.t.suspendRanking);
+  const headline=c=>{
+    const all=live(c),usual=all.filter(o=>o.t.kind!=='limited'&&NUM_RATE.test(o.t.rate)&&o.t.scenarios?.length&&!SPECIAL_PURPOSE.test(o.t.label));
+    const o=pickHighlights(c,'全部',usual)[0]||pickHighlights(c,'全部',all)[0]||all[0];
+    return {c,t:o?.t||null,s:o?.s||null,key:o?.key,value:o&&NUM_RATE.test(o.t.rate)?parseFloat(o.t.rate):null,tags:[]};
+  };
+  const byBank=(a,b)=>BANK_IDX[bankOf(a.c)]-BANK_IDX[bankOf(b.c)];
+  if(mile)return list.map(headline).sort((a,b)=>(a.value??Infinity)-(b.value??Infinity)||byBank(a,b));
+  if(scn==='全部')return list.map(headline).sort(byBank);
+  const open=new Map(),narrow=new Map();
+  for(const r of rankRows({options:scenarioOptions(scn,list)},0,OVERSEAS_SCENARIOS.includes(scn),false))(r.narrow?narrow:open).set(r.c.id,r);
+  // 同一張卡若限定條件的回饋更高，用標籤補充，不另占一行
+  const main=[...open.values()].map(r=>{const n=narrow.get(r.c.id);return n?{...r,tags:[...r.tags,(n.tags[0]||'限定條件')+' '+n.value+'%']}:r;});
+  const only=[...narrow.values()].filter(r=>!open.has(r.c.id));
+  return [...main,...only];
+}
+function cardRowHTML(r){
+  const c=r.c,t=r.t,plain=activeTab==='mile'||activeScenario==='全部'||r.value==null;
+  const badges=plain||todoOnly?[]:[...r.tags.map(text=>({text,cls:''})),...offerStateTags(r),...(r.calc?.overseas&&r.calc.net<=0?[{text:'扣手續費後不划算',cls:'switch'}]:[]),...(r.calc?.overseas&&r.calc.fee===0?[{text:'免海外手續費',cls:''}]:[]),...(t.checkedAt?[]:[{text:'尚未查證',cls:'reg'}])];
+  const label=t?plainText(t.label).replace(/（[^）]*(?:登錄|領券)[^）]*）/g,''):'目前沒有有效優惠，請確認新方案';
+  const rate=!t?'—':r.value!=null?rateText(r):t.rate;
+  return '<span class="rail" style="background:'+c.rail+'"></span><span class="m-main"><span class="m-name" id="heading-'+c.id+'">'+escapeText(c.name)+'</span>'+
+    '<span class="m-cap"><span class="m-label">'+escapeText(label)+'</span>'+(plain?'':'<span class="m-limit">'+escapeText(capShort(t,r.market))+'</span>')+'</span>'+
+    (badges.length?'<span class="merchant-tags">'+badges.map(x=>'<span class="m-tag '+x.cls+'">'+escapeText(x.text)+'</span>').join('')+'</span>':'')+'</span>'+
+    '<span class="m-value"><strong>'+escapeText(rate)+'</strong></span>';
+}
+const openCards=new Set();
+function toggleCard(id,open=!openCards.has(id)){
+  if(open)openCards.add(id);else openCards.delete(id);
+  const body=document.getElementById('body-'+id);if(body)body.hidden=!open;
+  document.getElementById('toggle-'+id)?.setAttribute('aria-expanded',String(open));
+}
+function todoListHTML(c){
+  return '<ul class="todo-list">'+pendingOffers(c).map(o=>'<li><label class="reg-check"><input type="checkbox" data-reg-key="'+escapeText(o.key)+'" onchange="toggleRegistered(this.dataset.regKey,this.checked)"><span>'+escapeText(o.label)+'</span><span class="todo-when">'+o.when+'</span></label></li>').join('')+'</ul>';
+}
 // 僅保留本次瀏覽的展開狀態；以原始優惠位置識別，不受排序與摘要位置改變影響。
 const detailStates=new Map();
 function renderGrid(){
   document.querySelectorAll('#grid details[data-detail-key]').forEach(d=>detailStates.set(d.dataset.detailKey,d.open));
   grid.innerHTML = "";
-  let shown = 0;
-  let list = scopeCards().filter(c=>(activeScenario==="全部" || c.tags.includes(activeScenario)) && (!expiringOnly || isExpiringSoon(c)));
-  if(activeScenario!=="全部"){
-    // 與搜尋、情境推薦共用 splitOptions：一般消費最佳優先；只有特殊資格／指定用途的卡排在後面
-    const view=splitOptions(scenarioOptions(activeScenario,list));
-    const gen=new Map(view.main.map(r=>[r.c.id,r])),sp=new Map();
-    view.special.forEach(r=>{if(!sp.has(r.c.id))sp.set(r.c.id,r);});
-    const better=merchantBetter(isMileCard(list[0]||{tags:[]}));
-    const pick=(m,a,b)=>{const x=m.get(a.id),y=m.get(b.id);return x&&y?better(x,y):x?-1:y?1:0;};
-    list.sort((a,b)=>pick(gen,a,b)||pick(sp,a,b)||BANK_IDX[bankOf(a)]-BANK_IDX[bankOf(b)]);
-  }else{
-    list.sort((a,b)=> BANK_IDX[bankOf(a)]-BANK_IDX[bankOf(b)]);
-  }
-  list.forEach(c=>{
-    shown++;
+  const list=todoOnly?todoCards():scopeCards().filter(c=>activeScenario==="全部"||inScenario(c.tags,activeScenario));
+  const rows=wallRows(list);
+  rows.forEach(r=>{
+    const c=r.c,open=openCards.has(c.id);
     const el = document.createElement('article');
     el.className = "card";
     el.id='card-'+c.id;
     el.setAttribute('aria-labelledby','heading-'+c.id);
     el.tabIndex=-1;
-    const sortedTags=[...c.tags].sort((a,b)=>(b===activeScenario)-(a===activeScenario));
-    const tagsHtml = sortedTags.slice(0,TAG_MAX).map(t=>{
-      let cls = "tag";
-      if(t==="旅日") cls += " jp";
-      else if(t==="旅韓") cls += " kr";
-      else if(t==="旅歐美") cls += " eu";
-      return `<span class="${cls}">${t}</span>`;
-    }).join("")+(sortedTags.length>TAG_MAX?`<button type="button" class="tag more-tag" aria-expanded="false" title="${sortedTags.slice(TAG_MAX).join('、')}" data-tags='${JSON.stringify(sortedTags.slice(TAG_MAX)).replace(/'/g,'&#39;')}' onclick="expandTags(this)">+${sortedTags.length-TAG_MAX}<span class="sr-only"> 個標籤：顯示全部</span></button>`:'');
-    const soon=expiringOnly?expiringOffers(c):[];
-
-    const body = renderCardBody(c);
-
     el.innerHTML = `
-      <div class="rail" style="background:${c.rail}"></div>
-      <div class="card-body">
-        <div class="tags">${tagsHtml}</div>
-        <div class="head">
-          <div class="name-block">
-            <h2 class="name" id="heading-${c.id}">${c.name}</h2>
-            <div class="issuer">${c.issuer}</div>
-          </div>
-          <div class="valid"><span>適用期間</span>${c.valid}${expBadge(c)?'<br>'+expBadge(c):''}</div>
-        </div>
+      <h2><button type="button" class="card-toggle" id="toggle-${c.id}" aria-expanded="${open}" aria-controls="body-${c.id}" onclick="toggleCard('${c.id}')">${cardRowHTML(r)}</button></h2>
+      ${todoOnly?todoListHTML(c):''}
+      <div class="card-body" id="body-${c.id}"${open?'':' hidden'}>
+        <div class="card-meta">${c.issuer}｜適用期間 ${c.valid} ${expBadge(c)}</div>
         ${schemePickerHTML(c)}
-        ${soon.length?`<div class="expiring-list"><b>⏳ 30 天內到期：</b>${soon.map(x=>`${x.label}（${x.end.slice(5).replace('-','/')}止）`).join('、')}</div>`:''}
-        ${body}
+        ${renderCardBody(c)}
+        ${c.tips?.length?`<ul class="tips">${c.tips.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}
         <details class="meta-fold" data-detail-key="${c.id}:pts-fee"><summary>點數與年費</summary><div class="meta-body">
           <span class="pts">點數 · <b>${c.pts}</b></span>
-          <span class="pts">年費 · <b>${c.fee||'待查證（不代表免年費）'}</b>${!c.feeCheckedAt&&c.fee?' · 尚待重新核實':''}</span>
+          <span class="pts">年費 · <b>${c.fee||'待查證（不代表免年費）'}</b>${!c.feeCheckedAt&&c.fee?' · 待確認':''}</span>
         </div></details>
-        ${c.alert?`<div class="alert"><span class="ic">⚠</span><span><b>留意：</b>${c.alert}</span></div>`:''}
-        <div class="footer-link">
-          <a class="official" href="${c.url}" target="_blank" rel="noopener">信用卡官網 <span class="arrow">→</span></a>
-        </div>
+        <a class="official" href="${c.url}" target="_blank" rel="noopener">信用卡官網 <span class="arrow">→</span></a>
       </div>`;
     grid.appendChild(el);
   });
-  if(shown===0) grid.innerHTML = `<div class="empty">${expiringOnly?'目前篩選下沒有 30 天內到期的卡片；再按一次頁首「30 天內到期」可取消篩選':'此組合下無對應卡片，請調整篩選'}</div>`;
+  if(!rows.length)grid.innerHTML=`<div class="empty">${todoOnly?'都登錄好了':'沒有符合的卡片'}</div>`;
   document.querySelectorAll('#grid details[data-detail-key]').forEach(d=>{d.open=detailStates.get(d.dataset.detailKey)===true;});
-  document.getElementById('resultStatus').textContent=`${activeTab==='cash'?'現金回饋':'哩程回饋'} · ${activeScenario}${expiringOnly?' · ⏳ 僅顯示 30 天內到期':''} · 顯示 ${shown} 張。${expiringOnly?'再按一次頁首「30 天內到期」按鈕可取消篩選。':''}回饋須符合條件；待查證項目請先確認官方公告。`;
-  updateExpiringUI();
+  const order=activeTab==='mile'?'，元／哩越低越好':OVERSEAS_SCENARIOS.includes(activeScenario)?'，排序已扣 '+FX_FEE+'% 海外手續費':'';
+  setStatus(document.getElementById('resultStatus'),todoOnly?`${rows.length} 張卡有優惠還沒登錄。登錄後打勾，就不再提醒。`:`${rows.length} 張卡${order}${list.length>rows.length?`；另 ${list.length-rows.length} 張目前沒有適用優惠`:''}。點一下看完整條件。`);
+  updateTodoUI();
 }
 
-scenarios.forEach(s=>{
+SCENARIO_CHIPS.forEach(([scn,label])=>{
   const ch = document.createElement('button');
   ch.type='button';
-  ch.setAttribute('aria-pressed',String(s===activeScenario));
-  ch.className = "chip"+(s===activeScenario?" active":"");
-  ch.textContent = s;
+  ch.setAttribute('data-scn',scn);
+  ch.setAttribute('aria-pressed',String(scn===activeScenario));
+  ch.className = "chip"+(scn===activeScenario?" active":"");
+  ch.textContent = label;
   ch.onclick = ()=>{
-    activeScenario = s;
-    recoExpanded = false;recoSpecialOpen = false;
-    document.querySelectorAll('.chip').forEach(x=>{x.classList.remove('active');x.setAttribute('aria-pressed','false');});
-    ch.classList.add('active');
-    ch.setAttribute('aria-pressed','true');
+    setScenario(scn);
     ch.scrollIntoView({inline:'center',block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
-    renderReco();
     renderGrid();
-    revealReco();
+    revealList();
   };
   chipBox.appendChild(ch);
 });
 
-// 哩程 tab 專用比較列：常態最優累哩（元/哩，低者優）＋年費，取代情境篩選
-function renderMileStrip(){
-  const box=document.getElementById('mileStrip');
-  if(activeTab!=='mile'){box.classList.add('hide');box.innerHTML='';return;}
-  const rows=recoCards()
-    .map(c=>({id:c.id,n:c.name,v:bestOffer(c,'哩程')?.value,fee:c.fee}))
-    .filter(c=>Number.isFinite(c.v))
-    .sort((a,b)=>a.v-b.v);
-  box.classList.remove('hide');
-  box.innerHTML=`<span class="ms-label">常態最優累哩比較 · 元/哩越低越好</span>`+
-    rows.map((r,i)=>`<a class="reco-pill" href="#card-${r.id}" onclick="focusCard('${r.id}')"><span class="reco-medal">${i+1}</span>${r.n}<b>NT$${r.v}/哩</b>${r.fee?`<span class="reco-cap">${r.fee}</span>`:''}</a>`).join('');
-}
-let recoExpanded=false,recoSpecialOpen=false;
 let merchantQuery='',merchantChannel='direct',merchantChannelPicked=false;
 const MERCHANT_ALIASES={
   '日本實體一般消費':['日本消費','日本實體消費','日本','旅日'],
@@ -17628,7 +17592,7 @@ function searchIndex(){
 // 搜尋結果快取：只在畫面渲染時使用，且只有 分頁／我的卡／方案／登錄／優惠篩選／台灣日期 改變時才失效。
 let merchantCache=null,merchantResultStore=null;
 function searchStateKey(){
-  return [activeTab,ownedFilterOn()?[...ownedCards].sort().join(','):'*',showLimited,excludeNew,expiringOnly,
+  return [activeTab,ownedFilterOn()?[...ownedCards].sort().join(','):'*',showLimited,excludeNew,
     JSON.stringify(activeSchemes),registeredOffers.size,taipeiDate(),dataSignature()].join('|');
 }
 function withMerchantCache(fn){
@@ -17788,18 +17752,15 @@ function clearMerchantSearch(){
   renderMerchantSearch();document.getElementById('merchantQuery').focus();
 }
 function showMerchantCard(id){
-  // 只有在卡片目前不在列表中（被情境或到期篩選隱藏）時才重設篩選，避免打斷使用者目前的瀏覽狀態。
+  // 只有在卡片目前不在列表中（被情境或待登錄篩選隱藏）時才重設篩選，避免打斷使用者目前的瀏覽狀態。
   const c=cards.find(x=>x.id===id);
-  const hidden=!c||(activeScenario!=='全部'&&!c.tags.includes(activeScenario))||(expiringOnly&&!isExpiringSoon(c));
-  if(hidden){
-    activeScenario='全部';expiringOnly=false;
-    document.querySelectorAll('.chip').forEach(x=>{x.classList.toggle('active',x.textContent==='全部');x.setAttribute('aria-pressed',String(x.textContent==='全部'));});
-    renderReco();
-  }
+  if(!c||todoOnly||(activeScenario!=='全部'&&!inScenario(c.tags,activeScenario)))setScenario('全部');
+  openCards.add(id);
   renderGrid();
+  // 這張卡在目前情境沒有適用優惠時不在清單裡，改回全部
+  if(!document.getElementById('card-'+id)){setScenario('全部');renderGrid();}
   const card=document.getElementById('card-'+id);
-  document.querySelectorAll('#card-'+id+' details').forEach(d=>{d.open=true;});
-  card?.scrollIntoView({block:'start'});focusCard(id);
+  card?.scrollIntoView({block:'start'});card?.focus({preventScroll:true});
 }
 
 // ---------- 主排名 vs 特殊資格／限時／限定用途 ----------
@@ -17818,22 +17779,11 @@ function offerSpecialTags(t,scheme){
 function merchantBetter(mile){
   return (a,b)=>(mile?a.value-b.value:b.value-a.value)||compareCaps({cap:a.t.capSpend,period:a.t.capPeriod},{cap:b.t.capSpend,period:b.t.capPeriod})||a.c.name.localeCompare(b.c.name,'zh-Hant');
 }
-// 每張卡主排名只取「一般消費」最佳；特殊項目只在優於該卡一般回饋（或該卡沒有一般回饋）時另列。
-function splitOptions(options,mile=activeTab==='mile'){
-  const better=merchantBetter(mile),general=new Map(),special=[];
-  for(const r of options){
-    const tags=offerSpecialTags(r.t,r.s);
-    if(tags.length){special.push({...r,tags});continue;}
-    const cur=general.get(r.c.id);if(!cur||better(r,cur)<0)general.set(r.c.id,r);
-  }
-  const seen=new Set();
-  const extra=special.filter(r=>{const g=general.get(r.c.id);return !g||better(r,g)<0;}).sort(better)
-    .filter(r=>{const k=[r.c.id,r.s||'',r.t.label,r.value,r.channel||''].join('|');if(seen.has(k))return false;seen.add(k);return true;});
-  return {main:[...general.values()].sort(better),special:extra};
-}
 // ---------- 搜尋排名：所有刷法合成一份，用標籤說明條件 ----------
 // 使用範圍較窄（限指定商店、儲值、理財資格、新戶…）的刷法標 narrow，與同卡的一般刷法各留一項；其餘同卡只留最好的一項。
 const NARROW_USE=[[/儲值|加值/,'限儲值'],[/停車/,'限停車'],[/代扣繳|代繳/,'限代繳'],[/貴賓室|接送/,'限定用途']];
+// 海外情境裡，標題寫明限特定商店或支付方式的優惠
+const OVERSEAS_USE=[[/PayPay/,'限 PayPay',false],[/感應/,'限手機感應',false],[/指定商店|熱門商店|免稅店|指定品牌/,'限指定商店',true]];
 const COUNTRY_USE=[[/Apple.*感應|感應/,'限手機感應',false],[/PayPay/,'限 PayPay',false],[/餐飲/,'限餐飲',true],[/./,'限指定商店',true]];
 // 每月／每期／單筆的消費門檻；「滿額可免」是減免條件，不算門檻
 function spendThreshold(t){
@@ -17846,10 +17796,14 @@ function spendThreshold(t){
 function rowTags(r,special){
   const tags=[],label=String(r.t.label||'');
   let narrow=false;
-  if(r.scoped){const use=COUNTRY_USE.find(([p])=>p.test(label));tags.push(use[1]);narrow=use[2];}
+  // 優惠層可用 narrow 寫明「只有這種情況才有」，例如限生日月
+  if(r.t.narrow){tags.push(r.t.narrow);narrow=true;}
+  else if(r.scoped){const use=COUNTRY_USE.find(([p])=>p.test(label));tags.push(use[1]);narrow=use[2];}
+  else if(r.overseasScenario&&OVERSEAS_USE.some(([p])=>p.test(label))){const use=OVERSEAS_USE.find(([p])=>p.test(label));tags.push(use[1]);narrow=use[2];}
   else if(special.includes('限定用途')){tags.push(NARROW_USE.find(([p])=>p.test(label))?.[1]||'限定用途');narrow=true;}
   for(const x of ['需理財資格','新戶專屬'])if(special.includes(x)){tags.push(x);narrow=true;}
   if(r.merchant||r.viaChannel)tags.push([r.merchant,channelName(r.channel)].filter(Boolean).join('・'));
+  if(r.parts?.length)tags.push('限 '+r.parts.map(p=>PART_LABEL[p]||p).join('、'));
   const threshold=spendThreshold(r.t);if(threshold)tags.push(threshold);
   // 雙幣別以較低的比例排名，另標外幣；登錄條件有時只寫在該通路的說明裡
   if(r.t.merchantForeignRate!=null&&!r.fromScenario&&r.t.merchantForeignRate!==r.value)tags.push('外幣 '+r.t.merchantForeignRate+'%');
@@ -17859,8 +17813,8 @@ function rowTags(r,special){
   return {tags,narrow};
 }
 const MERCHANT_TOP=3;
-// options：符合的回饋；conditional：國家查詢的指定通路／支付方式（交通卡儲值、生日當月限定不混入國家排名）。回傳依實得排序的單一清單。
-function searchRows({options=[],conditional=[]},amount=0,overseas=false,mile=activeTab==='mile'){
+// 搜尋與卡片清單共用的排名。options：符合的回饋；conditional：國家查詢的指定通路／支付方式（交通卡儲值、生日當月限定不混入國家排名）。回傳依實得排序的單一清單。
+function rankRows({options=[],conditional=[]},amount=0,overseas=false,mile=activeTab==='mile'){
   const better=merchantBetter(mile),groups=new Map(),seen=new Set();
   for(const x of [...options,...conditional.filter(r=>!/儲值|加值|生日/.test(r.t.label)).map(r=>({...r,scoped:true}))]){
     const k=[x.c.id,x.s||'',x.t.label,x.value,x.merchant||'',x.channel||''].join('|');if(seen.has(k))continue;seen.add(k);
@@ -17871,14 +17825,17 @@ function searchRows({options=[],conditional=[]},amount=0,overseas=false,mile=act
     if(!groups.has(key))groups.set(key,[]);groups.get(key).push(r);
   }
   const order=(a,b)=>(b.score-a.score)||(a.tags.length-b.tags.length)||better(a,b);
-  let rows=[...groups.values()].map(list=>{
+  const rows=[...groups.values()].map(list=>{
     list.sort(order);
     const values=new Set([list[0].value]);
     return {...list[0],all:list,others:list.slice(1).filter(r=>!values.has(r.value)&&values.add(r.value)).slice(0,2)};
   }).sort(order);
   // 指定商店的回饋若不比同卡一般刷法好，就沒有另外列出的必要
   const open=new Map(rows.filter(r=>!r.narrow).map(r=>[r.c.id,r]));
-  rows=rows.filter(r=>!r.narrow||!open.has(r.c.id)||r.score>open.get(r.c.id).score);
+  return rows.filter(r=>!r.narrow||!open.has(r.c.id)||r.score>open.get(r.c.id).score);
+}
+function searchRows(found,amount=0,overseas=false,mile=activeTab==='mile'){
+  const rows=rankRows(found,amount,overseas,mile);
   // 扣掉海外手續費後沒賺的卡不列（全部都沒賺時才保留）
   const gains=rows.filter(r=>!r.calc?.overseas||r.calc.net>0);
   return gains.length?gains:rows;
@@ -17888,6 +17845,12 @@ function searchRows({options=[],conditional=[]},amount=0,overseas=false,mile=act
 const DINING_PATTERN=/餐|料理|燒肉|火鍋|鍋物|麻辣|鮨|壽司|天婦羅|天麩羅|燒鳥|串燒|丼|台菜|酒樓|海鮮|甜點|烘焙|bakery|咖啡|cafe|coffee|arabica|漢堡|麥當勞|subway|八方雲集|海底撈|陶板屋|大戶屋|彌生軒|涮涮屋|饗|王品|tabelog|tablecheck|omakase|diner|pastaio|雞湯|朝炭|湯棧|すみか|山崎成蔵|50嵐|得正|五桐號|龜記|ug tea|茶飲|茶坊|精釀|啜飲室|^bar /i;
 const MERCHANT_CATEGORIES=[
   {keys:['超商','便利商店','便利店','超商消費','超商購物'],label:'超商／便利商店',merchants:()=>['7-ELEVEN','全家','萊爾富','OK超商']},
+  ...[
+    ['行動支付',['行動支付','電子支付','手機支付']],['LINE Pay',['LINE Pay']],['全支付',['全支付']],['台新Pay',['台新Pay']],['Pi 拍錢包',['Pi 拍錢包','拍錢包']],
+    ['Apple/Google/Samsung Pay',['Apple Pay','Google Pay','Samsung Pay'],'Apple／Google／Samsung Pay'],
+    ['保費',['保費','保險','保險費']],['停車',['停車','停車費','停車場']],['影音訂閱',['影音訂閱','訂閱','影音','串流']],['售票電玩',['售票電玩','售票','電玩','遊戲']],
+    ['好市多',['好市多','Costco']],['悠遊卡加值',['悠遊卡加值','悠遊卡']],['綠色消費',['綠色消費']],['百貨',['百貨','百貨公司']],['旅歐美',['旅歐美','歐美']]
+  ].map(([scenario,keys,label=scenario])=>({keys,label,scenario})),
   {keys:['網購','網路購物','線上購物','網購消費','電商'],label:'網購',scenario:'網購',drill:['momo','蝦皮','淘寶','酷澎','PChome']},
   {keys:['餐飲','餐廳','美食','用餐','吃飯','餐飲消費'],label:'餐飲／餐廳',merchants:names=>names.filter(n=>DINING_PATTERN.test(n))}
 ];
@@ -17895,16 +17858,14 @@ function merchantCategory(query){
   const q=merchantNorm(query);if(!q)return null;
   return MERCHANT_CATEGORIES.find(cat=>cat.keys.some(k=>merchantNorm(k)===q))||null;
 }
-// 情境推薦的卡片範圍：搜尋範圍（我的卡）再套用頁首「30 天內到期」篩選，與卡片牆一致
-function recoCards(){return scopeCards().filter(c=>!expiringOnly||isExpiringSoon(c));}
-function scenarioOptions(scn,list=recoCards()){
+function scenarioOptions(scn,list=scopeCards()){
   const out=[];
-  for(const c of list.filter(c=>c.tags.includes(scn)))for(const o of cardOffers(c)){
+  for(const c of list.filter(c=>inScenario(c.tags,scn)))for(const o of cardOffers(c)){
     const t=o.t;
-    if(!t.scenarios?.includes(scn)||!offerActive(t)||!offerAllowed(t)||t.suspendRanking)continue;
-    const value=t.scenarioRates?.[scn]??(NUM_RATE.test(t.rate)?parseFloat(t.rate):NaN);
-    if(!Number.isFinite(value)||value<=0)continue;
-    out.push({c,t,s:o.s,key:o.key,value,qualifier:'',fromScenario:true});
+    if(!inScenario(t.scenarios,scn)||!offerActive(t)||!offerAllowed(t)||t.suspendRanking)continue;
+    const found=scenarioValue(t,scn);
+    if(!found||found.value<=0)continue;
+    out.push({c,t,s:o.s,key:o.key,value:found.value,parts:found.parts,qualifier:'',fromScenario:true,overseasScenario:OVERSEAS_SCENARIOS.includes(scn),market:scn==='旅日'?'日本':undefined});
   }
   return out;
 }
@@ -17916,9 +17877,11 @@ function categoryResults(cat){
   return out;
 }
 function computeCategoryResults(cat){
-  if(cat.scenario)return {options:scenarioOptions(cat.scenario,scopeCards()),conditional:[],perks:[],drill:(cat.drill||[]).filter(n=>merchantDirectory().has(n))};
+  // 停車時數這類不是百分比的優惠列為權益
+  const perks=cat.scenario?scopeCards().flatMap(c=>cardOffers(c).filter(o=>inScenario(o.t.scenarios,cat.scenario)&&!NUM_RATE.test(o.t.rate)&&offerActive(o.t)&&offerAllowed(o.t)&&!o.t.suspendRanking).map(o=>({c,t:o.t,s:o.s,key:o.key,value:null}))):[];
+  if(cat.scenario)return {options:scenarioOptions(cat.scenario),conditional:[],perks,drill:(cat.drill||[]).filter(n=>merchantDirectory().has(n))};
   const names=cat.merchants([...merchantDirectory().keys()]).filter(n=>merchantDirectory().has(n));
-  const options=[],perks=[],hits=new Set();
+  const options=[],hits=new Set();
   for(const n of names){
     for(const ch of merchantResults(n).channels){
       const r=merchantResults(n,ch);
@@ -17991,12 +17954,6 @@ function rewardCalc(r,amount=0,overseas=false){
   return out;
 }
 // 有輸入金額時依「實得（海外為扣手續費後）」排序；海外但未輸入金額時依淨回饋率；平手沿用原排序（可遞移、含卡名）
-function rankByReward(list,amount,overseas,mile=activeTab==='mile'){
-  if(mile||(!amount&&!overseas))return list;
-  const better=merchantBetter(false);
-  const score=r=>{const k=rewardCalc(r,amount,overseas||isOverseasContext(r.merchant,r.channel));return !k?-Infinity:amount>0?k.netValue:k.net;};
-  return list.map(r=>({r,v:score(r)})).sort((a,b)=>(b.v-a.v)||better(a.r,b.r)).map(x=>x.r);
-}
 // 第 1 名超過可刷上限時，找出剩餘金額最划算的第 2 張卡
 function splitSuggestion(main,amount,overseas){
   const first=main[0];if(!first||!(amount>0))return null;
@@ -18030,7 +17987,7 @@ const PERIOD_SHORT={month:'月',postingMonth:'月',reportingMonth:'月',paymentM
 // 一行看得完的上限：可刷金額優先；公式型上限只寫「依信用額度」，全文在展開後
 function capShort(t,ctx=''){
   const spend=t.capSpend??spendCapFromCopy(t,ctx),cap=String(t.cap||'').trim();
-  if(spend!=null)return '可刷 '+spend.toLocaleString('en-US')+(PERIOD_SHORT[t.capPeriod]?'／'+PERIOD_SHORT[t.capPeriod]:'');
+  if(spend!=null)return '可刷 '+spend.toLocaleString('en-US')+(PERIOD_SHORT[t.capPeriod]?'／'+PERIOD_SHORT[t.capPeriod]:t.capSpend!=null&&!t.capPeriod?'（週期待確認）':'');
   if(/^無上限/.test(cap))return '無上限';
   if(/信用額度/.test(cap))return '上限依信用額度';
   const first=cap.split(/[；。，（(]/)[0].trim();
@@ -18069,7 +18026,7 @@ function merchantDetailHTML(r){
   row('上限',t.cap||'待確認');
   row('有效期限',t.end?(t.start?t.start+'～':'至 ')+t.end:'日期待確認');
   row('不符條件時',(r.others||[]).map(o=>rateText(o)+'（'+(o.s?shortPlan(o.s)+'・':'')+o.t.label+'）').join('、'));
-  if(!t.checkedAt||/待確認|待核實|待驗證|待查證|未確認|未核實|未驗證|未查證/.test(t.verifiedFields||''))row('待確認',t.checkedAt?t.verifiedFields:'尚未查證');
+  row('待確認',openQuestions(t));
   const src=String(t.source||c.url||'');
   const links=[src.startsWith('https:')?'<a href="'+escapeText(src)+'" target="_blank" rel="noopener">官方條款 ↗</a>':'',
     '<a href="#card-'+escapeText(c.id)+'" onclick="event.preventDefault();showMerchantCard(\''+escapeText(c.id)+'\')">看整張卡 →</a>'].filter(Boolean).join('');
@@ -18126,13 +18083,14 @@ function renderMerchantSearchNow(){
   if(!result.channels.includes(merchantChannel)){
     merchantChannel='direct';merchantChannelPicked=false;result=merchantResults(merchantQuery,merchantChannel);
   }
-  const category=result.name?null:merchantCategory(merchantQuery);
+  // 支付工具同時是商家名稱與類別：用類別，才會列出所有支援的卡
+  const exact=merchantCategory(merchantQuery),category=!result.name||scenarioParts('行動支付').includes(exact?.scenario)?exact:null;
   if(!result.name&&!category){
     merchantSuggestions=result.suggestions;
     status.textContent=result.suggestions.length?'請選擇確切商家或消費項目：':'尚未收錄這個商家；沒有結果不代表沒有回饋。';
     box.innerHTML=result.suggestions.map((n,i)=>'<button type="button" onclick="chooseMerchant('+i+')">'+escapeText(n)+'</button>').join(' ');return;
   }
-  const name=result.name||category.label,overseas=!mile&&isOverseasContext(name,merchantChannel);
+  const name=category?category.label:result.name,overseas=!mile&&isOverseasContext(name,merchantChannel);
   let found=category?categoryResults(category):result,grouped=false;
   // 預設交易方式沒有任何結果、且使用者尚未自行指定時：把其他交易方式的結果合成一份，用標籤標示要怎麼付。
   if(!category&&!found.options.length&&!found.conditional.length&&!found.perks.length&&!merchantChannelPicked){
@@ -18146,7 +18104,7 @@ function renderMerchantSearchNow(){
     channels.map(v=>'<button type="button" data-channel="'+escapeText(v)+'" aria-pressed="'+String(!grouped&&v===merchantChannel)+'" onclick="chooseMerchantChannel(this.dataset.channel)">'+escapeText(channelName(v))+'</button>').join('');
   const rows=searchRows(found,amount,overseas,mile);
   // 權益（停車、貴賓室、額外加碼…）只在查單一商家時有用；查國家或整個類別時不列
-  if(!category&&!countryForName(name)){
+  if((!category||category.scenario)&&!countryForName(name)){
     const seen=new Set();
     for(const p of found.perks){const k=p.c.id+'|'+p.t.label;if(!seen.has(k)){seen.add(k);rows.push({...p,perk:true,tags:p.viaChannel?[channelName(p.channel)]:[]});}}
   }
@@ -18161,48 +18119,17 @@ function renderMerchantSearchNow(){
     (!rows.length&&channels.length?'<p>請改選上方的交易方式。</p>':'')+
     (drill.length?'<div class="merchant-fields merchant-drill">'+drill.map((n,i)=>'<button type="button" onclick="chooseMerchant('+i+')">'+escapeText(n)+'</button>').join('')+'</div>':'');
 }
-// 桌機選情境時：推薦列若被 sticky 情境列遮住或超出視窗，捲到 sticky 列正下方完整顯示。
-function revealReco(){
-  const box=document.getElementById('reco'),bar=document.querySelector('.filter');
-  if(!box?.getBoundingClientRect||box.style.display==='none'||typeof innerHeight!=='number')return;
+// 選情境後，若清單開頭被 sticky 情境列遮住或在畫面下半部，捲到情境列正下方。
+function revealList(){
+  const box=document.getElementById('resultStatus'),bar=document.querySelector('.filter');
+  if(!box?.getBoundingClientRect||typeof innerHeight!=='number')return;
   const barH=bar?.offsetHeight||0,barBottom=bar?.getBoundingClientRect?.().bottom||0,r=box.getBoundingClientRect();
-  if(r.top<barBottom+4||r.bottom>innerHeight)window.scrollBy({top:r.top-barH-8,behavior:'auto'});
-}
-function toggleReco(){recoExpanded=!recoExpanded;renderReco();document.querySelector('.reco-more')?.focus();}
-function toggleRecoSpecial(){recoSpecialOpen=!recoSpecialOpen;renderReco();document.querySelector('.reco-special-toggle')?.focus();}
-// 情境推薦與商家搜尋共用 splitOptions：主排名只放一般消費可取得的優惠；
-// 需理財資格、限定用途（儲值、停車…）、限時活動、新戶專屬收進可展開的「另有 N 項」。
-// 不再於此重建搜尋結果（避免點情境時收合使用者已展開的搜尋條件）。
-const OVERSEAS_SCENARIOS=['旅日','旅韓','旅歐美'];
-function renderReco(){
-  const box = document.getElementById('reco');
-  if(activeScenario==="全部"){ box.style.display='none'; box.innerHTML=''; return; }
-  const view=splitOptions(scenarioOptions(activeScenario),false);
-  const overseas=OVERSEAS_SCENARIOS.includes(activeScenario);
-  const ranked=rankByReward(view.main,0,overseas,false),special=view.special;
-  if(!ranked.length&&!special.length){ box.style.display='none'; box.innerHTML=''; return; }
-  box.style.display='flex';
-  const pill=(r,i)=>{
-    const offer=r.t,c=r.c,calc=rewardCalc(r,0,overseas);
-    const tags=(r.tags||[]).filter(x=>x!=='限時活動');
-    const meta=[...new Set([r.s?shortPlan(r.s):'',offer.condition||offer.label,offer.kind==='limited'?'限時優惠':'',...tags,...offerStateTags(r).map(x=>x.text),!offer.checkedAt?'尚待核實':''].filter(Boolean))].join(' · ');
-    const cap=offer.capSpend;
-    const periodLabel=PERIOD_LABEL[offer.capPeriod] || '週期待確認';
-    const rate=calc?.overseas?`毛 ${r.value}%｜淨 ≈ ${calc.net.toFixed(1)}%${calc.feeFree?'（免手續費）':''}`:`${r.value}%`;
-    return`<a class="reco-pill" href="#card-${c.id}" onclick="focusCard('${c.id}')">${i!=null?`<span class="reco-medal">${i+1}</span>`:''}${c.name}<b>${rate}</b>${cap!=null?`<span class="reco-cap">可刷約${cap.toLocaleString()}（${periodLabel}）</span>`:`<span class="reco-cap">${offer.cap||'上限待確認'}</span>`}${meta?`<span class="reco-meta">${escapeText(plainText(meta))}</span>`:''}</a>`;
-  };
-  const show = recoExpanded ? ranked : ranked.slice(0,3);
-  box.innerHTML = `<span class="reco-label">${activeScenario}${ownedFilterOn()?' · 我的卡':''} · 符合條件時最高回饋${overseas?`（淨值已扣 ${FX_FEE}% 海外手續費）`:''}</span>` +
-    show.map((r,i)=>pill(r,i)).join('') +
-    (ranked.length>3?`<button type="button" class="reco-pill reco-more" aria-expanded="${recoExpanded}" onclick="toggleReco()">${recoExpanded?'收合 ▴':`+${ranked.length-3} 更多 ▾`}</button>`:'')+
-    (special.length?`<button type="button" class="reco-pill reco-more reco-special-toggle" aria-expanded="${recoSpecialOpen}" aria-controls="recoSpecial" onclick="toggleRecoSpecial()">${recoSpecialOpen?'收合特殊資格／指定用途 ▴':`另有 ${special.length} 項特殊資格／指定用途 ▾`}</button><span class="reco-special" id="recoSpecial">${recoSpecialOpen?special.map(r=>pill(r,null)).join(''):''}</span>`:'');
+  if(r.top<barBottom+4||r.bottom>innerHeight/2)window.scrollBy({top:r.top-barH-8,behavior:'auto'});
 }
 
 renderSelector();
 renderFreshness();
-renderReco();
 renderGrid();
-renderMileStrip();
 renderMerchantSearch();
 
 // 手機「🔍 查卡」浮動按鈕：捲回搜尋區並聚焦輸入框
