@@ -11,8 +11,8 @@
     ],
     "aliases": {},
     "source": "https://event.esunbank.com.tw/credit/unicard/index.html",
-    "checkedAt": "2026-10-21",
-    "end": "2026-12-31",
+    "checkedAt": "2026-12-25",
+    "end": "2027-06-30",
     "channels": [
       "direct"
     ],
@@ -38,7 +38,6 @@
       "秀泰生活",
       "LaLaport",
       "Big City遠東巨城購物中心",
-      "昇恆昌",
       "統一時代百貨台北店",
       "DREAM PLAZA",
       "遠東百貨",
@@ -50,7 +49,6 @@
       "誠品線上",
       "萬家福",
       "樂家康",
-      "屈臣氏",
       "康是美",
       "特力屋",
       "HOLA",
@@ -193,8 +191,8 @@
       ]
     },
     "source": "https://event.esunbank.com.tw/credit/unicard/discount-channel.html",
-    "checkedAt": "2026-10-22",
-    "end": "2026-12-31",
+    "checkedAt": "2026-12-25",
+    "end": "2027-06-30",
     "channels": [
       "direct",
       "平台線上即時付款",
@@ -221,7 +219,6 @@
           "秀泰生活",
           "LaLaport",
           "Big City遠東巨城購物中心",
-          "昇恆昌",
           "統一時代百貨台北店",
           "DREAM PLAZA",
           "遠東百貨",
@@ -233,7 +230,6 @@
           "誠品線上",
           "萬家福",
           "樂家康",
-          "屈臣氏",
           "康是美",
           "特力屋",
           "HOLA",
@@ -425,7 +421,6 @@
       "秀泰生活",
       "LaLaport",
       "Big City遠東巨城購物中心",
-      "昇恆昌",
       "統一時代百貨台北店",
       "DREAM PLAZA",
       "遠東百貨",
@@ -437,7 +432,6 @@
       "誠品線上",
       "萬家福",
       "樂家康",
-      "屈臣氏",
       "康是美",
       "特力屋",
       "HOLA",
@@ -580,8 +574,8 @@
       ]
     },
     "source": "https://event.esunbank.com.tw/credit/unicard/discount-channel.html",
-    "checkedAt": "2026-10-22",
-    "end": "2026-12-31",
+    "checkedAt": "2026-12-25",
+    "end": "2027-06-30",
     "channels": [
       "direct",
       "平台線上即時付款",
@@ -608,7 +602,6 @@
           "秀泰生活",
           "LaLaport",
           "Big City遠東巨城購物中心",
-          "昇恆昌",
           "統一時代百貨台北店",
           "DREAM PLAZA",
           "遠東百貨",
@@ -620,7 +613,6 @@
           "誠品線上",
           "萬家福",
           "樂家康",
-          "屈臣氏",
           "康是美",
           "特力屋",
           "HOLA",
@@ -794,7 +786,7 @@
   },
   {
     "cardId": "unicard",
-    "scheme": "UP選 訂閱制 149點/月",
+    "scheme": "UP選 訂閱制",
     "label": "百大通路最高回饋",
     "status": "verified",
     "reason": "已核官方百大名單，依訂房付款、國內臺幣與門市條件分組；未確認子範圍保留缺口。",
@@ -812,7 +804,6 @@
       "秀泰生活",
       "LaLaport",
       "Big City遠東巨城購物中心",
-      "昇恆昌",
       "統一時代百貨台北店",
       "DREAM PLAZA",
       "遠東百貨",
@@ -824,7 +815,6 @@
       "誠品線上",
       "萬家福",
       "樂家康",
-      "屈臣氏",
       "康是美",
       "特力屋",
       "HOLA",
@@ -967,8 +957,8 @@
       ]
     },
     "source": "https://event.esunbank.com.tw/credit/unicard/discount-channel.html",
-    "checkedAt": "2026-10-22",
-    "end": "2026-12-31",
+    "checkedAt": "2026-12-25",
+    "end": "2027-06-30",
     "channels": [
       "direct",
       "平台線上即時付款",
@@ -995,7 +985,6 @@
           "秀泰生活",
           "LaLaport",
           "Big City遠東巨城購物中心",
-          "昇恆昌",
           "統一時代百貨台北店",
           "DREAM PLAZA",
           "遠東百貨",
@@ -1007,7 +996,6 @@
           "誠品線上",
           "萬家福",
           "樂家康",
-          "屈臣氏",
           "康是美",
           "特力屋",
           "HOLA",
@@ -1427,6 +1415,37 @@
           "國內臺幣請款"
         ],
         "qualifier": "滿額禮非總回饋率；須登錄、新臺幣結帳，第三方／電子支付不適用（玉山Wallet除外）"
+      }
+    ]
+  },
+  {
+    "cardId": "unicard",
+    "scheme": "限時活動（不限方案，需領券／登錄）",
+    "label": "冬日旅行季：日韓等地實體滿額加碼（需登錄）",
+    "status": "verified",
+    "checkedAt": "2026-12-25",
+    "end": "2027-02-28",
+    "reason": "滿額累積加碼，非單筆總回饋率。",
+    "merchants": [
+      "日本實體一般消費"
+    ],
+    "aliases": {
+      "日本實體一般消費": []
+    },
+    "source": "https://www.esunbank.com/zh-tw/personal/credit-card/intro/bank-card/unicard",
+    "channels": [
+      "physical"
+    ],
+    "searchType": "perk",
+    "rules": [
+      {
+        "merchants": [
+          "日本實體一般消費"
+        ],
+        "channels": [
+          "physical"
+        ],
+        "qualifier": "須登錄且累積滿5萬元；額外加碼非總率"
       }
     ]
   },
@@ -2737,8 +2756,8 @@
     ],
     "aliases": {},
     "source": "https://www.esunbank.com/zh-tw/personal/credit-card/intro/bank-card/kumamon_card",
-    "checkedAt": "2026-10-21",
-    "end": "2026-12-31",
+    "checkedAt": "2026-12-25",
+    "end": "2027-06-30",
     "channels": [
       "direct"
     ],
@@ -2754,9 +2773,9 @@
       "日本一般消費"
     ],
     "aliases": {},
-    "source": "https://event.esunbank.com.tw/credit/kumamon-card/japan-discount.html",
-    "checkedAt": "2026-10-21",
-    "end": "2026-12-31",
+    "source": "https://www.esunbank.com/zh-tw/personal/credit-card/intro/bank-card/kumamon_card",
+    "checkedAt": "2026-12-25",
+    "end": "2027-06-30",
     "channels": [
       "direct"
     ],
@@ -2926,6 +2945,189 @@
   {
     "cardId": "kumamon",
     "scheme": null,
+    "label": "日本指定商店加碼（2027/1–3月，+6%）",
+    "status": "verified",
+    "reason": "完整五類具名名單，限制日本日圓直接交易及樂天日文版，不泛配全球品牌。",
+    "merchants": [
+      "Suica",
+      "PASMO",
+      "ICOCA",
+      "樂天旅遊",
+      "TOYOTA Rent a Car",
+      "Times Car Rental",
+      "NIPPON RENT-A-CAR",
+      "OTS租車",
+      "ORIX租車",
+      "Budget租車",
+      "JR鐵路公司",
+      "日本航空",
+      "東橫INN",
+      "星野集團",
+      "Prince Hotel",
+      "東京迪士尼樂園",
+      "東京華納兄弟哈利波特影城",
+      "日本環球影城",
+      "豪斯登堡",
+      "九州非洲獅樂園",
+      "名古屋樂高樂園",
+      "吉伊卡哇樂園",
+      "勝烈亭",
+      "敘敘苑",
+      "牛角",
+      "力丸燒肉",
+      "六歌仙燒肉",
+      "Shake Shack",
+      "DOUTOR Coffee",
+      "Fuglen",
+      "鳥貴族",
+      "一蘭拉麵",
+      "松屋",
+      "SUKIYA",
+      "壽司郎",
+      "藏壽司",
+      "人形町今半",
+      "BicCamera",
+      "Yodobashi",
+      "松本清",
+      "唐吉軻德",
+      "大國藥妝",
+      "無印良品",
+      "日本MITSUI",
+      "日本LaLaport",
+      "UNIQLO",
+      "GU",
+      "Montbell",
+      "Alpen",
+      "PARCO",
+      "atre",
+      "LUMINE",
+      "吉卜力公園",
+      "Onitsuka Tiger",
+      "Pokémon Center"
+    ],
+    "aliases": {
+      "Suica": [
+        "西瓜卡"
+      ],
+      "PASMO": [
+        "Pasmo"
+      ],
+      "ICOCA": [
+        "Icoca"
+      ],
+      "BicCamera": [
+        "Bic Camera",
+        "必客"
+      ],
+      "唐吉軻德": [
+        "唐吉訶德",
+        "Don Quijote"
+      ],
+      "PARCO": [],
+      "atre": [],
+      "LUMINE": [],
+      "吉卜力公園": [],
+      "Onitsuka Tiger": [
+        "鬼塚虎"
+      ],
+      "Pokémon Center": [
+        "寶可夢中心"
+      ]
+    },
+    "source": "https://www.esunbank.com/zh-tw/personal/credit-card/intro/bank-card/kumamon_card",
+    "checkedAt": "2026-12-25",
+    "end": "2027-03-31",
+    "channels": [
+      "日本交通卡日幣儲值",
+      "日本日文官網（日圓）",
+      "日本日圓直接付款"
+    ],
+    "searchType": "cash",
+    "rules": [
+      {
+        "merchants": [
+          "Suica",
+          "PASMO",
+          "ICOCA"
+        ],
+        "channels": [
+          "日本交通卡日幣儲值"
+        ],
+        "qualifier": "須符合熊本熊指定通路及日幣認列"
+      },
+      {
+        "merchants": [
+          "樂天旅遊"
+        ],
+        "channels": [
+          "日本日文官網（日圓）"
+        ],
+        "qualifier": "限日文版直接付款，非其他地區網站"
+      },
+      {
+        "merchants": [
+          "TOYOTA Rent a Car",
+          "Times Car Rental",
+          "NIPPON RENT-A-CAR",
+          "OTS租車",
+          "ORIX租車",
+          "Budget租車",
+          "JR鐵路公司",
+          "日本航空",
+          "東橫INN",
+          "星野集團",
+          "Prince Hotel",
+          "東京迪士尼樂園",
+          "東京華納兄弟哈利波特影城",
+          "日本環球影城",
+          "豪斯登堡",
+          "九州非洲獅樂園",
+          "名古屋樂高樂園",
+          "吉伊卡哇樂園",
+          "勝烈亭",
+          "敘敘苑",
+          "牛角",
+          "力丸燒肉",
+          "六歌仙燒肉",
+          "Shake Shack",
+          "DOUTOR Coffee",
+          "Fuglen",
+          "鳥貴族",
+          "一蘭拉麵",
+          "松屋",
+          "SUKIYA",
+          "壽司郎",
+          "藏壽司",
+          "人形町今半",
+          "BicCamera",
+          "Yodobashi",
+          "松本清",
+          "唐吉軻德",
+          "大國藥妝",
+          "無印良品",
+          "日本MITSUI",
+          "日本LaLaport",
+          "UNIQLO",
+          "GU",
+          "Montbell",
+          "Alpen",
+          "PARCO",
+          "atre",
+          "LUMINE",
+          "吉卜力公園",
+          "Onitsuka Tiger",
+          "Pokémon Center"
+        ],
+        "channels": [
+          "日本日圓直接付款"
+        ],
+        "qualifier": "限日本日圓指定通路請款；不含PayPay或百貨代收"
+      }
+    ]
+  },
+  {
+    "cardId": "kumamon",
+    "scheme": null,
     "label": "日本 PayPay 現金回饋（另免海外手續費）",
     "status": "verified",
     "reason": "以限定付款服務搜尋，不將PayPay合作店名全部當成適用名單。",
@@ -2992,6 +3194,37 @@
           "日本實體（日圓）"
         ],
         "qualifier": "額外加碼，非總回饋率；須登錄及達活動門檻"
+      }
+    ]
+  },
+  {
+    "cardId": "kumamon",
+    "scheme": null,
+    "label": "冬日旅行季：日韓等地實體滿額加碼（需登錄）",
+    "status": "verified",
+    "checkedAt": "2026-12-25",
+    "end": "2027-02-28",
+    "reason": "滿額累積加碼，非單筆總回饋率。",
+    "merchants": [
+      "日本實體一般消費"
+    ],
+    "aliases": {
+      "日本實體一般消費": []
+    },
+    "source": "https://www.esunbank.com/zh-tw/personal/credit-card/intro/bank-card/kumamon_card",
+    "channels": [
+      "physical"
+    ],
+    "searchType": "perk",
+    "rules": [
+      {
+        "merchants": [
+          "日本實體一般消費"
+        ],
+        "channels": [
+          "physical"
+        ],
+        "qualifier": "須登錄且累積滿5萬元；額外加碼非總率"
       }
     ]
   },

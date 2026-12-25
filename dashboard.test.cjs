@@ -193,8 +193,9 @@ test('merchant dual currency rates rank conservatively and filters exclude ineli
   assert.ok(!b.run("merchantResults('淘寶').ranked.some(r=>r.c.id==='dbs-aov')"));
   b.run("showLimited=false");
   assert.ok(b.run("merchantResults('淘寶').ranked.every(r=>r.t.kind!=='limited')"));
-  const jan=boot(undefined,'2027-01-01T12:00:00+08:00');
-  assert.ok(!jan.run("merchantResults('淘寶').ranked.some(r=>r.c.id==='dbs-aov')"));
+  // 傳說對決精選通路官方續至 2027/6/30，隔日起不再推薦
+  const jul=boot(undefined,'2027-07-01T12:00:00+08:00');
+  assert.ok(!jul.run("merchantResults('淘寶').ranked.some(r=>r.c.id==='dbs-aov')"));
 });
 test('unknown or unsafe search does not become a generic shopping ranking',()=>{
   const b=boot();
@@ -457,8 +458,8 @@ test('Breeze pins active parking before secondary expired offers',()=>{
 test('Unicard summary retains plan names and full conditions without hover',()=>{
   const b=boot(undefined,'2026-10-03T12:00:00+08:00');
   const out=b.run("renderCardBody(cards.find(c=>c.id==='unicard'))");
-  assert.match(out,/UP選 訂閱制 149點\/月/);
-  assert.match(out,/需訂閱UP選（符合資格或付149點／月）/);
+  assert.match(out,/UP選 訂閱制/);assert.match(out,/149點／月，2027\/1\/1起199點／月/);
+  assert.match(out,/需訂閱UP選（符合資格或付訂閱點數）/);
 });
 const OCT='2026-10-01T12:00:00+08:00';
 function summaryOf(b,id,scn='全部'){
@@ -635,18 +636,19 @@ test('Japan query: channel buttons pass values, union is stable and LINE Pay / N
 test('dataFreshness: fresh on 2026-12-21, stale on 2027-01-01 with banner and derived update date',()=>{
   const dec=boot(undefined,DEC);
   const f=dec.run('dataFreshness()');
-  assert.equal(f.total,191);assert.equal(f.latest,'2026-11-13');assert.equal(f.stale,false);assert.ok(f.ratio>0.9);
+  assert.equal(f.total,199);assert.equal(f.latest,'2026-12-25');assert.equal(f.stale,false);assert.ok(f.ratio>0.9);
   dec.run('renderFreshness()');assert.equal(dec.get('freshnessBanner').hidden,true);
   const jan=boot(undefined,'2027-01-01T08:00:00+08:00');
   const g=jan.run('dataFreshness()');
-  assert.equal(g.active,32);assert.equal(g.total-g.active,159);assert.equal(g.deadCards.length,13);assert.equal(g.stale,true);assert.ok(g.ratio<0.7);
+  assert.equal(g.active,57);assert.equal(g.total-g.active,142);assert.equal(g.deadCards.length,9);assert.equal(g.stale,true);assert.ok(g.ratio<0.7);
   jan.run('renderFreshness()');
   assert.equal(jan.get('freshnessBanner').hidden,false);
-  assert.match(jan.get('freshnessBanner').innerHTML,/191 項優惠中 159 項/);
-  assert.match(jan.get('freshnessBanner').innerHTML,/13 張卡/);
-  assert.match(jan.get('freshnessBanner').innerHTML,/2026\/11\/13/);
-  // 只因查證超過 45 天也會提示
-  assert.equal(dec.run("dataFreshness(Date.parse('2026-12-29T12:00:00+08:00')).stale"),true);
+  assert.match(jan.get('freshnessBanner').innerHTML,/199 項優惠中 142 項/);
+  assert.match(jan.get('freshnessBanner').innerHTML,/9 張卡/);
+  assert.match(jan.get('freshnessBanner').innerHTML,/2026\/12\/25/);
+  // 查證天數達 46 天才視為過舊
+  assert.equal(dec.run("dataFreshness(Date.parse('2027-02-09T12:00:00+08:00')).ageDays>FRESH_MAX_AGE_DAYS"),true);
+  assert.equal(dec.run("dataFreshness(Date.parse('2027-02-08T12:00:00+08:00')).ageDays>FRESH_MAX_AGE_DAYS"),false);
   assert.equal(dec.run("dataFreshness(Date.parse('2026-12-28T12:00:00+08:00')).stale"),false);
 });
 test('crossing Taipei midnight recalculates expiry, freshness and recommendations',()=>{
@@ -863,4 +865,16 @@ test('registration in subtitles includes all twelve offers and respects exemptio
   assert.equal(b.run("needsRegistration(cards.find(c=>c.id==='cathay-eva').tiers.find(t=>t.sub?.includes('2026免登錄')))"),false);
   assert.equal(b.run("needsRegistration({condition:'免切換免登錄'})"),false);
   assert.equal(b.run("needsRegistration({sub:'免登錄，需領券'})"),true);
+});
+test('2027上半年旅日優惠：12/31前用舊制、1/1起切換新制，未公告的卡不延長',()=>{
+  const best=(b,id)=>b.run(`(o=>o&&[o.value,o.label])(bestOffer(cards.find(c=>c.id==='${id}'),'旅日'))`);
+  const dec=boot(undefined,'2026-12-31T23:59:00+08:00'),jan=boot(undefined,'2027-01-01T00:00:00+08:00');
+  assert.equal(best(dec,'jihe')[0],8);assert.equal(best(jan,'jihe')[0],9);
+  assert.match(best(dec,'kumamon')[1],/^日本指定商店加碼（\+6%）$/);assert.match(best(jan,'kumamon')[1],/2027/);
+  assert.equal(jan.run("cards.find(c=>c.id==='kumamon').tiers.find(t=>t.label.includes('2027/1–3月')).capSpend"),6666);
+  for(const [id,rate] of [['dawho',6],['dbs-aov',5],['unicard',4.5],['cube',3]])assert.equal(best(jan,id)[0],rate,id);
+  for(const id of ['fubon-j','ctbc-linepay','mcard','green','dbs-eco'])assert.equal(jan.run(`bestOffer(cards.find(c=>c.id==='${id}'),'旅日')`),null,id);
+  const rate=(id,ch)=>jan.run(`merchantResults('日本消費'${ch?`,'${ch}'`:''}).ranked.find(r=>r.c.id==='${id}')?.value`);
+  assert.equal(rate('jihe'),3.5);assert.equal(rate('jihe','日本Apple／Google Pay感應'),6);
+  assert.equal(jan.run("merchantResults('Booking.com').ranked.some(r=>r.c.id==='cube')"),false);
 });

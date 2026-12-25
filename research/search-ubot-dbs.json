@@ -11,12 +11,12 @@
     ],
     "aliases": {},
     "source": "https://www.dbs.com.tw/personal-zh/cards/dbs-aov/index.html",
-    "end": "2026-12-31",
+    "end": "2027-06-30",
     "channels": [
       "direct"
     ],
     "searchType": "cash",
-    "checkedAt": "2026-10-21",
+    "checkedAt": "2026-12-25",
     "rules": [
       {
         "merchants": [
@@ -46,13 +46,13 @@
     ],
     "aliases": {},
     "source": "https://www.dbs.com.tw/personal-zh/cards/dbs-aov/index.html",
-    "end": "2026-12-31",
+    "end": "2027-06-30",
     "channels": [
       "指定地區實體外幣",
       "physical"
     ],
     "searchType": "cash",
-    "checkedAt": "2026-10-21",
+    "checkedAt": "2026-12-25",
     "rules": [
       {
         "merchants": [
@@ -134,12 +134,12 @@
     ],
     "aliases": {},
     "source": "https://www.dbs.com.tw/personal-zh/cards/dbs-aov/index.html",
-    "end": "2026-12-31",
+    "end": "2027-06-30",
     "channels": [
       "direct"
     ],
     "searchType": "cash",
-    "checkedAt": "2026-10-21",
+    "checkedAt": "2026-12-25",
     "rules": [
       {
         "merchants": [
@@ -1868,13 +1868,13 @@
       "日本一般消費"
     ],
     "aliases": {},
-    "source": "https://activity.ubot.com.tw/2026JiHoCard/japan.htm",
-    "end": "2026-12-31",
+    "source": "https://activity.ubot.com.tw/2027JiHoCard/japan.htm",
+    "end": "2027-06-30",
     "channels": [
       "direct"
     ],
     "searchType": "cash",
-    "checkedAt": "2026-10-21",
+    "checkedAt": "2026-12-25",
     "rules": [
       {
         "merchants": [
@@ -2068,6 +2068,160 @@
           "日本實體（日圓）"
         ],
         "qualifier": "額外加碼非總率；活動內申辦核卡新戶，不含網路及交通"
+      }
+    ]
+  },
+  {
+    "cardId": "jihe",
+    "scheme": null,
+    "label": "新戶日本實體加碼（2027上半年）",
+    "status": "verified",
+    "checkedAt": "2026-12-25",
+    "end": "2027-06-30",
+    "reason": "新戶額外加碼，非總率。",
+    "merchants": [
+      "日本實體一般消費"
+    ],
+    "aliases": {
+      "日本實體一般消費": []
+    },
+    "source": "https://activity.ubot.com.tw/2027JiHoCard/japan.htm",
+    "channels": [
+      "physical"
+    ],
+    "searchType": "perk",
+    "rules": [
+      {
+        "merchants": [
+          "日本實體一般消費"
+        ],
+        "channels": [
+          "physical"
+        ],
+        "qualifier": "額外加碼非總率；限新戶，不含網路與交通"
+      }
+    ]
+  },
+  {
+    "cardId": "jihe",
+    "scheme": null,
+    "label": "日本11大熱門商店（2027上半年，疊加後）",
+    "status": "verified",
+    "checkedAt": "2026-12-25",
+    "end": "2027-06-30",
+    "reason": "官方11大熱門商店清單；9%須各項加碼皆達成。",
+    "merchants": [
+      "7-ELEVEN",
+      "全家",
+      "LAWSON",
+      "東京迪士尼樂園",
+      "日本環球影城",
+      "吉伊卡哇樂園",
+      "東京華納兄弟哈利波特影城",
+      "永旺",
+      "三越",
+      "高島屋",
+      "BicCamera"
+    ],
+    "aliases": {
+      "7-ELEVEN": [],
+      "全家": [],
+      "LAWSON": [],
+      "東京迪士尼樂園": [],
+      "日本環球影城": [],
+      "吉伊卡哇樂園": [],
+      "東京華納兄弟哈利波特影城": [],
+      "永旺": [],
+      "三越": [],
+      "高島屋": [],
+      "BicCamera": []
+    },
+    "source": "https://activity.ubot.com.tw/2027JiHoCard/japan.htm",
+    "channels": [
+      "日本Apple／Google Pay感應"
+    ],
+    "searchType": "cash",
+    "rules": [
+      {
+        "merchants": [
+          "7-ELEVEN",
+          "全家",
+          "LAWSON",
+          "東京迪士尼樂園",
+          "日本環球影城",
+          "吉伊卡哇樂園",
+          "東京華納兄弟哈利波特影城",
+          "永旺",
+          "三越",
+          "高島屋",
+          "BicCamera"
+        ],
+        "channels": [
+          "日本Apple／Google Pay感應"
+        ],
+        "qualifier": "9%須自扣＋行動支付加碼皆登錄；限日本實體，不含官網門票與附屬飯店"
+      }
+    ]
+  },
+  {
+    "cardId": "jihe",
+    "scheme": null,
+    "label": "日本 Apple／Google Pay 感應（2027上半年）",
+    "status": "verified",
+    "checkedAt": "2026-12-25",
+    "end": "2027-06-30",
+    "reason": "官方日本行動支付條款；感應且單筆滿100元。",
+    "merchants": [
+      "日本實體一般消費"
+    ],
+    "aliases": {
+      "日本實體一般消費": []
+    },
+    "source": "https://activity.ubot.com.tw/2027JiHoCard/japan.htm",
+    "channels": [
+      "日本Apple／Google Pay感應"
+    ],
+    "searchType": "cash",
+    "rules": [
+      {
+        "merchants": [
+          "日本實體一般消費"
+        ],
+        "channels": [
+          "日本Apple／Google Pay感應"
+        ],
+        "qualifier": "自扣與行動支付皆須登錄；單筆滿臺幣100元，不含網路與交通"
+      }
+    ]
+  },
+  {
+    "cardId": "jihe",
+    "scheme": null,
+    "label": "日本實體＋聯邦帳戶自扣（2027上半年）",
+    "status": "verified",
+    "checkedAt": "2026-12-25",
+    "end": "2027-06-30",
+    "reason": "官方明列日本實體一般消費；自扣加碼需登錄。",
+    "merchants": [
+      "日本實體一般消費"
+    ],
+    "aliases": {
+      "日本實體一般消費": []
+    },
+    "source": "https://activity.ubot.com.tw/2027JiHoCard/japan.htm",
+    "channels": [
+      "physical"
+    ],
+    "searchType": "cash",
+    "rules": [
+      {
+        "merchants": [
+          "日本實體一般消費"
+        ],
+        "channels": [
+          "physical"
+        ],
+        "qualifier": "須綁聯邦帳戶自扣並登錄；限日本實體"
       }
     ]
   },

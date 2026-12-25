@@ -3,7 +3,7 @@
     "cardId": "dawho",
     "scheme": null,
     "label": "一般消費（基本）",
-    "end": "2026-12-31",
+    "end": "2027-06-30",
     "source": "https://bank.sinopac.com/sinopacBT/personal/credit-card/introduction/bankcard/DAWHO.html",
     "status": "verified",
     "reason": "國內一般消費用既有tier.rate；國外一般消費引用既有scenarioRates.旅日（官方海外同率，不限日本），不複製比例。國外須非臺灣國別且外幣；一般消費排除項目及分期不適用，任務層另排除保費。僅泛類別查詢，不匹配任意商家。",
@@ -12,7 +12,7 @@
       "國外一般消費"
     ],
     "aliases": {},
-    "checkedAt": "2026-10-21",
+    "checkedAt": "2026-12-25",
     "channels": [
       "direct"
     ],
@@ -26,7 +26,7 @@
     "cardId": "dawho",
     "scheme": null,
     "label": "大戶資格：國內3.5%／國外4.5%",
-    "end": "2026-12-31",
+    "end": "2027-06-30",
     "source": "https://bank.sinopac.com/sinopacBT/personal/credit-card/introduction/bankcard/DAWHO.html",
     "status": "verified",
     "reason": "國內一般消費用既有tier.rate；國外一般消費引用既有scenarioRates.旅日（官方海外同率，不限日本），不複製比例。國外須非臺灣國別且外幣；一般消費排除項目及分期不適用，任務層另排除保費。僅泛類別查詢，不匹配任意商家。",
@@ -35,7 +35,7 @@
       "國外一般消費"
     ],
     "aliases": {},
-    "checkedAt": "2026-10-21",
+    "checkedAt": "2026-12-25",
     "channels": [
       "direct"
     ],
@@ -49,7 +49,7 @@
     "cardId": "dawho",
     "scheme": null,
     "label": "大戶Plus資格：國內5%／國外6%",
-    "end": "2026-12-31",
+    "end": "2027-06-30",
     "source": "https://bank.sinopac.com/sinopacBT/personal/credit-card/introduction/bankcard/DAWHO.html",
     "status": "verified",
     "reason": "國內一般消費用既有tier.rate；國外一般消費引用既有scenarioRates.旅日（官方海外同率，不限日本），不複製比例。國外須非臺灣國別且外幣；一般消費排除項目及分期不適用，任務層另排除保費。僅泛類別查詢，不匹配任意商家。",
@@ -58,7 +58,7 @@
       "國外一般消費"
     ],
     "aliases": {},
-    "checkedAt": "2026-10-21",
+    "checkedAt": "2026-12-25",
     "channels": [
       "direct"
     ],
@@ -72,7 +72,7 @@
     "cardId": "dawho",
     "scheme": null,
     "label": "悠遊卡自動加值（大戶）",
-    "end": "2026-12-31",
+    "end": "2027-06-30",
     "source": "https://bank.sinopac.com/sinopacBT/personal/credit-card/introduction/bankcard/DAWHO.html",
     "status": "verified",
     "reason": "僅自動加值服務，不匹配任意悠遊卡消費商家；保留原大戶／Plus資格、自扣與電子帳單條件及帳單上限。",
@@ -84,7 +84,7 @@
         "悠遊自動加值"
       ]
     },
-    "checkedAt": "2026-10-21",
+    "checkedAt": "2026-12-25",
     "channels": [
       "悠遊卡自動加值"
     ],
@@ -94,7 +94,7 @@
     "cardId": "dawho",
     "scheme": null,
     "label": "悠遊卡自動加值（大戶Plus）",
-    "end": "2026-12-31",
+    "end": "2027-06-30",
     "source": "https://bank.sinopac.com/sinopacBT/personal/credit-card/introduction/bankcard/DAWHO.html",
     "status": "verified",
     "reason": "僅自動加值服務，不匹配任意悠遊卡消費商家；保留原大戶／Plus資格、自扣與電子帳單條件及帳單上限。",
@@ -106,7 +106,7 @@
         "悠遊自動加值"
       ]
     },
-    "checkedAt": "2026-10-21",
+    "checkedAt": "2026-12-25",
     "channels": [
       "悠遊卡自動加值"
     ],
@@ -2124,6 +2124,198 @@
   },
   {
     "cardId": "cube",
+    "scheme": "趣旅行（4大常駐之一）",
+    "label": "海外實體／航空／訂房／旅行社（2027上半年）",
+    "end": "2027-06-30",
+    "source": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list",
+    "status": "verified",
+    "reason": "趣旅行指定品牌按交通、航空、住宿與平台方式分組。",
+    "merchants": [
+      "中華航空",
+      "長榮航空",
+      "星宇航空",
+      "台灣虎航",
+      "國泰航空",
+      "樂桃航空",
+      "阿聯酋航空",
+      "酷航",
+      "捷星航空",
+      "日本航空",
+      "ANA全日空",
+      "亞洲航空",
+      "聯合航空",
+      "新加坡航空",
+      "越捷航空",
+      "大韓航空",
+      "達美航空",
+      "土耳其航空",
+      "卡達航空",
+      "法國航空",
+      "易遊網",
+      "雄獅旅遊",
+      "可樂旅遊",
+      "東南旅遊",
+      "五福旅遊",
+      "山富旅遊",
+      "鳳凰旅行社",
+      "Ezfly易飛網",
+      "永利旅行社",
+      "三賀旅行社",
+      "Suica",
+      "PASMO",
+      "ICOCA",
+      "Uber",
+      "Grab",
+      "台灣高鐵",
+      "yoxi",
+      "台灣大車隊",
+      "星野集團",
+      "全球迪士尼飯店",
+      "東橫INN",
+      "KKday",
+      "Klook",
+      "Agoda",
+      "Trip.com",
+      "東京迪士尼樂園",
+      "東京華納兄弟哈利波特影城",
+      "大阪環球影城",
+      "國外實體一般消費"
+    ],
+    "aliases": {
+      "大阪環球影城": [
+        "USJ",
+        "日本環球影城"
+      ],
+      "Agoda": [
+        "安可達"
+      ],
+      "易遊網": [
+        "ezTravel"
+      ]
+    },
+    "checkedAt": "2026-12-25",
+    "channels": [
+      "官方直接購票／服務",
+      "Apple Pay",
+      "短程交通／租車",
+      "飯店直接住宿付款",
+      "平台線上即時付款",
+      "physical"
+    ],
+    "searchType": "cash",
+    "rules": [
+      {
+        "merchants": [
+          "中華航空",
+          "長榮航空",
+          "星宇航空",
+          "台灣虎航",
+          "國泰航空",
+          "樂桃航空",
+          "阿聯酋航空",
+          "酷航",
+          "捷星航空",
+          "日本航空",
+          "ANA全日空",
+          "亞洲航空",
+          "聯合航空",
+          "新加坡航空",
+          "越捷航空",
+          "大韓航空",
+          "達美航空",
+          "土耳其航空",
+          "卡達航空",
+          "法國航空",
+          "易遊網",
+          "雄獅旅遊",
+          "可樂旅遊",
+          "東南旅遊",
+          "五福旅遊",
+          "山富旅遊",
+          "鳳凰旅行社",
+          "Ezfly易飛網",
+          "永利旅行社",
+          "三賀旅行社"
+        ],
+        "channels": [
+          "官方直接購票／服務"
+        ],
+        "qualifier": "切趣旅行／LEVEL2；航空機票與直營旅行社"
+      },
+      {
+        "merchants": [
+          "Suica",
+          "PASMO",
+          "ICOCA"
+        ],
+        "channels": [
+          "Apple Pay"
+        ],
+        "qualifier": "限Apple錢包交通卡儲值"
+      },
+      {
+        "merchants": [
+          "Uber",
+          "Grab",
+          "台灣高鐵",
+          "yoxi",
+          "台灣大車隊"
+        ],
+        "channels": [
+          "短程交通／租車"
+        ],
+        "qualifier": "不含機場接送、長租或代駕"
+      },
+      {
+        "merchants": [
+          "星野集團",
+          "全球迪士尼飯店",
+          "東橫INN"
+        ],
+        "channels": [
+          "飯店直接住宿付款"
+        ],
+        "qualifier": "限住宿MCC，不含餐廳／平台"
+      },
+      {
+        "merchants": [
+          "KKday",
+          "Klook",
+          "Agoda",
+          "Trip.com"
+        ],
+        "channels": [
+          "平台線上即時付款"
+        ],
+        "qualifier": "限平台請款，不含到店付款"
+      },
+      {
+        "merchants": [
+          "東京迪士尼樂園",
+          "東京華納兄弟哈利波特影城",
+          "大阪環球影城"
+        ],
+        "channels": [
+          "官方直接購票／服務"
+        ],
+        "qualifier": "限指定樂園官網／現場，不含代售"
+      },
+      {
+        "merchants": [
+          "國外實體一般消費"
+        ],
+        "channels": [
+          "physical"
+        ],
+        "qualifier": "限海外實體面對面一般消費；不含網路、條碼及第三方支付，仍須符合原方案／卡等及上限"
+      }
+    ],
+    "gaps": [
+      "未另建立海外一般實體MCC類別查詢。"
+    ]
+  },
+  {
+    "cardId": "cube",
     "scheme": "集精選（4大常駐之一）",
     "label": "指定充電／停車／超商／量販／加油",
     "end": "2026-12-31",
@@ -2573,7 +2765,7 @@
     "cardId": "cube",
     "scheme": "固定回饋（切入後有鎖定）",
     "label": "一般消費（不含保費）",
-    "end": "2026-12-31",
+    "end": "2027-06-30",
     "source": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list",
     "status": "verified",
     "reason": "一般消費查詢與海外實體分流。",
@@ -2582,7 +2774,7 @@
       "國外一般消費"
     ],
     "aliases": {},
-    "checkedAt": "2026-10-21",
+    "checkedAt": "2026-12-25",
     "channels": [
       "direct",
       "海外線上一般消費"
@@ -2613,7 +2805,7 @@
     "cardId": "cube",
     "scheme": "固定回饋（切入後有鎖定）",
     "label": "固定回饋：海外實體",
-    "end": "2026-12-31",
+    "end": "2027-06-30",
     "source": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list",
     "status": "verified",
     "reason": "僅明確國外實體一般消費查詢，非任意商家或海外網站；固定回饋方案鎖定、原上限與排除依tier。",
@@ -2621,7 +2813,7 @@
       "國外一般消費"
     ],
     "aliases": {},
-    "checkedAt": "2026-10-21",
+    "checkedAt": "2026-12-25",
     "channels": [
       "physical"
     ],

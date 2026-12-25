@@ -252,7 +252,7 @@ test('summary conditions are accessible by keyboard and mobile click',async({pag
   await details.locator('summary').click();await expect(details.getByText(/單筆滿499元/)).toBeVisible();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
   const unicard=page.locator('.card').filter({has:page.getByRole('heading',{name:/Unicard/})});
-  await expect(unicard.locator('.scheme-name').getByText('UP選 訂閱制 149點/月',{exact:true})).toBeVisible();
+  await expect(unicard.locator('.scheme-name').getByText('UP選 訂閱制',{exact:true})).toBeVisible();
 });
 
 // ---------- 第一波 mobile-first 改版 ----------
@@ -386,7 +386,7 @@ test('Japan query: LINE Pay / NFC channel buttons stay pressed and keep keyboard
 test('fresh data hides the banner and the header date is derived from checkedAt',async({page})=>{
   await page.goto('/');
   await expect(page.locator('#freshnessBanner')).toBeHidden();
-  await expect(page.locator('header .asof')).toContainText('11月優惠更新 2026/11/13');
+  await expect(page.locator('header .asof')).toContainText('12月優惠更新 2026/12/25');
 });
 test('2027-01-01 shows an accessible freshness warning banner',async({page})=>{
   await page.clock.setFixedTime(new Date('2027-01-01T08:00:00+08:00'));
@@ -396,25 +396,24 @@ test('2027-01-01 shows an accessible freshness warning banner',async({page})=>{
   await expect(banner).toBeVisible();
   await expect(banner).toHaveAttribute('role','status');
   await expect(banner).toContainText('資料可能過期');
-  await expect(banner).toContainText('191 項優惠中 159 項');
-  await expect(banner).toContainText('13 張卡');
-  await expect(banner).toContainText('2026/11/13');
+  await expect(banner).toContainText('199 項優惠中 142 項');
+  await expect(banner).toContainText('9 張卡');
+  await expect(banner).toContainText('2026/12/25');
   expect(await noOverflow(page)).toBe(true);
   expect(errors).toEqual([]);
 });
 test('returning after Taipei midnight re-renders expiry and freshness automatically',async({page})=>{
   await page.clock.setFixedTime(new Date('2026-12-31T23:59:30+08:00'));
   await page.goto('/');
-  // 12/31 時只因「最後查證超過 45 天」提示，尚無大量到期
-  await expect(page.locator('#freshnessBanner')).toContainText('超過 48 天');
-  await expect(page.locator('#freshnessBanner')).not.toContainText('項優惠中');
+  // 12/31 時剛查證過且尚無大量到期，不提示；跨日後才提示
+  await expect(page.locator('#freshnessBanner')).toBeHidden();
   await page.getByRole('button',{name:'旅韓',exact:true}).click();
   await page.locator('#reco .reco-more').first().click();
   await page.locator('#reco .reco-special-toggle').click();
   await expect(page.locator('#reco')).toContainText('富邦 J 卡');
   await page.clock.setFixedTime(new Date('2027-01-01T00:00:30+08:00'));
   await page.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));
-  await expect(page.locator('#freshnessBanner')).toContainText('191 項優惠中 159 項');
+  await expect(page.locator('#freshnessBanner')).toContainText('199 項優惠中 142 項');
   await expect(page.locator('#reco')).not.toContainText('富邦 J 卡');
 });
 test('checkout amount: earned TWD, overflow split tip, and 1.5% net FX on overseas queries',async({page})=>{
