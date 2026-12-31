@@ -11717,6 +11717,7 @@ const cards = [
         "cap": "5%每戶每月最高100元；升級10%每戶每月最高300元",
         "capSpend": 2000,
         "capPeriod": "month",
+        "sharedCapGroup": "ubot-haoshu-2027h1",
         "start": "2027-01-01",
         "end": "2027-06-30",
         "kind": "limited",
@@ -13646,6 +13647,7 @@ const cards = [
         "cap": "5%每戶每月最高100元；升級10%每戶每月最高300元",
         "capSpend": 2000,
         "capPeriod": "month",
+        "sharedCapGroup": "ubot-haoshu-2027h1",
         "start": "2027-01-01",
         "end": "2027-06-30",
         "kind": "limited",
@@ -15197,6 +15199,7 @@ const cards = [
         "cap": "5%每戶每月最高100元；升級10%每戶每月最高300元",
         "capSpend": 2000,
         "capPeriod": "month",
+        "sharedCapGroup": "ubot-haoshu-2027h1",
         "start": "2027-01-01",
         "end": "2027-06-30",
         "kind": "limited",
@@ -16580,6 +16583,7 @@ const cards = [
         "cap": "5%每戶每月最高100元；升級10%每戶每月最高300元",
         "capSpend": 2000,
         "capPeriod": "month",
+        "sharedCapGroup": "ubot-haoshu-2027h1",
         "start": "2027-01-01",
         "end": "2027-06-30",
         "kind": "limited",
@@ -23595,6 +23599,8 @@ function splitSuggestion(main,amount,overseas){
   let best=null;
   for(const r of main.slice(1)){
     if(r.c.id===first.c.id)continue;
+    // 同一活動的上限由多張卡共用：換另一張卡刷同活動不會多拿回饋
+    if(first.t.sharedCapGroup&&r.t.sharedCapGroup===first.t.sharedCapGroup)continue;
     const k=rewardCalc(r,overflow,ovs(r));if(!k||k.netValue<=0)continue;
     if(!best||k.netValue>best.k.netValue)best={r,k};
   }

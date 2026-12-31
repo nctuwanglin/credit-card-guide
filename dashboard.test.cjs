@@ -918,6 +918,29 @@ test('FX fees apply to actual charges and split estimates disclose second-card l
   assert.match(b.run('pair[1].t.capSpend=null;splitTipHTML(splitSuggestion(pair,10000,true))'),/上限未知/);
 });
 
+test('每戶共用活動：拆刷不建議同活動的另一張聯邦卡',()=>{
+  const b=boot(undefined,'2027-01-12T12:00:00+08:00');
+  assert.deepEqual([...b.run("cards.filter(c=>cardOffers(c).some(o=>o.t.sharedCapGroup==='ubot-haoshu-2027h1')).map(c=>c.id)")].sort(),['green','jihe','linebank','mcard']);
+  b.run("setMerchantQuery('ChatGPT');setMerchantAmount('3000')");
+  assert.equal(b.run('merchantItems[0].t.sharedCapGroup'),'ubot-haoshu-2027h1');
+  const tip=b.get('merchantResults').innerHTML.match(/<p class="split-tip"[^]*?<\/p>/)[0];
+  assert.match(tip,/超出 NT\$1,000，剩餘建議改刷 台新 Richart[^（]*（\+NT\$33，合計 NT\$133）（上限未知，僅為估算）/);
+  assert.doesNotMatch(tip,/聯邦/);
+});
+
+test('共用群組只跳過同群組的優惠層，其他優惠與不相關的卡照常建議',()=>{
+  const b=boot(undefined,DEC);
+  b.run("const row=(id,value,group)=>({c:{id,name:id},value,t:{capSpend:2000,...(group?{sharedCapGroup:group}:{})}})");
+  const pick=rows=>b.run(`(x=>x.second&&[x.second.c.id,x.second.value,x.total].join())(splitSuggestion([${rows}],3000,false))`);
+  // 同群組跳過；同一張卡靠自己的其他優惠仍可入選
+  assert.equal(pick("row('a',5,'g'),row('b',5,'g'),row('b',2),row('c',1)"),'b,2,120');
+  assert.equal(pick("row('a',5,'g'),row('b',5,'g')"),null);
+  // 不同群組、只有一方有群組、都沒有群組：維持原本取回饋最高
+  assert.equal(pick("row('a',5,'g'),row('b',4,'h'),row('c',1)"),'b,4,140');
+  assert.equal(pick("row('a',5),row('b',4,'g'),row('c',1)"),'b,4,140');
+  assert.equal(pick("row('a',5),row('b',4),row('c',1)"),'b,4,140');
+});
+
 test('published spend limits distinguish regions, ranges and reward amounts',()=>{
   const b=boot();
   const cap=(id,ctx)=>b.run(`spendCapFromCopy(cards.find(c=>c.id==='${id}').tiers.find(t=>t.capSpend==null&&/可刷/.test(t.cap)),'${ctx}')`);

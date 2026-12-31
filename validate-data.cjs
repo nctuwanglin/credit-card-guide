@@ -109,6 +109,7 @@ function validateData({cards,scenarios},{now=Date.now()}={}){
       if(!['all','new'].includes(t.audience))error('audience 無效');
       if(t.capSpend!=null&&(!Number.isFinite(t.capSpend)||t.capSpend<0))error('capSpend 必須是非負有限數字');
       if(t.capPeriod!=null&&!periods.has(t.capPeriod))error('capPeriod 週期無效');
+      if(t.sharedCapGroup!==undefined&&(typeof t.sharedCapGroup!=='string'||!t.sharedCapGroup.trim()))error('sharedCapGroup 必須是非空白的群組代碼');
       if(t.capSpend!=null&&!t.capPeriod)warn('可刷金額週期待確認，不視為無上限');
       if(!t.cap||/待確認|未知|待核實|請自行|未載|未註明/.test(t.cap))warn('上限待確認');
       if(!t.end)warn('截止日未確認');
