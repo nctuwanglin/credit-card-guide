@@ -423,7 +423,7 @@ test('Japan query: LINE Pay / NFC channel buttons stay pressed and keep keyboard
 test('fresh data hides the banner and the header date is derived from checkedAt',async({page})=>{
   await page.goto('/');
   await expect(page.locator('#freshnessBanner')).toBeHidden();
-  await expect(page.locator('header .asof')).toContainText('12月優惠更新 2026/12/25');
+  await expect(page.locator('header .asof')).toContainText('12月優惠更新 2026/12/31');
 });
 test('2027-01-01 shows an accessible freshness warning banner',async({page})=>{
   await page.clock.setFixedTime(new Date('2027-01-01T08:00:00+08:00'));
@@ -433,9 +433,9 @@ test('2027-01-01 shows an accessible freshness warning banner',async({page})=>{
   await expect(banner).toBeVisible();
   await expect(banner).toHaveAttribute('role','status');
   await expect(banner).toContainText('資料可能過期');
-  await expect(banner).toContainText('206 項優惠中 137 項');
-  await expect(banner).toContainText('4 張卡');
-  await expect(banner).toContainText('2026/12/25');
+  await expect(banner).toContainText('263 項優惠中 137 項');
+  await expect(banner).toContainText('2 張卡');
+  await expect(banner).toContainText('2026/12/31');
   expect(await noOverflow(page)).toBe(true);
   expect(errors).toEqual([]);
 });
@@ -448,7 +448,7 @@ test('returning after Taipei midnight re-renders expiry and freshness automatica
   await expect(page.locator('#grid')).toContainText('富邦 J 卡');
   await page.clock.setFixedTime(new Date('2027-01-01T00:00:30+08:00'));
   await page.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));
-  await expect(page.locator('#freshnessBanner')).toContainText('206 項優惠中 137 項');
+  await expect(page.locator('#freshnessBanner')).toContainText('263 項優惠中 137 項');
   await expect(page.locator('#grid')).not.toContainText('富邦 J 卡');
 });
 test('checkout amount: earned TWD, overflow split tip, and 1.5% net FX on overseas queries',async({page})=>{
@@ -525,7 +525,8 @@ test('owned cards, active plan and registration persist in localStorage and driv
   await page.locator('#schemePick-cube').selectOption('樂饗購（4大常駐之一）');
   await expect(page.locator('#schemePick-cube')).toBeFocused();
   expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('ccg-schemes')))).toEqual({cube:'樂饗購（4大常駐之一）'});
-  await expect(page.locator('#card-cube .plan-on')).toContainText('目前方案');
+  // 同一方案有當期與下一期兩層時，兩處都標示
+  await expect(page.locator('#card-cube .plan-on')).toHaveText(['目前方案','目前方案']);
   await expect(page.locator('#card-richart .scheme-always')).toContainText('保費（免切換）');
   await page.locator('#merchantQuery').fill('momo');
   await expect(page.locator('#merchantResults li').filter({hasText:'國泰世華 CUBE'}).first()).toContainText('需切換至 玩數位');
@@ -675,4 +676,19 @@ test('card registration controls follow subtitle requirements and exemptions',as
   const exempt=page.locator('#card-kumamon :is(.ctier,.tiers > .tier)').filter({hasText:/三越伊勢丹|大丸福岡/});
   expect(await exempt.count()).toBeGreaterThan(0);
   await expect(exempt.locator('.reg,.reg-check')).toHaveCount(0);
+});
+
+test('2027 年起未公告新期權益的卡在手機與桌機都看得到標示',async({page})=>{
+  await page.clock.setFixedTime(new Date('2027-01-02T12:00:00+08:00'));
+  const errors=watchErrors(page);
+  for(const [width,height] of [[390,844],[360,640],[1280,800]]){
+    await page.setViewportSize({width,height});await page.goto('/');await openAll(page);
+    for(const id of ['dbs-eco','breeze','fubon-j']){
+      await expect(page.locator('#card-'+id+' .expire')).toContainText('官網尚未公告新期權益');
+      await expect(page.locator('#card-'+id+' .card-toggle')).toContainText('卡片權益已到期');
+      await expect(page.locator('#card-'+id+' .no-renewal a').first()).toBeVisible();
+    }
+    expect(await noOverflow(page)).toBe(true);
+  }
+  expect(errors).toEqual([]);
 });

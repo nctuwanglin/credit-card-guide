@@ -978,5 +978,563 @@
       "direct"
     ],
     "searchType": "perk"
+  },
+  {
+    "cardId": "ctbc-101",
+    "scheme": null,
+    "label": "台北101館內停車・過卡免費4小時（2027）",
+    "status": "verified",
+    "reason": "明確館內停車服務查詢；鼎極卡不需當日消費，每卡每日每車一次，不匹配其他101消費。",
+    "merchants": [
+      "台北101停車場"
+    ],
+    "aliases": {
+      "台北101停車場": [
+        "TAIPEI 101停車場",
+        "101館內停車"
+      ]
+    },
+    "source": "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/NB2019073104-31/",
+    "checkedAt": "2026-12-31",
+    "end": "2027-12-31",
+    "channels": [
+      "physical"
+    ],
+    "searchType": "perk"
+  },
+  {
+    "cardId": "ctbc-101",
+    "scheme": null,
+    "label": "台北101館內最高3%（現金＋購物金，2027）",
+    "status": "unresolved",
+    "reason": "館內3%混合現金與購物金，不能視為現金3%；銀行列9項排除，101 Point一般規則又排除觀景台等不同項目，完整適用商家目錄未取得，不能由全館字樣推定全部品牌分店。",
+    "merchants": [],
+    "aliases": {},
+    "source": "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/NB2019073104-31/",
+    "checkedAt": "2026-12-31",
+    "end": "2027-12-31",
+    "channels": [
+      "direct"
+    ],
+    "searchType": "cash"
+  },
+  {
+    "cardId": "ctbc-101",
+    "scheme": null,
+    "label": "國內一般消費（2027）",
+    "status": "verified",
+    "reason": "僅一般消費類別查詢；排除分期與銀行不回饋交易，不映射任意商家。",
+    "merchants": [
+      "國內一般消費"
+    ],
+    "aliases": {},
+    "source": "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/NB2019073104-31/",
+    "checkedAt": "2026-12-31",
+    "end": "2027-12-31",
+    "channels": [
+      "direct"
+    ],
+    "searchType": "cash"
+  },
+  {
+    "cardId": "ctbc-101",
+    "scheme": null,
+    "label": "國外一般消費（2027）",
+    "status": "verified",
+    "reason": "僅一般消費類別查詢；排除分期與銀行不回饋交易，上限未知仍沿用原tier。",
+    "merchants": [
+      "國外一般消費"
+    ],
+    "aliases": {},
+    "source": "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/NB2019073104-31/",
+    "checkedAt": "2026-12-31",
+    "end": "2027-12-31",
+    "channels": [
+      "direct"
+    ],
+    "searchType": "cash"
+  },
+  {
+    "cardId": "ctbc-101",
+    "scheme": null,
+    "label": "觀景台門票與指定商品（2027）",
+    "status": "verified",
+    "reason": "限觀景台全票、101F／快速通關加購及指定紀念商品；優惠票、團體票不適用，商品須現場確認。只顯示權益。",
+    "merchants": [
+      "台北101觀景台"
+    ],
+    "aliases": {
+      "台北101觀景台": [
+        "TAIPEI 101 Observatory",
+        "101觀景台"
+      ]
+    },
+    "source": "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/NB2019073104-31/",
+    "checkedAt": "2026-12-31",
+    "end": "2027-12-31",
+    "channels": [
+      "physical"
+    ],
+    "searchType": "perk"
+  },
+  {
+    "cardId": "ctbc-101",
+    "scheme": null,
+    "label": "館內購物／餐飲／超市優惠（2027）",
+    "status": "unresolved",
+    "reason": "官方只明列Mia C’bon及特定商店／餐廳，完整折扣店家名單與適用品項未公開取得，各店9折至95折不一；不得以Mia C’bon全分店或全館匹配。",
+    "merchants": [
+      "Mia C’bon台北101店"
+    ],
+    "aliases": {},
+    "source": "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/NB2019073104-31/",
+    "checkedAt": "2026-12-31",
+    "end": "2027-12-31",
+    "channels": [
+      "physical"
+    ],
+    "searchType": "perk"
+  },
+  {
+    "cardId": "ctbc-101",
+    "scheme": null,
+    "label": "生日禮遇・點數與高空餐券（2027）",
+    "status": "unresolved",
+    "reason": "生日點數適用館內參與店家，不等於全館；完整參與名單未取得。餐券是達檻贈禮，不代表餐廳刷卡享倍數。",
+    "merchants": [],
+    "aliases": {},
+    "source": "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/NB2019073104-31/",
+    "checkedAt": "2026-12-31",
+    "end": "2027-12-31",
+    "channels": [
+      "direct"
+    ],
+    "searchType": "perk"
+  },
+  {
+    "merchants": [],
+    "aliases": {},
+    "channels": [
+      "direct"
+    ],
+    "cardId": "ctbc-101",
+    "scheme": null,
+    "label": "新戶／新卡首刷禮（2027）",
+    "source": "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/NB2019073104-31/",
+    "checkedAt": "2026-12-31",
+    "end": "2027-12-31",
+    "status": "nonMerchant",
+    "reason": "申辦／新戶首刷達檻贈禮，不是特定商家交易的固定回饋；不參與商家排名。",
+    "searchType": "perk"
+  },
+  {
+    "merchants": [],
+    "aliases": {},
+    "channels": [
+      "direct"
+    ],
+    "cardId": "ctbc-101",
+    "scheme": null,
+    "label": "首刷滿額・教父牛排雙人套餐（2027）",
+    "source": "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/NB2019073104-31/",
+    "checkedAt": "2026-12-31",
+    "end": "2027-12-31",
+    "status": "nonMerchant",
+    "reason": "一般消費累計達檻贈餐券，並非在該餐廳刷卡享回饋；不建立餐廳匹配。",
+    "searchType": "perk"
+  },
+  {
+    "cardId": "hsbc-travel",
+    "scheme": null,
+    "label": "國內一般消費（2027/1–3月）",
+    "status": "verified",
+    "reason": "2027Q1旅遊積分條款；僅國內一般消費類別，排除銀行列示非一般消費，不泛化商家。",
+    "merchants": [
+      "國內一般消費"
+    ],
+    "aliases": {},
+    "source": "https://shop.hsbc.com.tw/installments/creditcard/rewards/info.html",
+    "checkedAt": "2026-12-31",
+    "end": "2027-03-31",
+    "channels": [
+      "direct"
+    ],
+    "searchType": "mile"
+  },
+  {
+    "cardId": "hsbc-travel",
+    "scheme": null,
+    "label": "國外一般消費（2027/1–3月）",
+    "status": "verified",
+    "reason": "2027Q1旅遊積分條款；須臺灣以外交易且帳單收取國外交易手續費，僅類別查詢，不推定海外網站必然適用。",
+    "merchants": [
+      "國外一般消費"
+    ],
+    "aliases": {},
+    "source": "https://shop.hsbc.com.tw/installments/creditcard/rewards/info.html",
+    "checkedAt": "2026-12-31",
+    "end": "2027-03-31",
+    "channels": [
+      "direct"
+    ],
+    "searchType": "mile"
+  },
+  {
+    "cardId": "ctbc-ci",
+    "scheme": null,
+    "label": "國內外一般消費（基本，2027/1–8月）",
+    "status": "verified",
+    "reason": "官方卡等表核對鼎尊基本哩；僅國內外一般消費類別，不推定任意商家符合排除規則。",
+    "merchants": [
+      "國內一般消費",
+      "國外一般消費"
+    ],
+    "aliases": {},
+    "source": "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/CTBCCI/index.html",
+    "checkedAt": "2026-12-31",
+    "end": "2027-08-31",
+    "channels": [
+      "direct"
+    ],
+    "searchType": "mile"
+  },
+  {
+    "cardId": "ctbc-ci",
+    "scheme": null,
+    "label": "國外實體／華航官網機票／eMall／旅遊訂房（x2，2027/1–8月）",
+    "status": "verified",
+    "reason": "指定航空及六家住宿平台已核，按請款交易條件分組。",
+    "merchants": [
+      "中華航空官網購票",
+      "華信航空官網購票",
+      "華航eMall",
+      "華航Sky Boutique",
+      "華航機上免稅品",
+      "Agoda",
+      "Hotels.com",
+      "Expedia",
+      "Trip.com",
+      "Booking.com",
+      "Airbnb",
+      "國外實體一般消費"
+    ],
+    "aliases": {},
+    "source": "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/CTBCCI/index.html",
+    "checkedAt": "2026-12-31",
+    "end": "2027-08-31",
+    "channels": [
+      "direct",
+      "海外住宿（國外請款）",
+      "physical"
+    ],
+    "searchType": "mile",
+    "rules": [
+      {
+        "merchants": [
+          "中華航空官網購票",
+          "華信航空官網購票",
+          "華航eMall",
+          "華航Sky Boutique",
+          "華航機上免稅品"
+        ],
+        "channels": [
+          "direct"
+        ],
+        "qualifier": "限官網購票或指定免稅／eMall，不含第三方支付"
+      },
+      {
+        "merchants": [
+          "Agoda",
+          "Hotels.com",
+          "Expedia",
+          "Trip.com",
+          "Booking.com",
+          "Airbnb"
+        ],
+        "channels": [
+          "海外住宿（國外請款）"
+        ],
+        "qualifier": "限國外住宿，且帳單有國外交易手續費"
+      },
+      {
+        "merchants": [
+          "國外實體一般消費"
+        ],
+        "channels": [
+          "physical"
+        ],
+        "qualifier": "限海外實體面對面一般消費；不含網路、條碼及第三方支付，仍須符合原方案／卡等及上限"
+      }
+    ]
+  },
+  {
+    "cardId": "ctbc-ci",
+    "scheme": null,
+    "label": "生日當月 海外實體（x3，2027/1–8月）",
+    "status": "verified",
+    "reason": "僅生日月海外實體一般消費類別；面對面且國別碼非臺灣，排除網路／條碼／第三方支付。原tier生日條件及共用額度仍須顯示。",
+    "merchants": [
+      "生日當月國外實體一般消費"
+    ],
+    "aliases": {},
+    "source": "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/CTBCCI/index.html",
+    "checkedAt": "2026-12-31",
+    "end": "2027-08-31",
+    "channels": [
+      "physical"
+    ],
+    "searchType": "mile"
+  },
+  {
+    "cardId": "cathay-eva",
+    "scheme": null,
+    "label": "國內一般消費（2027）",
+    "status": "verified",
+    "reason": "手冊一般消費示例確認極致無限卡基本哩；僅國內一般消費類別，保留原上限未知。",
+    "merchants": [
+      "國內一般消費"
+    ],
+    "aliases": {},
+    "source": "https://www.cathaybk.com.tw/cathaybk/personal/credit-card/cards/intro/eva/login/",
+    "checkedAt": "2026-12-31",
+    "end": "2027-12-31",
+    "channels": [
+      "direct"
+    ],
+    "searchType": "mile"
+  },
+  {
+    "merchants": [
+      "國外一般消費"
+    ],
+    "aliases": {},
+    "channels": [
+      "direct"
+    ],
+    "cardId": "cathay-eva",
+    "scheme": null,
+    "label": "海外一般消費（2027）",
+    "source": "https://www.cathaybk.com.tw/cathaybk/personal/credit-card/cards/intro/eva/login/",
+    "checkedAt": "2026-12-31",
+    "end": "2027-12-31",
+    "status": "verified",
+    "reason": "官網明列海外一般交易15元1哩；僅類別查詢。",
+    "searchType": "mile"
+  },
+  {
+    "cardId": "cathay-eva",
+    "scheme": null,
+    "label": "長榮官網/App／機上免稅／海外指定消費（2027）",
+    "status": "verified",
+    "reason": "先涵蓋原tier標籤明確列示的航空與海外住宿，不借用10元/哩套其他新增服務。",
+    "merchants": [
+      "長榮航空官網/App購票",
+      "長榮航空機上免稅品",
+      "Agoda",
+      "Airbnb",
+      "Hotels.com",
+      "Expedia",
+      "Booking.com",
+      "Trip.com",
+      "AsiaYo",
+      "KKday",
+      "Klook",
+      "國外實體一般消費"
+    ],
+    "aliases": {},
+    "source": "https://www.cathaybk.com.tw/cathaybk/personal/credit-card/cards/intro/eva/login/",
+    "checkedAt": "2026-12-31",
+    "end": "2027-12-31",
+    "channels": [
+      "direct",
+      "海外住宿（國外請款）",
+      "海外住宿（外幣請款）",
+      "physical"
+    ],
+    "searchType": "mile",
+    "rules": [
+      {
+        "merchants": [
+          "長榮航空官網/App購票",
+          "長榮航空機上免稅品"
+        ],
+        "channels": [
+          "direct"
+        ],
+        "qualifier": "不含免稅品預購"
+      },
+      {
+        "merchants": [
+          "Agoda",
+          "Airbnb",
+          "Hotels.com",
+          "Expedia",
+          "Booking.com",
+          "Trip.com",
+          "AsiaYo"
+        ],
+        "channels": [
+          "海外住宿（國外請款）"
+        ],
+        "qualifier": "須海外請款住宿，不含30天以上長租"
+      },
+      {
+        "merchants": [
+          "KKday",
+          "Klook"
+        ],
+        "channels": [
+          "海外住宿（外幣請款）"
+        ],
+        "qualifier": "須海外住宿且外幣請款"
+      },
+      {
+        "merchants": [
+          "國外實體一般消費"
+        ],
+        "channels": [
+          "physical"
+        ],
+        "qualifier": "限海外實體面對面一般消費；不含網路、條碼及第三方支付，仍須符合原方案／卡等及上限"
+      }
+    ]
+  },
+  {
+    "cardId": "cathay-eva",
+    "scheme": null,
+    "label": "旅行社長榮機票／國外自由行／團體旅遊（2027，登錄）",
+    "status": "verified",
+    "reason": "限定航程登錄服務查詢，不映射任意旅行社所有商品。",
+    "merchants": [
+      "旅行社長榮機票／旅遊登錄"
+    ],
+    "aliases": {},
+    "source": "https://www.cathaybk.com.tw/cathaybk/personal/credit-card/cards/intro/eva/login/",
+    "checkedAt": "2026-12-31",
+    "end": "2027-12-31",
+    "channels": [
+      "指定長榮航程"
+    ],
+    "searchType": "mile",
+    "rules": [
+      {
+        "merchants": [
+          "旅行社長榮機票／旅遊登錄"
+        ],
+        "channels": [
+          "指定長榮航程"
+        ],
+        "qualifier": "限本人搭乘、單筆指定機票／團費，搭後5–210日成功登錄"
+      }
+    ]
+  },
+  {
+    "cardId": "esun-starlux",
+    "scheme": null,
+    "label": "世界卡機場貴賓室12次／曆年（2027）",
+    "status": "verified",
+    "reason": "官方動態世界卡專屬區塊確認；一般資格按原tier門檻，私銀／極致另有資格，正附分算。只查U.First服務，不泛化所有機場商家。",
+    "merchants": [
+      "玉山U.First機場貴賓室服務"
+    ],
+    "aliases": {
+      "玉山U.First機場貴賓室服務": [
+        "玉山U First機場貴賓室服務",
+        "玉山機場貴賓室"
+      ]
+    },
+    "source": "https://www.esunbank.com/zh-tw/personal/credit-card/benefit/vip-room",
+    "checkedAt": "2026-12-31",
+    "end": "2027-12-31",
+    "channels": [
+      "direct"
+    ],
+    "searchType": "perk"
+  },
+  {
+    "cardId": "ctbc-linepay",
+    "scheme": null,
+    "label": "國內外一般消費（2027）",
+    "status": "verified",
+    "reason": "基本一般消費不以面對面為限；須綁臺灣LINE Pay，排除分期與非一般消費。僅國內／國外類別，不推定所有LINE Pay商家。",
+    "merchants": [
+      "國內一般消費",
+      "國外一般消費"
+    ],
+    "aliases": {},
+    "source": "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/LINEPay/notice.html",
+    "checkedAt": "2026-12-31",
+    "end": "2027-12-31",
+    "channels": [
+      "direct",
+      "LINE Pay"
+    ],
+    "searchType": "cash"
+  },
+  {
+    "cardId": "ctbc-linepay",
+    "scheme": null,
+    "label": "國外實體商店消費（2027）",
+    "status": "verified",
+    "reason": "官方不限國別海外面對面條款；先限定非歐洲的日本、韓國、美國。",
+    "merchants": [
+      "日本實體一般消費",
+      "韓國實體一般消費",
+      "美國實體一般消費"
+    ],
+    "aliases": {},
+    "source": "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/LINEPay/notice.html",
+    "checkedAt": "2026-12-31",
+    "end": "2027-12-31",
+    "channels": [
+      "physical"
+    ],
+    "searchType": "cash",
+    "rules": [
+      {
+        "merchants": [
+          "日本實體一般消費",
+          "韓國實體一般消費",
+          "美國實體一般消費"
+        ],
+        "channels": [
+          "physical"
+        ],
+        "qualifier": "限國別碼為當地的面對面一般交易；不含網路、條碼、第三方支付及銀行不回饋項目；5%另須當期限量登錄"
+      }
+    ]
+  },
+  {
+    "cardId": "ctbc-linepay",
+    "scheme": null,
+    "label": "國外實體消費登錄加碼（2027/1–3月）",
+    "status": "verified",
+    "reason": "官方不限國別海外面對面條款；先限定非歐洲的日本、韓國、美國。",
+    "merchants": [
+      "日本實體一般消費",
+      "韓國實體一般消費",
+      "美國實體一般消費"
+    ],
+    "aliases": {},
+    "source": "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/LINEPay/page_travel.html",
+    "checkedAt": "2026-12-31",
+    "end": "2027-03-31",
+    "channels": [
+      "physical"
+    ],
+    "searchType": "cash",
+    "rules": [
+      {
+        "merchants": [
+          "日本實體一般消費",
+          "韓國實體一般消費",
+          "美國實體一般消費"
+        ],
+        "channels": [
+          "physical"
+        ],
+        "qualifier": "限國別碼為當地的面對面一般交易；不含網路、條碼、第三方支付及銀行不回饋項目；5%另須當期限量登錄"
+      }
+    ]
   }
 ]

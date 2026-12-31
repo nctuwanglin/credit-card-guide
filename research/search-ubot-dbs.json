@@ -3367,5 +3367,656 @@
         "qualifier": "須登錄與滿額；以官方航空／飯店MCC認列，不泛配任意商家"
       }
     ]
+  },
+  {
+    "cardId": "mcard",
+    "scheme": null,
+    "label": "國內一般消費（2027）",
+    "status": "verified",
+    "reason": "官方一般消費類別；不自動匹配任意商家。",
+    "merchants": [
+      "國內一般消費"
+    ],
+    "aliases": {},
+    "source": "https://activity.ubot.com.tw/2027Mcard/index.htm",
+    "end": "2027-12-31",
+    "channels": [
+      "direct"
+    ],
+    "searchType": "cash",
+    "checkedAt": "2026-12-31",
+    "rules": [
+      {
+        "merchants": [
+          "國內一般消費"
+        ],
+        "channels": [
+          "direct"
+        ],
+        "qualifier": "僅合格一般消費；不含分期及銀行排除項目，仍須達卡片任務"
+      }
+    ]
+  },
+  {
+    "cardId": "mcard",
+    "scheme": null,
+    "label": "海外一般消費（含網路，2027）",
+    "status": "verified",
+    "reason": "官方一般消費類別；不自動匹配任意商家。",
+    "merchants": [
+      "國外一般消費"
+    ],
+    "aliases": {},
+    "source": "https://activity.ubot.com.tw/2027Mcard/index.htm",
+    "end": "2027-12-31",
+    "channels": [
+      "direct"
+    ],
+    "searchType": "cash",
+    "checkedAt": "2026-12-31",
+    "rules": [
+      {
+        "merchants": [
+          "國外一般消費"
+        ],
+        "channels": [
+          "direct"
+        ],
+        "qualifier": "僅合格一般消費；不含分期及銀行排除項目，仍須達卡片任務"
+      }
+    ]
+  },
+  {
+    "cardId": "mcard",
+    "scheme": null,
+    "label": "機票／訂房網／旅行社／行程／交通（2027）",
+    "status": "verified",
+    "reason": "2027指定交通／旅遊完整列舉名單及MCC類別已核。",
+    "merchants": [
+      "Agoda",
+      "Booking.com",
+      "Hotels.com",
+      "Expedia",
+      "Trip.com",
+      "AsiaYo",
+      "易遊網",
+      "Airbnb",
+      "Klook",
+      "KKday",
+      "FunNow",
+      "萬達通",
+      "東南旅遊",
+      "山富旅遊",
+      "五福旅遊",
+      "雄獅旅遊",
+      "鳳凰旅遊",
+      "可樂旅遊",
+      "台鐵",
+      "國光客運",
+      "統聯客運",
+      "和欣客運",
+      "葛瑪蘭客運",
+      "Uber",
+      "LINE GO",
+      "yoxi",
+      "台灣大車隊",
+      "大都會計程車",
+      "聯邦租車",
+      "和運租車",
+      "格上租車",
+      "航空公司購票",
+      "國內飯店住宿",
+      "Bolt",
+      "旅天下",
+      "加利利旅行社"
+    ],
+    "aliases": {},
+    "source": "https://activity.ubot.com.tw/2027Mcard/index.htm",
+    "end": "2027-12-31",
+    "channels": [
+      "平台線上即時付款",
+      "direct",
+      "指定MCC直接付款"
+    ],
+    "searchType": "cash",
+    "checkedAt": "2026-12-31",
+    "rules": [
+      {
+        "merchants": [
+          "Agoda",
+          "Booking.com",
+          "Hotels.com",
+          "Expedia",
+          "Trip.com",
+          "AsiaYo",
+          "易遊網",
+          "Airbnb",
+          "Klook",
+          "KKday",
+          "FunNow",
+          "萬達通"
+        ],
+        "channels": [
+          "平台線上即時付款"
+        ],
+        "qualifier": "需電子帳單；平台直接請款，不含現場飯店付款"
+      },
+      {
+        "merchants": [
+          "東南旅遊",
+          "山富旅遊",
+          "五福旅遊",
+          "雄獅旅遊",
+          "鳳凰旅遊",
+          "可樂旅遊",
+          "台鐵",
+          "國光客運",
+          "統聯客運",
+          "和欣客運",
+          "葛瑪蘭客運",
+          "Uber",
+          "LINE GO",
+          "yoxi",
+          "台灣大車隊",
+          "大都會計程車",
+          "聯邦租車",
+          "和運租車",
+          "格上租車",
+          "Bolt",
+          "旅天下",
+          "加利利旅行社"
+        ],
+        "channels": [
+          "direct"
+        ],
+        "qualifier": "需電子帳單；指定交通／旅行服務直接請款"
+      },
+      {
+        "merchants": [
+          "航空公司購票",
+          "國內飯店住宿"
+        ],
+        "channels": [
+          "指定MCC直接付款"
+        ],
+        "qualifier": "依銀行認列航空／國內飯店行業代碼，非任意平台請款"
+      }
+    ]
+  },
+  {
+    "cardId": "mcard",
+    "scheme": null,
+    "label": "國內保費（2027）",
+    "status": "verified",
+    "reason": "國內保費類別，不泛配保險品牌或海外保單。",
+    "merchants": [
+      "國內保費"
+    ],
+    "aliases": {},
+    "source": "https://activity.ubot.com.tw/2027Mcard/index.htm",
+    "end": "2027-12-31",
+    "channels": [
+      "direct"
+    ],
+    "searchType": "cash",
+    "checkedAt": "2026-12-31",
+    "rules": [
+      {
+        "merchants": [
+          "國內保費"
+        ],
+        "channels": [
+          "direct"
+        ],
+        "qualifier": "需電子帳單，且未登錄保費分期"
+      }
+    ]
+  },
+  {
+    "cardId": "mcard",
+    "scheme": null,
+    "label": "Mastercard海外指定商戶（2027/1–3月，最高15%）",
+    "status": "unresolved",
+    "reason": "Mastercard個別商戶完整優惠與啟用條件位於登入後頁面；未取得授權資料，不猜測最高率適用所有商家。",
+    "merchants": [],
+    "aliases": {},
+    "source": "https://activity.ubot.com.tw/2027Mcard/index.htm",
+    "end": "2027-03-31",
+    "channels": [
+      "direct"
+    ],
+    "searchType": "perk",
+    "checkedAt": "2026-12-31"
+  },
+  {
+    "cardId": "jihe",
+    "scheme": null,
+    "label": "國內一般消費（2027上半年）",
+    "status": "verified",
+    "reason": "官方一般消費類別；不自動匹配任意商家。",
+    "merchants": [
+      "國內一般消費"
+    ],
+    "aliases": {},
+    "source": "https://activity.ubot.com.tw/2027JiHoCard/domestic.htm",
+    "end": "2027-06-30",
+    "channels": [
+      "direct"
+    ],
+    "searchType": "cash",
+    "checkedAt": "2026-12-31",
+    "rules": [
+      {
+        "merchants": [
+          "國內一般消費"
+        ],
+        "channels": [
+          "direct"
+        ],
+        "qualifier": "僅合格一般消費；不含分期及銀行排除項目，仍須達卡片任務"
+      }
+    ]
+  },
+  {
+    "merchants": [
+      "國內實體一般消費"
+    ],
+    "aliases": {},
+    "channels": [
+      "physical"
+    ],
+    "cardId": "jihe",
+    "scheme": null,
+    "label": "國內實體＋聯邦帳戶自扣（2027上半年）",
+    "source": "https://activity.ubot.com.tw/2027JiHoCard/domestic.htm",
+    "checkedAt": "2026-12-31",
+    "end": "2027-06-30",
+    "status": "verified",
+    "reason": "官方明列國內實體一般消費；自扣加碼需登錄。",
+    "searchType": "cash",
+    "rules": [
+      {
+        "merchants": [
+          "國內實體一般消費"
+        ],
+        "channels": [
+          "physical"
+        ],
+        "qualifier": "須綁聯邦帳戶自扣並登錄；限國內實體，不含保險"
+      }
+    ]
+  },
+  {
+    "cardId": "jihe",
+    "scheme": null,
+    "label": "國內嚴選日系名店（2027上半年，疊加後）",
+    "status": "verified",
+    "reason": "2027上半年官方名單；UNIQLO／GU須指定門市。",
+    "merchants": [
+      "LOPIA",
+      "iColor",
+      "思夢樂",
+      "GLOBAL WORK",
+      "niko and …",
+      "LOWRYS FARM",
+      "LAKOLE",
+      "studio CLIP",
+      "repipi armario",
+      "HARE",
+      "Heather",
+      "PAGEBOY",
+      "RAGEBLUE",
+      "LEPSIM",
+      "JEANASIS",
+      "DAISO大創百貨",
+      "Standard Products",
+      "THREEPPY",
+      "日藥本舖",
+      "松本清",
+      "Tomod’s",
+      "UNIQLO",
+      "GU"
+    ],
+    "aliases": {},
+    "source": "https://activity.ubot.com.tw/2027JiHoCard/domestic.htm",
+    "end": "2027-06-30",
+    "channels": [
+      "臺灣指定實體門市"
+    ],
+    "searchType": "cash",
+    "checkedAt": "2026-12-31",
+    "rules": [
+      {
+        "merchants": [
+          "LOPIA",
+          "iColor",
+          "思夢樂",
+          "GLOBAL WORK",
+          "niko and …",
+          "LOWRYS FARM",
+          "LAKOLE",
+          "studio CLIP",
+          "repipi armario",
+          "HARE",
+          "Heather",
+          "PAGEBOY",
+          "RAGEBLUE",
+          "LEPSIM",
+          "JEANASIS",
+          "DAISO大創百貨",
+          "Standard Products",
+          "THREEPPY",
+          "日藥本舖",
+          "松本清",
+          "Tomod’s"
+        ],
+        "channels": [
+          "臺灣指定實體門市"
+        ],
+        "qualifier": "限實體卡或感應，不含第三方支付及部分店中店；含自扣登錄1%"
+      },
+      {
+        "merchants": [
+          "UNIQLO",
+          "GU"
+        ],
+        "channels": [
+          "臺灣指定實體門市"
+        ],
+        "qualifier": "限官方列名門市；含自扣登錄1%"
+      }
+    ]
+  },
+  {
+    "merchants": [],
+    "aliases": {},
+    "channels": [
+      "direct"
+    ],
+    "cardId": "jihe",
+    "scheme": null,
+    "label": "國內當月累積滿2萬元加碼（2027/1–3月）",
+    "source": "https://activity.ubot.com.tw/2027JiHoCard/domestic.htm",
+    "checkedAt": "2026-12-31",
+    "end": "2027-03-31",
+    "status": "nonMerchant",
+    "reason": "依當月累積消費認定，無指定商家。",
+    "searchType": "perk"
+  },
+  {
+    "merchants": [],
+    "aliases": {},
+    "channels": [
+      "direct"
+    ],
+    "cardId": "jihe",
+    "scheme": null,
+    "label": "國內日系人氣餐廳平日現折最高10%（2027上半年）",
+    "source": "https://activity.ubot.com.tw/2027JiHoCard/domestic.htm",
+    "checkedAt": "2026-12-31",
+    "end": "2027-06-30",
+    "status": "unresolved",
+    "reason": "官網列35家品牌，各店門檻與門市不同，尚未逐店整理，暫不推薦。",
+    "searchType": "perk"
+  },
+  {
+    "cardId": "green",
+    "scheme": null,
+    "label": "一般消費（國內1%／國外2%，2027上半年）",
+    "status": "verified",
+    "reason": "2027上半年官網確認國內1%／國外2%無上限；原同層scenarioRates引用，不另存回饋率。",
+    "merchants": [
+      "國內一般消費",
+      "國外一般消費"
+    ],
+    "aliases": {},
+    "source": "https://activity.ubot.com.tw/2027GreenCard/index.htm",
+    "end": "2027-06-30",
+    "channels": [
+      "direct"
+    ],
+    "searchType": "cash",
+    "checkedAt": "2026-12-31",
+    "rules": [
+      {
+        "merchants": [
+          "國內一般消費",
+          "國外一般消費"
+        ],
+        "channels": [
+          "direct"
+        ],
+        "qualifier": "需成功申辦電子化帳單，非一般消費不適用"
+      }
+    ],
+    "queryScenarios": {
+      "國外一般消費": "旅日"
+    }
+  },
+  {
+    "cardId": "green",
+    "scheme": null,
+    "label": "指定綠色消費（1%＋加碼5%，2027上半年）",
+    "status": "verified",
+    "reason": "2027上半年官網名單；蔬食餐廳已不在新名單。",
+    "merchants": [
+      "聖德科斯",
+      "里仁",
+      "棉花田",
+      "台灣主婦聯盟",
+      "安永鮮物",
+      "Green & Safe",
+      "野菜村有機生活館",
+      "直接跟農夫買",
+      "甘樂文創",
+      "鮮乳坊",
+      "茶籽堂",
+      "AESOP",
+      "10/10 HOPE",
+      "綠藤生機",
+      "O’right歐萊德",
+      "全國特急電",
+      "EVALUE",
+      "EVOASIS",
+      "Tesla充電",
+      "Gogoro電池資費",
+      "eMoving電池資費",
+      "iRent",
+      "GoShare",
+      "WeMo Scooter",
+      "臺灣野灣野生動物保育協會",
+      "黑潮海洋文教基金會",
+      "台灣重新思考環境教育協會",
+      "中華民國荒野保護協會",
+      "台灣千里步道協會",
+      "看見齊柏林基金會",
+      "主婦聯盟環境保護基金會"
+    ],
+    "aliases": {},
+    "source": "https://activity.ubot.com.tw/2027GreenCard/index.htm",
+    "end": "2027-06-30",
+    "channels": [
+      "指定獨立店／官網",
+      "臺灣官網",
+      "永康信義體驗店／官網",
+      "官方充電／電池資費",
+      "direct",
+      "官方捐款"
+    ],
+    "searchType": "cash",
+    "checkedAt": "2026-12-31",
+    "rules": [
+      {
+        "merchants": [
+          "聖德科斯",
+          "里仁",
+          "棉花田",
+          "台灣主婦聯盟",
+          "安永鮮物",
+          "Green & Safe",
+          "野菜村有機生活館",
+          "直接跟農夫買",
+          "甘樂文創",
+          "鮮乳坊",
+          "茶籽堂",
+          "AESOP",
+          "10/10 HOPE"
+        ],
+        "channels": [
+          "指定獨立店／官網"
+        ],
+        "qualifier": "需電子帳單；排除百貨店中店，帳單須為指定商家"
+      },
+      {
+        "merchants": [
+          "綠藤生機"
+        ],
+        "channels": [
+          "臺灣官網"
+        ],
+        "qualifier": "限官網直接刷卡"
+      },
+      {
+        "merchants": [
+          "O’right歐萊德"
+        ],
+        "channels": [
+          "永康信義體驗店／官網"
+        ],
+        "qualifier": "不含其他店家"
+      },
+      {
+        "merchants": [
+          "全國特急電",
+          "EVALUE",
+          "EVOASIS",
+          "Tesla充電",
+          "Gogoro電池資費",
+          "eMoving電池資費"
+        ],
+        "channels": [
+          "官方充電／電池資費"
+        ],
+        "qualifier": "限官方App／網站資費，不含購車"
+      },
+      {
+        "merchants": [
+          "iRent",
+          "GoShare",
+          "WeMo Scooter"
+        ],
+        "channels": [
+          "direct"
+        ],
+        "qualifier": "限共享交通費用"
+      },
+      {
+        "merchants": [
+          "臺灣野灣野生動物保育協會",
+          "黑潮海洋文教基金會",
+          "台灣重新思考環境教育協會",
+          "中華民國荒野保護協會",
+          "台灣千里步道協會",
+          "看見齊柏林基金會",
+          "主婦聯盟環境保護基金會"
+        ],
+        "channels": [
+          "官方捐款"
+        ],
+        "qualifier": "須指定機構直接請款"
+      }
+    ]
+  },
+  {
+    "cardId": "green",
+    "scheme": null,
+    "label": "生活代扣繳（電信／水電瓦斯／路邊停車，2027上半年）",
+    "status": "verified",
+    "reason": "官網列舉代扣事業與城市清單，服務名稱查詢不適用商品購買。",
+    "merchants": [
+      "台電",
+      "台北自來水",
+      "台灣自來水",
+      "大台北瓦斯",
+      "欣泰油氣",
+      "欣欣天然",
+      "新海瓦斯",
+      "欣湖天然氣",
+      "欣中天然氣",
+      "欣桃天然氣",
+      "陽明山瓦斯",
+      "欣南天然氣",
+      "欣雄天然氣",
+      "欣高石油氣",
+      "中華電信",
+      "台灣大哥大",
+      "遠傳電信",
+      "指定城市路邊停車"
+    ],
+    "aliases": {},
+    "source": "https://activity.ubot.com.tw/2027GreenCard/index.htm",
+    "end": "2027-06-30",
+    "channels": [
+      "銀行自動代扣"
+    ],
+    "searchType": "cash",
+    "checkedAt": "2026-12-31",
+    "rules": [
+      {
+        "merchants": [
+          "台電",
+          "台北自來水",
+          "台灣自來水",
+          "大台北瓦斯",
+          "欣泰油氣",
+          "欣欣天然",
+          "新海瓦斯",
+          "欣湖天然氣",
+          "欣中天然氣",
+          "欣桃天然氣",
+          "陽明山瓦斯",
+          "欣南天然氣",
+          "欣雄天然氣",
+          "欣高石油氣",
+          "中華電信",
+          "台灣大哥大",
+          "遠傳電信",
+          "指定城市路邊停車"
+        ],
+        "channels": [
+          "銀行自動代扣"
+        ],
+        "qualifier": "需電子帳單；非自行到繳費平台付款；路邊停車限台北、新北、桃園、新竹縣市、台中、台南、高雄"
+      }
+    ]
+  },
+  {
+    "cardId": "green",
+    "scheme": null,
+    "label": "一卡通大眾運輸綠點3倍送（2027上半年）",
+    "status": "verified",
+    "reason": "每趟點數權益獨立顯示，不換算百分比。",
+    "merchants": [
+      "一卡通大眾運輸"
+    ],
+    "aliases": {},
+    "source": "https://activity.ubot.com.tw/2027GreenCard/index.htm",
+    "end": "2027-06-30",
+    "channels": [
+      "實體一卡通票證"
+    ],
+    "searchType": "perk",
+    "checkedAt": "2026-12-31",
+    "rules": [
+      {
+        "merchants": [
+          "一卡通大眾運輸"
+        ],
+        "channels": [
+          "實體一卡通票證"
+        ],
+        "qualifier": "限綠卡一卡通票證功能搭乘大眾運輸；不是直接信用卡購票"
+      }
+    ]
   }
 ]

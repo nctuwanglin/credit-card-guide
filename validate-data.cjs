@@ -25,6 +25,7 @@ function validateData({cards,scenarios},{now=Date.now()}={}){
     if(c.tiers!==undefined&&c.schemes!==undefined)fail('tiers 與 schemes 必須互斥，否則展示與推薦不一致');
     if(c.feeSource&&!url(c.feeSource))fail('feeSource 連結無效');
     if(c.pointSources!==undefined&&(!Array.isArray(c.pointSources)||c.pointSources.some(s=>!url(s))))fail('pointSources 連結無效');
+    if(c.noRenewal!==undefined&&(!date(c.noRenewal?.checkedAt)||!Array.isArray(c.noRenewal.items)||!c.noRenewal.items.length||c.noRenewal.items.some(x=>!x?.label?.trim?.()||!url(x.source))))fail('noRenewal 必須有查證日期、項目名稱與官方來源');
     for(const k of ['feeCheckedAt','pointsCheckedAt','end'])if(c[k]!=null&&!date(c[k]))fail(`${k} 日期無效`);
     if(!Array.isArray(c.tags)||c.tags.some(s=>!allowed.has(s)))fail('tags 情境無效');
     const offers=[...(c.tiers||[]),...(c.schemes||[]).flatMap(s=>(s.tiers||[]).map(t=>({...t,source:t.source||s.source})))];

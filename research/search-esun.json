@@ -1170,13 +1170,13 @@
   {
     "scheme": "限時活動（不限方案，需領券／登錄）",
     "aliases": {},
-    "checkedAt": "2026-11-13",
+    "checkedAt": "2026-12-31",
     "cardId": "unicard",
-    "label": "扣繳三商美邦傳統型保費（領券）",
+    "label": "扣繳玉山人壽傳統型保費（領券）",
     "status": "verified",
-    "reason": "限三商美邦人壽傳統型保單保費扣繳。",
+    "reason": "限玉山人壽傳統型保單保費扣繳。",
     "merchants": [
-      "三商美邦人壽"
+      "玉山人壽"
     ],
     "source": "https://event.esunbank.com.tw/credit/unicard/campaign.html",
     "end": "2027-12-31",
@@ -1187,7 +1187,7 @@
     "rules": [
       {
         "merchants": [
-          "三商美邦人壽"
+          "玉山人壽"
         ],
         "channels": [
           "direct"
@@ -3506,6 +3506,199 @@
           "日本實體（日圓）"
         ],
         "qualifier": "額外5%現金回饋，非總回饋率"
+      }
+    ]
+  },
+  {
+    "cardId": "costco",
+    "scheme": null,
+    "label": "世界卡高鐵／臺鐵最高回饋（2027上半年）",
+    "status": "verified",
+    "reason": "限世界卡且達前月店外門檻、自扣、當月登錄；兩段門檻與8%的對應官網表格待確認。",
+    "merchants": [
+      "台灣高鐵",
+      "台鐵"
+    ],
+    "aliases": {
+      "台灣高鐵": [
+        "高鐵",
+        "臺灣高鐵",
+        "THSR"
+      ],
+      "台鐵": [
+        "臺鐵",
+        "台灣鐵路"
+      ]
+    },
+    "source": "https://cardpromote.taipeifubon.com.tw/promotion/Detail?sn=C000106",
+    "checkedAt": "2026-12-31",
+    "end": "2027-06-30",
+    "channels": [
+      "direct"
+    ],
+    "searchType": "cash"
+  },
+  {
+    "cardId": "costco",
+    "scheme": null,
+    "label": "鈦商／鈦金卡高鐵／臺鐵最高回饋（2027上半年）",
+    "status": "verified",
+    "reason": "限鈦商/鈦金且前月店外12000、自扣、當月登錄；官網/APP/臨櫃/售票機，排除高鐵回數/定期APP續購、升等、列車補票、悠遊自動加值；不可與世界卡層混用。",
+    "merchants": [
+      "台灣高鐵",
+      "台鐵"
+    ],
+    "aliases": {
+      "台灣高鐵": [
+        "高鐵",
+        "臺灣高鐵",
+        "THSR"
+      ],
+      "台鐵": [
+        "臺鐵",
+        "台灣鐵路"
+      ]
+    },
+    "source": "https://cardpromote.taipeifubon.com.tw/promotion/Detail?sn=C000106",
+    "checkedAt": "2026-12-31",
+    "end": "2027-06-30",
+    "channels": [
+      "direct"
+    ],
+    "searchType": "cash"
+  },
+  {
+    "merchants": [
+      "韓國實體一般消費"
+    ],
+    "aliases": {},
+    "channels": [
+      "physical"
+    ],
+    "cardId": "kumamon",
+    "scheme": null,
+    "label": "韓國實體消費（2027/1–3月）",
+    "source": "https://www.esunbank.com/zh-tw/personal/credit-card/intro/bank-card/kumamon_card",
+    "checkedAt": "2026-12-31",
+    "end": "2027-03-31",
+    "status": "verified",
+    "reason": "官方明列韓國實體以韓元結算的消費；須登錄並累積達標。",
+    "searchType": "cash",
+    "rules": [
+      {
+        "merchants": [
+          "韓國實體一般消費"
+        ],
+        "channels": [
+          "physical"
+        ],
+        "qualifier": "須登錄並累積滿新臺幣6,666元；限韓元結帳"
+      }
+    ]
+  },
+  {
+    "merchants": [
+      "T-money",
+      "Olive Young",
+      "現代百貨",
+      "樂天百貨",
+      "樂天超市",
+      "新世界免稅店"
+    ],
+    "aliases": {
+      "Olive Young": [
+        "OLIVE YOUNG"
+      ]
+    },
+    "channels": [
+      "韓國韓元直接付款"
+    ],
+    "cardId": "kumamon",
+    "scheme": null,
+    "label": "韓國指定商店加碼（2027/1–3月，+6%）",
+    "source": "https://www.esunbank.com/zh-tw/personal/credit-card/intro/bank-card/kumamon_card",
+    "checkedAt": "2026-12-31",
+    "end": "2027-03-31",
+    "status": "verified",
+    "reason": "官網列出的韓國指定商店；須分別登錄。",
+    "searchType": "cash",
+    "rules": [
+      {
+        "merchants": [
+          "T-money",
+          "Olive Young",
+          "現代百貨",
+          "樂天百貨",
+          "樂天超市",
+          "新世界免稅店"
+        ],
+        "channels": [
+          "韓國韓元直接付款"
+        ],
+        "qualifier": "兩項活動須分別登錄；限韓國以韓元結帳"
+      }
+    ]
+  },
+  {
+    "merchants": [
+      "街口支付"
+    ],
+    "aliases": {
+      "街口支付": [
+        "街口",
+        "JKOPAY"
+      ]
+    },
+    "channels": [
+      "街口支付"
+    ],
+    "cardId": "kumamon",
+    "scheme": null,
+    "label": "台灣街口支付（2027/1–3月）",
+    "source": "https://www.esunbank.com/zh-tw/personal/credit-card/intro/bank-card/kumamon_card",
+    "checkedAt": "2026-12-31",
+    "end": "2027-03-31",
+    "status": "verified",
+    "reason": "官網明列街口支付綁卡；只提供支付服務查詢。",
+    "searchType": "cash",
+    "rules": [
+      {
+        "merchants": [
+          "街口支付"
+        ],
+        "channels": [
+          "街口支付"
+        ],
+        "qualifier": "須登錄；不含便利商店、繳稅繳費"
+      }
+    ]
+  },
+  {
+    "merchants": [
+      "NOL World"
+    ],
+    "aliases": {},
+    "channels": [
+      "online"
+    ],
+    "cardId": "kumamon",
+    "scheme": null,
+    "label": "NOL World購票（2027/1–3月）",
+    "source": "https://www.esunbank.com/zh-tw/personal/credit-card/intro/bank-card/kumamon_card",
+    "checkedAt": "2026-12-31",
+    "end": "2027-03-31",
+    "status": "verified",
+    "reason": "官網明列NOL World購票6%。",
+    "searchType": "cash",
+    "rules": [
+      {
+        "merchants": [
+          "NOL World"
+        ],
+        "channels": [
+          "online"
+        ],
+        "qualifier": "須登錄；限NOL World購票"
       }
     ]
   }

@@ -1043,7 +1043,7 @@
   },
   {
     "cardId": "richart",
-    "scheme": "Chill刷（限時方案，至2026/12/31）",
+    "scheme": "Chill刷（限時方案）",
     "label": "瘋聚會／日常續命",
     "end": "2026-12-31",
     "source": "https://www.taishinbank.com.tw/TSB/personal/credit/intro/overview/future/ab46dfa7-5d88-11f1-b50f-0050568c09e3",
@@ -1140,7 +1140,7 @@
   },
   {
     "cardId": "richart",
-    "scheme": "Chill刷（限時方案，至2026/12/31）",
+    "scheme": "Chill刷（限時方案）",
     "label": "約會犒賞／應援追星／熬夜追更",
     "end": "2026-12-31",
     "source": "https://www.taishinbank.com.tw/TSB/personal/credit/intro/overview/future/ab46dfa7-5d88-11f1-b50f-0050568c09e3",
@@ -1248,7 +1248,7 @@
   },
   {
     "cardId": "richart",
-    "scheme": "Chill刷（限時方案，至2026/12/31）",
+    "scheme": "Chill刷（限時方案）",
     "label": "Chill刷：數位外掛",
     "end": "2026-12-31",
     "source": "https://www.taishinbank.com.tw/TSB/personal/credit/intro/overview/future/ab46dfa7-5d88-11f1-b50f-0050568c09e3",
@@ -1307,7 +1307,7 @@
   },
   {
     "cardId": "richart",
-    "scheme": "Chill刷（限時方案，至2026/12/31）",
+    "scheme": "Chill刷（限時方案）",
     "label": "Chill刷：Pinkoi",
     "end": "2026-12-31",
     "source": "https://mkp.taishinbank.com.tw/TsCms/marketing/expose/WM_20260708095300794/index.html",
@@ -1358,7 +1358,7 @@
   },
   {
     "cardId": "richart",
-    "scheme": "LINE Pay 11–12月領券加碼（Q4活動）",
+    "scheme": "LINE Pay 每月領券加碼",
     "label": "LINE Pay：Pay著刷＋當月券（11–12月）",
     "end": "2026-12-31",
     "source": "https://www.taishinbank.com.tw/TSB/personal/credit/intro/overview/future/77509a62-84c5-11f0-b432-0050568c09e3",
@@ -2193,7 +2193,7 @@
         "ezTravel"
       ]
     },
-    "checkedAt": "2026-12-25",
+    "checkedAt": "2026-12-31",
     "channels": [
       "官方直接購票／服務",
       "Apple Pay",
@@ -2202,7 +2202,7 @@
       "平台線上即時付款",
       "physical"
     ],
-    "searchType": "cash",
+    "searchType": "perk",
     "rules": [
       {
         "merchants": [
@@ -2403,7 +2403,7 @@
   },
   {
     "cardId": "cube",
-    "scheme": "全支付（第5個可切換方案，2026/4/22–12/31）",
+    "scheme": "全支付",
     "label": "全聯／大全聯／全支付國內合作通路",
     "end": "2026-12-31",
     "source": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list",
@@ -2439,7 +2439,7 @@
   },
   {
     "cardId": "cube",
-    "scheme": "★ 童樂匯（家庭客群特殊權益，H2：2026/7/1–12/31）",
+    "scheme": "★ 童樂匯（家庭客群特殊權益）",
     "label": "指定五感課程／嬰幼童品牌臺灣官網",
     "end": "2026-12-31",
     "source": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list",
@@ -2499,7 +2499,7 @@
   },
   {
     "cardId": "cube",
-    "scheme": "★ 童樂匯（家庭客群特殊權益，H2：2026/7/1–12/31）",
+    "scheme": "★ 童樂匯（家庭客群特殊權益）",
     "label": "親子餐廳／飯店／育樂／母嬰用品",
     "end": "2026-12-31",
     "source": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list",
@@ -2569,7 +2569,7 @@
   },
   {
     "cardId": "cube",
-    "scheme": "★ 童樂匯（家庭客群特殊權益，H2：2026/7/1–12/31）",
+    "scheme": "★ 童樂匯（家庭客群特殊權益）",
     "label": "指定私校i繳費／國內保費",
     "end": "2026-12-31",
     "source": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list",
@@ -2630,7 +2630,7 @@
   },
   {
     "cardId": "cube",
-    "scheme": "慶生月（壽星當月特殊權益，2026/10/1–12/31）",
+    "scheme": "慶生月（壽星當月特殊權益）",
     "label": "壽星指定餐廳／日本樂園／遊戲／KTV",
     "end": "2026-12-31",
     "source": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list",
@@ -2699,7 +2699,7 @@
   },
   {
     "cardId": "cube",
-    "scheme": "慶生月（壽星當月特殊權益，2026/10/1–12/31）",
+    "scheme": "慶生月（壽星當月特殊權益）",
     "label": "慶生月：新光三越／Uber Eats／Klook",
     "end": "2026-12-31",
     "source": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list",
@@ -2741,7 +2741,7 @@
   },
   {
     "cardId": "cube",
-    "scheme": "慶生月（壽星當月特殊權益，2026/10/1–12/31）",
+    "scheme": "慶生月（壽星當月特殊權益）",
     "label": "慶生月：FunNow",
     "end": "2026-12-31",
     "source": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list",
@@ -2851,6 +2851,958 @@
       ]
     },
     "checkedAt": "2026-10-21",
+    "channels": [
+      "指定實體加油站",
+      "臺灣實體直接刷卡",
+      "online"
+    ],
+    "searchType": "cash",
+    "rules": [
+      {
+        "merchants": [
+          "台塑石油加油站",
+          "台亞加油站",
+          "福懋加油站",
+          "統一速邁樂"
+        ],
+        "channels": [
+          "指定實體加油站"
+        ],
+        "qualifier": "切台塑家；速邁樂限本島，不含一般電子支付"
+      },
+      {
+        "merchants": [
+          "台塑生醫",
+          "長庚生技",
+          "台塑蔬菜",
+          "7-ELEVEN",
+          "全家",
+          "萊爾富"
+        ],
+        "channels": [
+          "臺灣實體直接刷卡"
+        ],
+        "qualifier": "切台塑家；限指定品牌實體消費"
+      },
+      {
+        "merchants": [
+          "台塑購物網"
+        ],
+        "channels": [
+          "online"
+        ],
+        "qualifier": "切台塑家；限指定網站直接付款"
+      }
+    ]
+  },
+  {
+    "cardId": "richart",
+    "scheme": "Chill刷（限時方案）",
+    "label": "歡樂微醺／日常續命／放肆開吃（2027/1–3月）",
+    "end": "2027-03-31",
+    "source": "https://www.taishinbank.com.tw/TSB/personal/credit/intro/overview/future/ab46dfa7-5d88-11f1-b50f-0050568c09e3",
+    "status": "verified",
+    "reason": "Chill刷2.0官網10%具名清單；只在指定獨立店／官網交易類別顯示。",
+    "merchants": [
+      "詹記麻辣火鍋",
+      "萬客什鍋",
+      "海底撈",
+      "屋馬燒肉",
+      "茶六燒肉堂",
+      "新村站著吃",
+      "燒肉政宗",
+      "碳佐麻里",
+      "雞湯大叔",
+      "gonna共樂遊",
+      "BRUN不然",
+      "The Antipodean",
+      "貳樓",
+      "樂子the Diner",
+      "Fake Sober",
+      "Draft Land",
+      "臺虎精釀",
+      "ABV系列",
+      "Bar TCRC",
+      "Bar Home",
+      "Phowa",
+      "MOONROCK",
+      "台灣代駕",
+      "Motodomo愛車管家",
+      "50嵐",
+      "得正",
+      "五桐號",
+      "龜記",
+      "UG TEA",
+      "叮哥茶飲",
+      "可不可熟成茶行",
+      "一沐日",
+      "大茗本位製茶堂",
+      "青山",
+      "季緣",
+      "路易莎",
+      "CAFE!N",
+      "%Arabica",
+      "COMPOSE COFFEE",
+      "万茶川",
+      "平安京茶事",
+      "Aki Matcha",
+      "Bar Orii Matcha",
+      "Naka Matcha",
+      "壽司郎",
+      "藏壽司",
+      "起家雞",
+      "bb.q CHICKEN",
+      "橋村炸雞",
+      "The Slice Shop"
+    ],
+    "aliases": {},
+    "checkedAt": "2026-12-31",
+    "channels": [
+      "指定獨立店／官網"
+    ],
+    "searchType": "cash",
+    "rules": [
+      {
+        "merchants": [
+          "詹記麻辣火鍋",
+          "萬客什鍋",
+          "海底撈",
+          "屋馬燒肉",
+          "茶六燒肉堂",
+          "新村站著吃",
+          "燒肉政宗",
+          "碳佐麻里",
+          "雞湯大叔",
+          "gonna共樂遊",
+          "BRUN不然",
+          "The Antipodean",
+          "貳樓",
+          "樂子the Diner",
+          "Fake Sober",
+          "Draft Land",
+          "臺虎精釀",
+          "ABV系列",
+          "Bar TCRC",
+          "Bar Home",
+          "Phowa",
+          "MOONROCK",
+          "台灣代駕",
+          "Motodomo愛車管家",
+          "50嵐",
+          "得正",
+          "五桐號",
+          "龜記",
+          "UG TEA",
+          "叮哥茶飲",
+          "可不可熟成茶行",
+          "一沐日",
+          "大茗本位製茶堂",
+          "青山",
+          "季緣",
+          "路易莎",
+          "CAFE!N",
+          "%Arabica",
+          "COMPOSE COFFEE",
+          "万茶川",
+          "平安京茶事",
+          "Aki Matcha",
+          "Bar Orii Matcha",
+          "Naka Matcha",
+          "壽司郎",
+          "藏壽司",
+          "起家雞",
+          "bb.q CHICKEN",
+          "橋村炸雞",
+          "The Slice Shop"
+        ],
+        "channels": [
+          "指定獨立店／官網"
+        ],
+        "qualifier": "須切Chill刷／LEVEL2；限臺灣獨立店與官網，排除百貨、商場、外送平台與網購平台"
+      }
+    ]
+  },
+  {
+    "cardId": "richart",
+    "scheme": "Chill刷（限時方案）",
+    "label": "追星追更／寵物／營養／健身／時尚（2027/1–3月）",
+    "end": "2027-03-31",
+    "source": "https://www.taishinbank.com.tw/TSB/personal/credit/intro/overview/future/ab46dfa7-5d88-11f1-b50f-0050568c09e3",
+    "status": "verified",
+    "reason": "Chill刷2.0官網5%具名清單；只在指定獨立店／官網交易類別顯示。",
+    "merchants": [
+      "WEVERSE",
+      "K-MONSTAR",
+      "微樂客",
+      "五大唱片",
+      "仙女樹",
+      "FANME",
+      "NOL",
+      "巴哈姆特",
+      "BOOK WALKER",
+      "Animate",
+      "樂天KOBO",
+      "Readmoo讀墨",
+      "Netflix",
+      "Disney+",
+      "愛爾達",
+      "寵物公園",
+      "魚中魚",
+      "東森寵物雲",
+      "汪喵星球",
+      "怪獸部落",
+      "寵物好事",
+      "寵物樂園",
+      "好好生醫",
+      "POPCARE好在乎",
+      "營養師輕食",
+      "VITABOX",
+      "MYPROTEIN",
+      "UrMart優馬選品",
+      "Anytime Fitness",
+      "健身工廠",
+      "World Gym",
+      "超核心Hypercore",
+      "KX PILATES",
+      "虎鐵健身X器械皮拉提斯",
+      "17FIT",
+      "Adidas",
+      "New Balance",
+      "Nike",
+      "lululemon",
+      "Pinkoi",
+      "HAY",
+      "瑪黑家居",
+      "眠豆腐",
+      "UR LIVING"
+    ],
+    "aliases": {
+      "Disney+": [
+        "Disney Plus",
+        "迪士尼+"
+      ]
+    },
+    "checkedAt": "2026-12-31",
+    "channels": [
+      "指定獨立店／官網"
+    ],
+    "searchType": "cash",
+    "rules": [
+      {
+        "merchants": [
+          "WEVERSE",
+          "K-MONSTAR",
+          "微樂客",
+          "五大唱片",
+          "仙女樹",
+          "FANME",
+          "NOL",
+          "巴哈姆特",
+          "BOOK WALKER",
+          "Animate",
+          "樂天KOBO",
+          "Readmoo讀墨",
+          "Netflix",
+          "Disney+",
+          "愛爾達",
+          "寵物公園",
+          "魚中魚",
+          "東森寵物雲",
+          "汪喵星球",
+          "怪獸部落",
+          "寵物好事",
+          "寵物樂園",
+          "好好生醫",
+          "POPCARE好在乎",
+          "營養師輕食",
+          "VITABOX",
+          "MYPROTEIN",
+          "UrMart優馬選品",
+          "Anytime Fitness",
+          "健身工廠",
+          "World Gym",
+          "超核心Hypercore",
+          "KX PILATES",
+          "虎鐵健身X器械皮拉提斯",
+          "17FIT",
+          "Adidas",
+          "New Balance",
+          "Nike",
+          "lululemon",
+          "Pinkoi",
+          "HAY",
+          "瑪黑家居",
+          "眠豆腐",
+          "UR LIVING"
+        ],
+        "channels": [
+          "指定獨立店／官網"
+        ],
+        "qualifier": "須切Chill刷／LEVEL2；限臺灣獨立店與官網，排除百貨、商場、外送平台與網購平台"
+      }
+    ]
+  },
+  {
+    "cardId": "richart",
+    "scheme": "Chill刷（限時方案）",
+    "label": "數位外掛（2027/1–3月）",
+    "end": "2027-03-31",
+    "source": "https://www.taishinbank.com.tw/TSB/personal/credit/intro/overview/future/ab46dfa7-5d88-11f1-b50f-0050568c09e3",
+    "status": "verified",
+    "reason": "Chill刷2.0官網3.3%具名清單；不延伸到未指定經銷商。",
+    "merchants": [
+      "DJI",
+      "Insta360",
+      "蝦皮",
+      "酷澎",
+      "Uber Eats"
+    ],
+    "aliases": {
+      "蝦皮": [
+        "蝦皮購物",
+        "Shopee"
+      ],
+      "酷澎": [
+        "Coupang"
+      ]
+    },
+    "checkedAt": "2026-12-31",
+    "channels": [
+      "direct"
+    ],
+    "searchType": "cash",
+    "rules": [
+      {
+        "merchants": [
+          "DJI",
+          "Insta360",
+          "蝦皮",
+          "酷澎",
+          "Uber Eats"
+        ],
+        "channels": [
+          "direct"
+        ],
+        "qualifier": "須切Chill刷／LEVEL2；限臺灣"
+      }
+    ]
+  },
+  {
+    "cardId": "richart",
+    "scheme": "LINE Pay 每月領券加碼",
+    "label": "LINE Pay：Pay著刷＋當月券（2027/1–3月）",
+    "end": "2027-03-31",
+    "source": "https://www.taishinbank.com.tw/TSB/personal/credit/intro/overview/future/77509a62-84c5-11f0-b432-0050568c09e3",
+    "status": "verified",
+    "reason": "只提供支付服務查詢；期限依2027/1–3月逐月領券表。",
+    "merchants": [
+      "LINE Pay"
+    ],
+    "aliases": {},
+    "checkedAt": "2026-12-31",
+    "channels": [
+      "LINE Pay"
+    ],
+    "searchType": "cash",
+    "rules": [
+      {
+        "merchants": [
+          "LINE Pay"
+        ],
+        "channels": [
+          "LINE Pay"
+        ],
+        "qualifier": "須當月領券、Pay著刷／LEVEL2及臺灣臺幣；排除四大超商／稅費"
+      }
+    ]
+  },
+  {
+    "cardId": "cube",
+    "scheme": "玩數位（4大常駐之一）",
+    "label": "指定網購／影音／AI工具（2027上半年）",
+    "end": "2027-06-30",
+    "source": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list",
+    "status": "verified",
+    "reason": "2027新權益玩數位具名名單；官網未另列回饋率，只作權益查詢。",
+    "merchants": [
+      "ChatGPT",
+      "Canva",
+      "Claude",
+      "Cursor",
+      "Duolingo",
+      "Gamma",
+      "Gemini",
+      "Notion",
+      "Perplexity",
+      "Speak",
+      "Apple媒體服務",
+      "Google Play",
+      "Disney+",
+      "Netflix",
+      "Spotify",
+      "YouTube Premium",
+      "Max",
+      "蝦皮",
+      "momo",
+      "PChome 24h購物",
+      "小樹購",
+      "酷澎"
+    ],
+    "aliases": {
+      "Disney+": [
+        "Disney Plus",
+        "迪士尼+"
+      ],
+      "蝦皮": [
+        "蝦皮購物",
+        "Shopee"
+      ],
+      "momo": [
+        "momo購物網"
+      ],
+      "PChome 24h購物": [
+        "PChome"
+      ],
+      "酷澎": [
+        "Coupang"
+      ]
+    },
+    "checkedAt": "2026-12-31",
+    "channels": [
+      "direct"
+    ],
+    "searchType": "perk",
+    "rules": [
+      {
+        "merchants": [
+          "ChatGPT",
+          "Canva",
+          "Claude",
+          "Cursor",
+          "Duolingo",
+          "Gamma",
+          "Gemini",
+          "Notion",
+          "Perplexity",
+          "Speak",
+          "Apple媒體服務",
+          "Google Play",
+          "Disney+",
+          "Netflix",
+          "Spotify",
+          "YouTube Premium",
+          "Max",
+          "蝦皮",
+          "momo",
+          "PChome 24h購物",
+          "小樹購",
+          "酷澎"
+        ],
+        "channels": [
+          "direct"
+        ],
+        "qualifier": "須切玩數位；酷澎限臺灣，排除儲值與票券"
+      }
+    ]
+  },
+  {
+    "cardId": "cube",
+    "scheme": "樂饗購（4大常駐之一）",
+    "label": "百貨／餐飲／外送／藥妝（2027上半年）",
+    "end": "2027-06-30",
+    "source": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list",
+    "status": "unresolved",
+    "reason": "百貨排除店中櫃，統一時代排除DREAM PLAZA；餐飲屬MCC類別非完整品牌白名單，官方列小額支付例並連NCCC查詢，不能把例示當全部餐廳。需請款者/MCC/商品排除；四常駐3%需LEVEL2。",
+    "merchants": [
+      "遠東SOGO",
+      "遠東Garden City",
+      "新光三越",
+      "遠東百貨",
+      "台北101",
+      "BELLAVITA",
+      "微風廣場",
+      "統一時代台北店",
+      "誠品生活",
+      "ATT 4 FUN",
+      "京站",
+      "美麗華",
+      "NOKE忠泰樂生活",
+      "大葉高島屋",
+      "LaLaport南港",
+      "LaLaport台中",
+      "宏匯廣場",
+      "台茂購物中心",
+      "大江國際購物中心",
+      "遠東巨城",
+      "中友百貨",
+      "廣三SOGO",
+      "南紡購物中心",
+      "耐斯廣場",
+      "夢時代",
+      "漢神百貨",
+      "漢神巨蛋",
+      "新月廣場",
+      "CITYLINK",
+      "秀泰生活",
+      "環球購物中心",
+      "太平洋百貨",
+      "華泰名品城",
+      "SKM Park",
+      "MITSUI OUTLET PARK林口",
+      "MITSUI OUTLET PARK台中港",
+      "MITSUI OUTLET PARK台南",
+      "Uber Eats",
+      "foodpanda",
+      "拉亞漢堡",
+      "%Arabica",
+      "黑沃咖啡",
+      "SUBWAY",
+      "50嵐",
+      "麻古茶坊",
+      "六扇門時尚湯鍋",
+      "八方雲集",
+      "麥當勞",
+      "康是美",
+      "屈臣氏"
+    ],
+    "aliases": {},
+    "checkedAt": "2026-12-31",
+    "channels": [
+      "direct"
+    ],
+    "searchType": "perk"
+  },
+  {
+    "cardId": "cube",
+    "scheme": "集精選（4大常駐之一）",
+    "label": "指定充電／停車／超市／加油／超商（2027上半年）",
+    "end": "2027-06-30",
+    "source": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list",
+    "status": "verified",
+    "reason": "2027新權益集精選具名名單，縮減後逐項列出。",
+    "merchants": [
+      "U-POWER",
+      "EVOASIS",
+      "EVALUE",
+      "iCharging",
+      "車麻吉",
+      "uTagGo",
+      "LOPIA",
+      "中油直營",
+      "全家"
+    ],
+    "aliases": {
+      "車麻吉": [
+        "Autopass"
+      ],
+      "全家": [
+        "FamilyMart",
+        "全家便利商店"
+      ]
+    },
+    "checkedAt": "2026-12-31",
+    "channels": [
+      "官方充電資費",
+      "停車",
+      "臺灣實體直接刷卡"
+    ],
+    "searchType": "cash",
+    "rules": [
+      {
+        "merchants": [
+          "U-POWER",
+          "EVOASIS",
+          "EVALUE",
+          "iCharging"
+        ],
+        "channels": [
+          "官方充電資費"
+        ],
+        "qualifier": "切集精選；充電資費，不含購車"
+      },
+      {
+        "merchants": [
+          "車麻吉",
+          "uTagGo"
+        ],
+        "channels": [
+          "停車"
+        ],
+        "qualifier": "切集精選；車麻吉不含加油充電，uTagGo不含月租"
+      },
+      {
+        "merchants": [
+          "LOPIA",
+          "中油直營",
+          "全家"
+        ],
+        "channels": [
+          "臺灣實體直接刷卡"
+        ],
+        "qualifier": "切集精選；限實體門市／直營站"
+      }
+    ]
+  },
+  {
+    "cardId": "cube",
+    "scheme": "全支付",
+    "label": "全聯／大全聯／全支付國內合作通路（2027上半年）",
+    "end": "2027-06-30",
+    "source": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list",
+    "status": "verified",
+    "reason": "以銀行明列兩店與支付服務查詢；不推定全聯直接刷卡適用。",
+    "merchants": [
+      "全聯福利中心",
+      "大全聯",
+      "全支付"
+    ],
+    "aliases": {},
+    "checkedAt": "2026-12-31",
+    "channels": [
+      "全支付"
+    ],
+    "searchType": "cash",
+    "rules": [
+      {
+        "merchants": [
+          "全聯福利中心",
+          "大全聯",
+          "全支付"
+        ],
+        "channels": [
+          "全支付"
+        ],
+        "qualifier": "須切全支付方案；限國內合格消費，不含繳費、跨境、儲值、捐款、菸酒、奶粉及禮券"
+      }
+    ]
+  },
+  {
+    "cardId": "cube",
+    "scheme": "★ 童樂匯（家庭客群特殊權益）",
+    "label": "五感體驗課（2027上半年）",
+    "end": "2027-06-30",
+    "source": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list",
+    "status": "verified",
+    "reason": "2027新權益童樂匯10%課程名單。",
+    "merchants": [
+      "Yamaha音樂教室",
+      "iSKI滑雪俱樂部",
+      "汐游寶寶",
+      "風城游汐谷",
+      "TutorABC Junior",
+      "51Talk"
+    ],
+    "aliases": {},
+    "checkedAt": "2026-12-31",
+    "channels": [
+      "指定教學課程"
+    ],
+    "searchType": "cash",
+    "rules": [
+      {
+        "merchants": [
+          "Yamaha音樂教室",
+          "iSKI滑雪俱樂部",
+          "汐游寶寶",
+          "風城游汐谷",
+          "TutorABC Junior",
+          "51Talk"
+        ],
+        "channels": [
+          "指定教學課程"
+        ],
+        "qualifier": "童樂匯資格；不含教材、展演、場租；Yamaha限臺灣直營與揚昇石牌"
+      }
+    ]
+  },
+  {
+    "cardId": "cube",
+    "scheme": "★ 童樂匯（家庭客群特殊權益）",
+    "label": "親子餐廳／育樂／飯店／育兒選物（2027上半年）",
+    "end": "2027-06-30",
+    "source": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list",
+    "status": "unresolved",
+    "reason": "陶板屋限王品瘋Pay、Xpark限館內人工櫃台、飯店限官網住宿、樂園限現場/官網購票、母嬰排除奶粉/藥品及店中店；甲蟲秘境7/26終止未收錄。需逐商家規則，不可共用direct。",
+    "merchants": [
+      "台灣壽司郎",
+      "雞湯大叔",
+      "陶板屋",
+      "YAYOI彌生軒",
+      "大戶屋",
+      "大樹先生的家",
+      "Money Jump媽妳講親子餐廳",
+      "小島3.5度親子餐廳",
+      "Klook",
+      "東京迪士尼樂園",
+      "大阪環球影城",
+      "麗寶樂園",
+      "六福村主題樂園",
+      "九族文化村",
+      "劍湖山世界主題樂園",
+      "義大遊樂世界",
+      "小叮噹科學園區主題樂園",
+      "Xpark",
+      "巧虎夢想樂園",
+      "台北喜來登大飯店",
+      "蘭城晶英酒店",
+      "台南晶英酒店",
+      "礁溪寒沐酒店",
+      "大溪笠復威斯汀度假酒店",
+      "煙波大飯店新竹湖濱館",
+      "麗寶福容大飯店",
+      "雲品溫泉酒店",
+      "和逸飯店台南西門館",
+      "和逸飯店桃園館",
+      "義大皇家酒店",
+      "高雄萬豪酒店",
+      "墾丁凱撒大飯店",
+      "花蓮遠雄悅來大飯店",
+      "瑞穗天合國際觀光酒店",
+      "六福莊",
+      "宜蘭礁溪鳳凰酒店",
+      "桃園名人堂花園大飯店",
+      "卡多摩嬰童館",
+      "媽咪愛",
+      "樂兒屋",
+      "寶齡婦幼館",
+      "步步樂BuBuLuv",
+      "安琪兒婦嬰百貨",
+      "宜兒樂",
+      "麗兒采家",
+      "Taobaby濤寶日記",
+      "俏媽咪",
+      "媽媽好"
+    ],
+    "aliases": {
+      "大阪環球影城": [
+        "USJ",
+        "日本環球影城"
+      ]
+    },
+    "checkedAt": "2026-12-31",
+    "channels": [
+      "direct"
+    ],
+    "searchType": "cash"
+  },
+  {
+    "cardId": "cube",
+    "scheme": "★ 童樂匯（家庭客群特殊權益）",
+    "label": "指定私校學費／國內保費／愛心捐款（2027上半年）",
+    "end": "2027-06-30",
+    "source": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list",
+    "status": "verified",
+    "reason": "2027新權益私校名單；限i繳費平台，不以學校名稱匹配其他消費。",
+    "merchants": [
+      "台北美國學校",
+      "台北歐洲學校",
+      "康橋國際學校",
+      "復興實驗高中",
+      "臺北市私立薇閣學校",
+      "臺北市私立再興學校",
+      "高雄美國學校",
+      "馬禮遜學校",
+      "台北市私立道明外僑學校",
+      "康乃薾美國學校",
+      "台北私立立人國際國小",
+      "華盛頓小學",
+      "台北奎山學校"
+    ],
+    "aliases": {},
+    "checkedAt": "2026-12-31",
+    "channels": [
+      "i繳費學費"
+    ],
+    "searchType": "cash",
+    "rules": [
+      {
+        "merchants": [
+          "台北美國學校",
+          "台北歐洲學校",
+          "康橋國際學校",
+          "復興實驗高中",
+          "臺北市私立薇閣學校",
+          "臺北市私立再興學校",
+          "高雄美國學校",
+          "馬禮遜學校",
+          "台北市私立道明外僑學校",
+          "康乃薾美國學校",
+          "台北私立立人國際國小",
+          "華盛頓小學",
+          "台北奎山學校"
+        ],
+        "channels": [
+          "i繳費學費"
+        ],
+        "qualifier": "童樂匯資格；限透過i繳費平台繳學費"
+      }
+    ]
+  },
+  {
+    "cardId": "cube",
+    "scheme": "慶生月（壽星當月特殊權益）",
+    "label": "壽星指定餐廳／日本樂園／遊戲／KTV（2027/1–3月）",
+    "end": "2027-03-31",
+    "source": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list",
+    "status": "unresolved",
+    "reason": "全名單已按指定門市展開；餐飲排除百貨/飯店/商場/inline，日本樂園只實體；遊戲平台為線上、指定甜點可官網，不能共用physical/online。正卡生日月資格沿用但需逐商家排除。",
+    "merchants": [
+      "大腕燒肉",
+      "茶六燒肉堂",
+      "老井極上燒肉",
+      "屋馬燒肉",
+      "鼎王麻辣鍋",
+      "無老鍋",
+      "老四川巴蜀麻辣燙",
+      "詹記麻辣火鍋",
+      "青沐",
+      "所SUO",
+      "嵩sung",
+      "JAI宅",
+      "新東南海鮮餐廳",
+      "龍都酒樓",
+      "吉品海鮮餐廳",
+      "老新台菜",
+      "輕井澤鍋物",
+      "湯棧",
+      "Hābu小餐館",
+      "空盤KOMBOI",
+      "野驢小餐館",
+      "肉料理福",
+      "台灣壽司郎",
+      "UNCLE SHAWN燒肉餐酒館",
+      "UNCLE RAY台中店",
+      "蜀叔麻辣鍋台北店",
+      "Pastaio",
+      "Pastaio noodle cafe",
+      "小方舟串燒酒場",
+      "毛丼丼飯專門店",
+      "毛房蔥柚鍋．冷藏肉專門",
+      "毛蔬亞洲蔬食",
+      "法國的秘密甜點大安店",
+      "法國的秘密甜點官網",
+      "法朋烘焙甜點坊",
+      "Miss V Bakery",
+      "興波咖啡華山旗艦店",
+      "興波咖啡南港展覽館店",
+      "東京迪士尼樂園",
+      "大阪環球影城",
+      "PlayStation",
+      "Nintendo",
+      "巴哈姆特動畫瘋",
+      "錢櫃",
+      "好樂迪",
+      "星聚點",
+      "享溫馨"
+    ],
+    "aliases": {
+      "大阪環球影城": [
+        "USJ",
+        "日本環球影城"
+      ]
+    },
+    "checkedAt": "2026-12-31",
+    "channels": [
+      "direct"
+    ],
+    "searchType": "cash"
+  },
+  {
+    "cardId": "cube",
+    "scheme": "慶生月（壽星當月特殊權益）",
+    "label": "慶生月：新光三越／Uber Eats／Klook（2027/1–3月）",
+    "end": "2027-03-31",
+    "source": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list",
+    "status": "verified",
+    "reason": "生日資格沿用原tier；百貨與平台交易分開。",
+    "merchants": [
+      "新光三越",
+      "Uber Eats",
+      "Klook"
+    ],
+    "aliases": {},
+    "checkedAt": "2026-12-31",
+    "channels": [
+      "physical",
+      "平台線上即時付款"
+    ],
+    "searchType": "cash",
+    "rules": [
+      {
+        "merchants": [
+          "新光三越"
+        ],
+        "channels": [
+          "physical"
+        ],
+        "qualifier": "正卡生日月切慶生月；不含SKM Park及獨立店中櫃"
+      },
+      {
+        "merchants": [
+          "Uber Eats",
+          "Klook"
+        ],
+        "channels": [
+          "平台線上即時付款"
+        ],
+        "qualifier": "正卡生日月切慶生月；限平台實際扣款"
+      }
+    ]
+  },
+  {
+    "cardId": "cube",
+    "scheme": "慶生月（壽星當月特殊權益）",
+    "label": "慶生月：FunNow（2027/1–3月）",
+    "end": "2027-03-31",
+    "source": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list",
+    "status": "verified",
+    "reason": "完整單一平台，正卡生日月並切慶生月，平台實際扣款而非只訂位或店家自行收款；非分期，原上限沿用。",
+    "merchants": [
+      "FunNow"
+    ],
+    "aliases": {
+      "FunNow": [
+        "Funnow"
+      ]
+    },
+    "checkedAt": "2026-12-31",
+    "channels": [
+      "online"
+    ],
+    "searchType": "cash"
+  },
+  {
+    "cardId": "cube",
+    "scheme": "台塑家",
+    "label": "台塑家指定加油／品牌／超商（2027上半年）",
+    "end": "2027-06-30",
+    "source": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list",
+    "status": "verified",
+    "reason": "加油、品牌實體及購物網分組，不泛配支付。",
+    "merchants": [
+      "台塑石油加油站",
+      "台亞加油站",
+      "福懋加油站",
+      "統一速邁樂",
+      "台塑生醫",
+      "長庚生技",
+      "台塑蔬菜",
+      "7-ELEVEN",
+      "全家",
+      "萊爾富",
+      "台塑購物網"
+    ],
+    "aliases": {
+      "7-ELEVEN": [
+        "7-11",
+        "統一超商"
+      ],
+      "全家": [
+        "FamilyMart",
+        "全家便利商店"
+      ]
+    },
+    "checkedAt": "2026-12-31",
     "channels": [
       "指定實體加油站",
       "臺灣實體直接刷卡",

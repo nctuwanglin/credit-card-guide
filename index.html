@@ -125,6 +125,8 @@
   .card-meta{font-size:12px;color:var(--muted)}
   .tips{margin:0;padding-left:1.2em;font-size:12.5px;line-height:1.6;color:var(--ink)}
   .tips li+li{margin-top:4px}
+  .no-renewal{padding:8px 10px;border-radius:8px;background:var(--amber-soft);color:#6b4a02;font-size:12.5px;line-height:1.6}
+  .no-renewal a{color:inherit}
   .todo-list{list-style:none;margin:0;padding:0 14px 10px 30px}
   .todo-list .reg-check{display:flex;gap:10px;min-height:44px;color:var(--ink);font-size:13px;font-weight:500}
   .todo-list .reg-check span:first-of-type{flex:1;min-width:0}
@@ -429,8 +431,8 @@ const cards = [
     "issuer": "中國信託銀行 · VISA Infinite",
     "rail": "#ab8b48",
     "url": "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/NB2019073104-31/",
-    "valid": "官網權益至2026/12/31；新卡活動另見條件",
-    "end": "2026-12-31",
+    "valid": "官網權益至2027/12/31",
+    "end": "2027-12-31",
     "tags": [
       "百貨",
       "停車",
@@ -444,7 +446,7 @@ const cards = [
       "https://www.taipei-101.com.tw/tw/shopping/point"
     ],
     "pointsCheckedAt": "2026-10-19",
-    "fee": "正、附卡各5,000元；2026年底前申辦並核卡享首年免（停用未滿一年重辦不適用）；次年免年費門檻待核實",
+    "fee": "正、附卡各5,000元；2026年底前申辦並核卡享首年免（停用未滿一年重辦不適用）；2027年起首年優惠與次年免年費門檻待核實",
     "feeSource": "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/NB2019073104-31/",
     "feeCheckedAt": "2026-10-19",
     "tiers": [
@@ -755,12 +757,308 @@ const cards = [
           ],
           "searchType": "perk"
         }
+      },
+      {
+        "rate": "4H",
+        "hi": true,
+        "label": "台北101館內停車・過卡免費4小時（2027）",
+        "highlight": true,
+        "sub": "無限卡過卡免費4小時，不需當日消費門檻；可搭配館內消費停車折抵。",
+        "cap": "同一車號每日限用一張聯名卡、折抵1次，最多4小時",
+        "capPeriod": "day",
+        "scenarios": [
+          "停車"
+        ],
+        "start": "2027-01-01",
+        "end": "2027-12-31",
+        "kind": "regular",
+        "audience": "all",
+        "source": "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/NB2019073104-31/",
+        "checkedAt": "2026-12-31",
+        "verifiedFields": "停車時數／次數／期限2027/12/31",
+        "search": {
+          "status": "verified",
+          "reason": "明確館內停車服務查詢；鼎極卡不需當日消費，每卡每日每車一次，不匹配其他101消費。",
+          "merchants": [
+            "台北101停車場"
+          ],
+          "aliases": {
+            "台北101停車場": [
+              "TAIPEI 101停車場",
+              "101館內停車"
+            ]
+          },
+          "source": "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/NB2019073104-31/",
+          "checkedAt": "2026-12-31",
+          "end": "2027-12-31",
+          "channels": [
+            "physical"
+          ],
+          "searchType": "perk"
+        }
+      },
+      {
+        "rate": "3",
+        "hi": true,
+        "label": "台北101館內最高3%（現金＋購物金，2027）",
+        "sub": "1%現金＋2% 101 POINT購物金（已含原會員點數）。每100元得8點，每年2／5／8／11月底匯入會員APP。",
+        "condition": "限台北101館內適用消費；購物金不得兌現",
+        "cap": "無上限",
+        "scenarios": [
+          "百貨"
+        ],
+        "start": "2027-01-01",
+        "end": "2027-12-31",
+        "kind": "regular",
+        "audience": "all",
+        "narrow": "限台北101館內",
+        "source": "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/NB2019073104-31/",
+        "checkedAt": "2026-12-31",
+        "verifiedFields": "1%＋2%組成／3%回饋無上限／點數匯入月份／期限2027/12/31",
+        "search": {
+          "status": "unresolved",
+          "reason": "館內3%混合現金與購物金，不能視為現金3%；銀行列9項排除，101 Point一般規則又排除觀景台等不同項目，完整適用商家目錄未取得，不能由全館字樣推定全部品牌分店。",
+          "merchants": [],
+          "aliases": {},
+          "source": "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/NB2019073104-31/",
+          "checkedAt": "2026-12-31",
+          "end": "2027-12-31",
+          "channels": [
+            "direct"
+          ],
+          "searchType": "cash"
+        }
+      },
+      {
+        "rate": "1",
+        "label": "國內一般消費（2027）",
+        "sub": "現金回饋；分期付款不適用。",
+        "cap": "無上限",
+        "scenarios": [
+          "無腦日常"
+        ],
+        "start": "2027-01-01",
+        "end": "2027-12-31",
+        "kind": "regular",
+        "audience": "all",
+        "source": "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/NB2019073104-31/",
+        "checkedAt": "2026-12-31",
+        "verifiedFields": "國內1%／分期排除／期限2027/12/31",
+        "search": {
+          "status": "verified",
+          "reason": "僅一般消費類別查詢；排除分期與銀行不回饋交易，不映射任意商家。",
+          "merchants": [
+            "國內一般消費"
+          ],
+          "aliases": {
+            "國內一般消費": []
+          },
+          "source": "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/NB2019073104-31/",
+          "checkedAt": "2026-12-31",
+          "end": "2027-12-31",
+          "channels": [
+            "direct"
+          ],
+          "searchType": "cash"
+        }
+      },
+      {
+        "rate": "1.2",
+        "label": "國外一般消費（2027）",
+        "sub": "現金回饋；分期付款不適用。",
+        "cap": "國外1.2%上限待確認",
+        "scenarios": [
+          "旅日",
+          "旅韓",
+          "旅歐美"
+        ],
+        "start": "2027-01-01",
+        "end": "2027-12-31",
+        "kind": "regular",
+        "audience": "all",
+        "source": "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/NB2019073104-31/",
+        "checkedAt": "2026-12-31",
+        "verifiedFields": "國外1.2%與期限2027/12/31已核實；國外上限待確認",
+        "search": {
+          "status": "verified",
+          "reason": "僅一般消費類別查詢；排除分期與銀行不回饋交易，上限未知仍沿用原tier。",
+          "merchants": [
+            "國外一般消費"
+          ],
+          "aliases": {
+            "國外一般消費": []
+          },
+          "source": "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/NB2019073104-31/",
+          "checkedAt": "2026-12-31",
+          "end": "2027-12-31",
+          "channels": [
+            "direct"
+          ],
+          "searchType": "cash"
+        }
+      },
+      {
+        "rate": "9折",
+        "label": "觀景台門票與指定商品（2027）",
+        "sub": "全票、101F／快速通關加購及紀念商品9折；優惠票、團體票不適用。",
+        "cap": "門票每人每次最多4張；每位成人可攜2名6歲以下兒童免費",
+        "scenarios": [],
+        "start": "2027-01-01",
+        "end": "2027-12-31",
+        "kind": "regular",
+        "audience": "all",
+        "source": "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/NB2019073104-31/",
+        "checkedAt": "2026-12-31",
+        "verifiedFields": "折扣／限購張數／排除／期限2027/12/31",
+        "search": {
+          "status": "verified",
+          "reason": "限觀景台全票、101F／快速通關加購及指定紀念商品；優惠票、團體票不適用，商品須現場確認。只顯示權益。",
+          "merchants": [
+            "台北101觀景台"
+          ],
+          "aliases": {
+            "台北101觀景台": [
+              "TAIPEI 101 Observatory",
+              "101觀景台"
+            ]
+          },
+          "source": "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/NB2019073104-31/",
+          "checkedAt": "2026-12-31",
+          "end": "2027-12-31",
+          "channels": [
+            "physical"
+          ],
+          "searchType": "perk"
+        }
+      },
+      {
+        "rate": "折扣",
+        "label": "館內購物／餐飲／超市優惠（2027）",
+        "sub": "特定商店、餐廳及美食街9折至95折；Mia C’bon 95折。特價商品除外，以現場公告為準。",
+        "cap": "適用品項與次數上限待確認",
+        "scenarios": [
+          "百貨"
+        ],
+        "start": "2027-01-01",
+        "end": "2027-12-31",
+        "kind": "regular",
+        "audience": "all",
+        "source": "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/NB2019073104-31/",
+        "checkedAt": "2026-12-31",
+        "verifiedFields": "折扣範圍／期限2027/12/31；個別店家上限待確認",
+        "search": {
+          "status": "unresolved",
+          "reason": "官方只明列Mia C’bon及特定商店／餐廳，完整折扣店家名單與適用品項未公開取得，各店9折至95折不一；不得以Mia C’bon全分店或全館匹配。",
+          "merchants": [
+            "Mia C’bon台北101店"
+          ],
+          "aliases": {
+            "Mia C’bon台北101店": []
+          },
+          "source": "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/NB2019073104-31/",
+          "checkedAt": "2026-12-31",
+          "end": "2027-12-31",
+          "channels": [
+            "physical"
+          ],
+          "searchType": "perk"
+        }
+      },
+      {
+        "rate": "權益",
+        "label": "生日禮遇・點數與高空餐券（2027）",
+        "sub": "生日當月館內首三筆點數2倍。寄送月前3個月館內累計滿80,000元送Bacha Coffee雙人午茶券；滿200,000元送捌伍添第85樓雙人午餐券。",
+        "cap": "餐券擇優1份",
+        "scenarios": [],
+        "start": "2027-01-01",
+        "end": "2027-12-31",
+        "kind": "regular",
+        "audience": "all",
+        "source": "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/NB2019073104-31/",
+        "checkedAt": "2026-12-31",
+        "verifiedFields": "生日點數2倍／兩段餐券門檻／舉例2027年6月壽星看2–4月消費／期限2027/12/31",
+        "search": {
+          "status": "unresolved",
+          "reason": "生日點數適用館內參與店家，不等於全館；完整參與名單未取得。餐券是達檻贈禮，不代表餐廳刷卡享倍數。",
+          "merchants": [],
+          "aliases": {},
+          "source": "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/NB2019073104-31/",
+          "checkedAt": "2026-12-31",
+          "end": "2027-12-31",
+          "channels": [
+            "direct"
+          ],
+          "searchType": "perk"
+        }
+      },
+      {
+        "rate": "權益",
+        "label": "新戶／新卡首刷禮（2027）",
+        "sub": "2027/1/1–12/31收件、2028/1/15前核卡，2028/2/15前請款，送刷卡金；金額與門檻請以官網為準。新戶須申辦前一年未持中信正卡且首次辦101。",
+        "cap": "每戶正卡限領一次；金額待確認",
+        "scenarios": [],
+        "start": "2027-01-01",
+        "end": "2027-12-31",
+        "kind": "limited",
+        "audience": "new",
+        "source": "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/NB2019073104-31/",
+        "checkedAt": "2026-12-31",
+        "verifiedFields": "收件、核卡、請款期限與新戶／新卡定義；刷卡金金額與消費門檻在官網圖片內待確認",
+        "search": {
+          "status": "nonMerchant",
+          "reason": "申辦／新戶首刷達檻贈禮，不是特定商家交易的固定回饋；不參與商家排名。",
+          "merchants": [],
+          "aliases": {},
+          "source": "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/NB2019073104-31/",
+          "checkedAt": "2026-12-31",
+          "end": "2027-12-31",
+          "channels": [
+            "direct"
+          ],
+          "searchType": "perk"
+        }
+      },
+      {
+        "rate": "權益",
+        "label": "首刷滿額・教父牛排雙人套餐（2027）",
+        "sub": "2027/1/1–12/31收件、2028/1/15前核卡；核卡後90天一般消費累計達標，2028/4/15前請款，送澳洲M9+和牛老饕雙人套餐券。附卡消費不計；門檻請以官網為準。",
+        "cap": "兌換券1份；門檻金額待確認",
+        "scenarios": [],
+        "start": "2027-01-01",
+        "end": "2027-12-31",
+        "kind": "limited",
+        "audience": "new",
+        "source": "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/NB2019073104-31/",
+        "checkedAt": "2026-12-31",
+        "verifiedFields": "收件、核卡、90天、請款期限與贈品；消費門檻在官網圖片內待確認",
+        "search": {
+          "status": "nonMerchant",
+          "reason": "一般消費累計達檻贈餐券，並非在該餐廳刷卡享回饋；不建立餐廳匹配。",
+          "merchants": [],
+          "aliases": {},
+          "source": "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/NB2019073104-31/",
+          "checkedAt": "2026-12-31",
+          "end": "2027-12-31",
+          "channels": [
+            "direct"
+          ],
+          "searchType": "perk"
+        }
       }
     ],
     "tips": [
       "2%購物金不含禮券、三聯式發票、點數或券折抵的部分，以及官網列示的店家（含停車管理處）。",
       "市區停車、機場接送、機場停車與貴賓室的門檻和額度待確認。"
-    ]
+    ],
+    "noRenewal": {
+      "checkedAt": "2026-12-31",
+      "items": [
+        {
+          "label": "新卡點數10倍",
+          "source": "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/NB2019073104-31/"
+        }
+      ]
+    }
   },
   {
     "id": "unicard",
@@ -2723,11 +3021,10 @@ const cards = [
         "name": "限時活動（不限方案，需領券／登錄）",
         "tiers": [
           {
-            "rate": "1.5",
-            "label": "扣繳三商美邦傳統型保費（領券）",
-            "sub": "帳單e化＋玉山帳戶自扣1%（僅帳單e化為0.3%）＋三商美邦傳統型保費加碼0.2%無上限＋玉山Wallet領券再加碼0.3% e point。",
-            "cap": "領券加碼0.3%每歸戶每月1,000點；1%＋0.2%無上限",
-            "capSpend": 333333,
+            "rate": "1.2",
+            "label": "扣繳玉山人壽傳統型保費（領券）",
+            "sub": "帳單e化＋玉山帳戶自扣1%（僅帳單e化為0.3%）＋玉山人壽傳統型保費加碼0.2%。官網另列玉山Wallet領券再加碼0.3%，合計方式請以官網為準。",
+            "cap": "1%＋0.2%無上限；領券加碼0.3%每歸戶每月1,000點",
             "capPeriod": "month",
             "scenarios": [
               "保費"
@@ -2736,21 +3033,21 @@ const cards = [
             "end": "2027-12-31",
             "kind": "limited",
             "audience": "all",
-            "condition": "須於保費交易結帳前一日完成領券（附卡同享）；投資型保單、躉繳、產險及已參加保費分期0利率者不適用；與「壽險保費最高1.1%」活動擇一",
+            "condition": "須於保費交易結帳前一日完成領券（附卡同享）；投資型保單、躉繳、產險及已參加保費分期0利率者不適用；不可與「壽險保費最高1.1%」併享",
             "source": "https://event.esunbank.com.tw/credit/unicard/campaign.html",
-            "checkedAt": "2026-11-13",
-            "verifiedFields": "期間／1%＋0.2%＋0.3%組成／0.3%每月1,000點上限／領券時點／排除項目及與壽險1.1%擇一",
+            "checkedAt": "2026-12-31",
+            "verifiedFields": "期間2026/11/1–2027/12/31／1%＋0.2%／領券時點／不可與壽險1.1%併享；領券加碼0.3%是否併入最高回饋待確認",
             "search": {
               "status": "verified",
-              "reason": "限三商美邦人壽傳統型保單保費扣繳。",
+              "reason": "限玉山人壽傳統型保單保費扣繳。",
               "merchants": [
-                "三商美邦人壽"
+                "玉山人壽"
               ],
               "aliases": {
-                "三商美邦人壽": []
+                "玉山人壽": []
               },
               "source": "https://event.esunbank.com.tw/credit/unicard/campaign.html",
-              "checkedAt": "2026-11-13",
+              "checkedAt": "2026-12-31",
               "end": "2027-12-31",
               "channels": [
                 "direct"
@@ -2759,7 +3056,7 @@ const cards = [
               "rules": [
                 {
                   "merchants": [
-                    "三商美邦人壽"
+                    "玉山人壽"
                   ],
                   "channels": [
                     "direct"
@@ -3213,7 +3510,36 @@ const cards = [
       "方案每月最多切換30次，以月底最後的方案計算；升級UP選後當月不能改回，次月自動續訂。",
       "基本回饋不含歐盟實體消費。",
       "2027/1/1起百大通路移除屈臣氏、昇恆昌、街口支付，新增美廉社、秀泰影城、好樂迪KTV。"
-    ]
+    ],
+    "noRenewal": {
+      "checkedAt": "2026-12-31",
+      "items": [
+        {
+          "label": "扣繳壽險保費",
+          "source": "https://event.esunbank.com.tw/credit/unicard/campaign.html"
+        },
+        {
+          "label": "國內餐飲加碼",
+          "source": "https://event.esunbank.com.tw/credit/unicard/campaign.html"
+        },
+        {
+          "label": "U-POWER充電加碼",
+          "source": "https://event.esunbank.com.tw/credit/unicard/campaign.html"
+        },
+        {
+          "label": "週三全聯／大全聯",
+          "source": "https://event.esunbank.com.tw/credit/unicard/campaign.html"
+        },
+        {
+          "label": "旅遊滿額禮",
+          "source": "https://event.esunbank.com.tw/credit/travel-campaign/index.html"
+        },
+        {
+          "label": "大丸福岡天神店",
+          "source": "https://event.esunbank.com.tw/credit/1120424daimaru/index.html"
+        }
+      ]
+    }
   },
   {
     "id": "dawho",
@@ -3663,7 +3989,7 @@ const cards = [
     "issuer": "台新銀行 · 台新Point",
     "rail": "#16a085",
     "url": "https://www.taishinbank.com.tw/TSB/personal/credit/intro/overview/future/ab46dfa7-5d88-11f1-b50f-0050568c09e3",
-    "valid": "2026/07/01–2027/12/31；Chill至2026/12/31",
+    "valid": "2026/07/01–2027/12/31；Chill與LINE Pay領券至2027/03/31",
     "tags": [
       "網購",
       "影音訂閱",
@@ -4958,8 +5284,8 @@ const cards = [
         ]
       },
       {
-        "end": "2026-12-31",
-        "name": "Chill刷（限時方案，至2026/12/31）",
+        "end": "2027-03-31",
+        "name": "Chill刷（限時方案）",
         "hi": true,
         "tiers": [
           {
@@ -5388,6 +5714,440 @@ const cards = [
               "searchType": "cash"
             },
             "narrow": "限 Pinkoi"
+          },
+          {
+            "rate": "10",
+            "hi": true,
+            "label": "歡樂微醺／日常續命／放肆開吃（2027/1–3月）",
+            "sub": "指定餐廳酒吧、手搖咖啡，以及壽司郎、藏壽司、起家雞、bb.q CHICKEN、橋村炸雞等。限臺灣獨立店或官網，LINE Pay可用；百貨店、外送平台不適用。",
+            "condition": "切換對應方案並具LEVEL2（台新帳戶自扣依生效規則；新申辦60天試用）；正附卡依正卡方案",
+            "cap": "每期帳單永久信用額度＋30萬元消費額上限",
+            "capPeriod": "statement",
+            "scenarios": [],
+            "start": "2027-01-01",
+            "end": "2027-03-31",
+            "kind": "limited",
+            "audience": "all",
+            "source": "https://www.taishinbank.com.tw/TSB/personal/credit/intro/overview/future/ab46dfa7-5d88-11f1-b50f-0050568c09e3",
+            "checkedAt": "2026-12-31",
+            "verifiedFields": "期間2027/1/1–3/31／LEVEL2 10%／完整通路名單／排除百貨與外送平台",
+            "search": {
+              "status": "verified",
+              "reason": "Chill刷2.0官網10%具名清單；只在指定獨立店／官網交易類別顯示。",
+              "merchants": [
+                "詹記麻辣火鍋",
+                "萬客什鍋",
+                "海底撈",
+                "屋馬燒肉",
+                "茶六燒肉堂",
+                "新村站著吃",
+                "燒肉政宗",
+                "碳佐麻里",
+                "雞湯大叔",
+                "gonna共樂遊",
+                "BRUN不然",
+                "The Antipodean",
+                "貳樓",
+                "樂子the Diner",
+                "Fake Sober",
+                "Draft Land",
+                "臺虎精釀",
+                "ABV系列",
+                "Bar TCRC",
+                "Bar Home",
+                "Phowa",
+                "MOONROCK",
+                "台灣代駕",
+                "Motodomo愛車管家",
+                "50嵐",
+                "得正",
+                "五桐號",
+                "龜記",
+                "UG TEA",
+                "叮哥茶飲",
+                "可不可熟成茶行",
+                "一沐日",
+                "大茗本位製茶堂",
+                "青山",
+                "季緣",
+                "路易莎",
+                "CAFE!N",
+                "%Arabica",
+                "COMPOSE COFFEE",
+                "万茶川",
+                "平安京茶事",
+                "Aki Matcha",
+                "Bar Orii Matcha",
+                "Naka Matcha",
+                "壽司郎",
+                "藏壽司",
+                "起家雞",
+                "bb.q CHICKEN",
+                "橋村炸雞",
+                "The Slice Shop"
+              ],
+              "aliases": {
+                "詹記麻辣火鍋": [],
+                "萬客什鍋": [],
+                "海底撈": [],
+                "屋馬燒肉": [],
+                "茶六燒肉堂": [],
+                "新村站著吃": [],
+                "燒肉政宗": [],
+                "碳佐麻里": [],
+                "雞湯大叔": [],
+                "gonna共樂遊": [],
+                "BRUN不然": [],
+                "The Antipodean": [],
+                "貳樓": [],
+                "樂子the Diner": [],
+                "Fake Sober": [],
+                "Draft Land": [],
+                "臺虎精釀": [],
+                "ABV系列": [],
+                "Bar TCRC": [],
+                "Bar Home": [],
+                "Phowa": [],
+                "MOONROCK": [],
+                "台灣代駕": [],
+                "Motodomo愛車管家": [],
+                "50嵐": [],
+                "得正": [],
+                "五桐號": [],
+                "龜記": [],
+                "UG TEA": [],
+                "叮哥茶飲": [],
+                "可不可熟成茶行": [],
+                "一沐日": [],
+                "大茗本位製茶堂": [],
+                "青山": [],
+                "季緣": [],
+                "路易莎": [],
+                "CAFE!N": [],
+                "%Arabica": [],
+                "COMPOSE COFFEE": [],
+                "万茶川": [],
+                "平安京茶事": [],
+                "Aki Matcha": [],
+                "Bar Orii Matcha": [],
+                "Naka Matcha": [],
+                "壽司郎": [],
+                "藏壽司": [],
+                "起家雞": [],
+                "bb.q CHICKEN": [],
+                "橋村炸雞": [],
+                "The Slice Shop": []
+              },
+              "source": "https://www.taishinbank.com.tw/TSB/personal/credit/intro/overview/future/ab46dfa7-5d88-11f1-b50f-0050568c09e3",
+              "checkedAt": "2026-12-31",
+              "end": "2027-03-31",
+              "channels": [
+                "指定獨立店／官網"
+              ],
+              "searchType": "cash",
+              "rules": [
+                {
+                  "merchants": [
+                    "詹記麻辣火鍋",
+                    "萬客什鍋",
+                    "海底撈",
+                    "屋馬燒肉",
+                    "茶六燒肉堂",
+                    "新村站著吃",
+                    "燒肉政宗",
+                    "碳佐麻里",
+                    "雞湯大叔",
+                    "gonna共樂遊",
+                    "BRUN不然",
+                    "The Antipodean",
+                    "貳樓",
+                    "樂子the Diner",
+                    "Fake Sober",
+                    "Draft Land",
+                    "臺虎精釀",
+                    "ABV系列",
+                    "Bar TCRC",
+                    "Bar Home",
+                    "Phowa",
+                    "MOONROCK",
+                    "台灣代駕",
+                    "Motodomo愛車管家",
+                    "50嵐",
+                    "得正",
+                    "五桐號",
+                    "龜記",
+                    "UG TEA",
+                    "叮哥茶飲",
+                    "可不可熟成茶行",
+                    "一沐日",
+                    "大茗本位製茶堂",
+                    "青山",
+                    "季緣",
+                    "路易莎",
+                    "CAFE!N",
+                    "%Arabica",
+                    "COMPOSE COFFEE",
+                    "万茶川",
+                    "平安京茶事",
+                    "Aki Matcha",
+                    "Bar Orii Matcha",
+                    "Naka Matcha",
+                    "壽司郎",
+                    "藏壽司",
+                    "起家雞",
+                    "bb.q CHICKEN",
+                    "橋村炸雞",
+                    "The Slice Shop"
+                  ],
+                  "channels": [
+                    "指定獨立店／官網"
+                  ],
+                  "qualifier": "須切Chill刷／LEVEL2；限臺灣獨立店與官網，排除百貨、商場、外送平台與網購平台"
+                }
+              ]
+            }
+          },
+          {
+            "rate": "5",
+            "label": "追星追更／寵物／營養／健身／時尚（2027/1–3月）",
+            "sub": "Netflix、Disney+、巴哈姆特、寵物公園、健身工廠、World Gym、Nike、Adidas、lululemon、Pinkoi等指定品牌。限臺灣獨立店或官網。",
+            "condition": "切換對應方案並具LEVEL2（台新帳戶自扣依生效規則；新申辦60天試用）；正附卡依正卡方案",
+            "cap": "每期帳單永久信用額度＋30萬元消費額上限",
+            "capPeriod": "statement",
+            "scenarios": [
+              "影音訂閱"
+            ],
+            "start": "2027-01-01",
+            "end": "2027-03-31",
+            "kind": "limited",
+            "audience": "all",
+            "source": "https://www.taishinbank.com.tw/TSB/personal/credit/intro/overview/future/ab46dfa7-5d88-11f1-b50f-0050568c09e3",
+            "checkedAt": "2026-12-31",
+            "verifiedFields": "期間2027/1/1–3/31／LEVEL2 5%／完整通路名單／排除百貨與網購平台",
+            "search": {
+              "status": "verified",
+              "reason": "Chill刷2.0官網5%具名清單；只在指定獨立店／官網交易類別顯示。",
+              "merchants": [
+                "WEVERSE",
+                "K-MONSTAR",
+                "微樂客",
+                "五大唱片",
+                "仙女樹",
+                "FANME",
+                "NOL",
+                "巴哈姆特",
+                "BOOK WALKER",
+                "Animate",
+                "樂天KOBO",
+                "Readmoo讀墨",
+                "Netflix",
+                "Disney+",
+                "愛爾達",
+                "寵物公園",
+                "魚中魚",
+                "東森寵物雲",
+                "汪喵星球",
+                "怪獸部落",
+                "寵物好事",
+                "寵物樂園",
+                "好好生醫",
+                "POPCARE好在乎",
+                "營養師輕食",
+                "VITABOX",
+                "MYPROTEIN",
+                "UrMart優馬選品",
+                "Anytime Fitness",
+                "健身工廠",
+                "World Gym",
+                "超核心Hypercore",
+                "KX PILATES",
+                "虎鐵健身X器械皮拉提斯",
+                "17FIT",
+                "Adidas",
+                "New Balance",
+                "Nike",
+                "lululemon",
+                "Pinkoi",
+                "HAY",
+                "瑪黑家居",
+                "眠豆腐",
+                "UR LIVING"
+              ],
+              "aliases": {
+                "WEVERSE": [],
+                "K-MONSTAR": [],
+                "微樂客": [],
+                "五大唱片": [],
+                "仙女樹": [],
+                "FANME": [],
+                "NOL": [],
+                "巴哈姆特": [],
+                "BOOK WALKER": [],
+                "Animate": [],
+                "樂天KOBO": [],
+                "Readmoo讀墨": [],
+                "Netflix": [],
+                "Disney+": [
+                  "Disney Plus",
+                  "迪士尼+"
+                ],
+                "愛爾達": [],
+                "寵物公園": [],
+                "魚中魚": [],
+                "東森寵物雲": [],
+                "汪喵星球": [],
+                "怪獸部落": [],
+                "寵物好事": [],
+                "寵物樂園": [],
+                "好好生醫": [],
+                "POPCARE好在乎": [],
+                "營養師輕食": [],
+                "VITABOX": [],
+                "MYPROTEIN": [],
+                "UrMart優馬選品": [],
+                "Anytime Fitness": [],
+                "健身工廠": [],
+                "World Gym": [],
+                "超核心Hypercore": [],
+                "KX PILATES": [],
+                "虎鐵健身X器械皮拉提斯": [],
+                "17FIT": [],
+                "Adidas": [],
+                "New Balance": [],
+                "Nike": [],
+                "lululemon": [],
+                "Pinkoi": [],
+                "HAY": [],
+                "瑪黑家居": [],
+                "眠豆腐": [],
+                "UR LIVING": []
+              },
+              "source": "https://www.taishinbank.com.tw/TSB/personal/credit/intro/overview/future/ab46dfa7-5d88-11f1-b50f-0050568c09e3",
+              "checkedAt": "2026-12-31",
+              "end": "2027-03-31",
+              "channels": [
+                "指定獨立店／官網"
+              ],
+              "searchType": "cash",
+              "rules": [
+                {
+                  "merchants": [
+                    "WEVERSE",
+                    "K-MONSTAR",
+                    "微樂客",
+                    "五大唱片",
+                    "仙女樹",
+                    "FANME",
+                    "NOL",
+                    "巴哈姆特",
+                    "BOOK WALKER",
+                    "Animate",
+                    "樂天KOBO",
+                    "Readmoo讀墨",
+                    "Netflix",
+                    "Disney+",
+                    "愛爾達",
+                    "寵物公園",
+                    "魚中魚",
+                    "東森寵物雲",
+                    "汪喵星球",
+                    "怪獸部落",
+                    "寵物好事",
+                    "寵物樂園",
+                    "好好生醫",
+                    "POPCARE好在乎",
+                    "營養師輕食",
+                    "VITABOX",
+                    "MYPROTEIN",
+                    "UrMart優馬選品",
+                    "Anytime Fitness",
+                    "健身工廠",
+                    "World Gym",
+                    "超核心Hypercore",
+                    "KX PILATES",
+                    "虎鐵健身X器械皮拉提斯",
+                    "17FIT",
+                    "Adidas",
+                    "New Balance",
+                    "Nike",
+                    "lululemon",
+                    "Pinkoi",
+                    "HAY",
+                    "瑪黑家居",
+                    "眠豆腐",
+                    "UR LIVING"
+                  ],
+                  "channels": [
+                    "指定獨立店／官網"
+                  ],
+                  "qualifier": "須切Chill刷／LEVEL2；限臺灣獨立店與官網，排除百貨、商場、外送平台與網購平台"
+                }
+              ]
+            }
+          },
+          {
+            "rate": "3.3",
+            "label": "數位外掛（2027/1–3月）",
+            "sub": "DJI、Insta360、蝦皮、酷澎、Uber Eats；Apple、GoPro、淘寶不在新名單。",
+            "condition": "切換對應方案並具LEVEL2（台新帳戶自扣依生效規則；新申辦60天試用）；正附卡依正卡方案",
+            "cap": "每期帳單永久信用額度＋30萬元消費額上限",
+            "capPeriod": "statement",
+            "scenarios": [
+              "網購",
+              "美食外送"
+            ],
+            "start": "2027-01-01",
+            "end": "2027-03-31",
+            "kind": "limited",
+            "audience": "all",
+            "source": "https://www.taishinbank.com.tw/TSB/personal/credit/intro/overview/future/ab46dfa7-5d88-11f1-b50f-0050568c09e3",
+            "checkedAt": "2026-12-31",
+            "verifiedFields": "期間2027/1/1–3/31／LEVEL2 3.3%／完整通路名單",
+            "search": {
+              "status": "verified",
+              "reason": "Chill刷2.0官網3.3%具名清單；不延伸到未指定經銷商。",
+              "merchants": [
+                "DJI",
+                "Insta360",
+                "蝦皮",
+                "酷澎",
+                "Uber Eats"
+              ],
+              "aliases": {
+                "DJI": [],
+                "Insta360": [],
+                "蝦皮": [
+                  "蝦皮購物",
+                  "Shopee"
+                ],
+                "酷澎": [
+                  "Coupang"
+                ],
+                "Uber Eats": []
+              },
+              "source": "https://www.taishinbank.com.tw/TSB/personal/credit/intro/overview/future/ab46dfa7-5d88-11f1-b50f-0050568c09e3",
+              "checkedAt": "2026-12-31",
+              "end": "2027-03-31",
+              "channels": [
+                "direct"
+              ],
+              "searchType": "cash",
+              "rules": [
+                {
+                  "merchants": [
+                    "DJI",
+                    "Insta360",
+                    "蝦皮",
+                    "酷澎",
+                    "Uber Eats"
+                  ],
+                  "channels": [
+                    "direct"
+                  ],
+                  "qualifier": "須切Chill刷／LEVEL2；限臺灣"
+                }
+              ]
+            }
           }
         ]
       },
@@ -5444,7 +6204,7 @@ const cards = [
         ]
       },
       {
-        "name": "LINE Pay 11–12月領券加碼（Q4活動）",
+        "name": "LINE Pay 每月領券加碼",
         "hi": true,
         "tiers": [
           {
@@ -5478,6 +6238,54 @@ const cards = [
               "source": "https://www.taishinbank.com.tw/TSB/personal/credit/intro/overview/future/77509a62-84c5-11f0-b432-0050568c09e3",
               "checkedAt": "2026-11-13",
               "end": "2026-12-31",
+              "channels": [
+                "LINE Pay"
+              ],
+              "searchType": "cash",
+              "rules": [
+                {
+                  "merchants": [
+                    "LINE Pay"
+                  ],
+                  "channels": [
+                    "LINE Pay"
+                  ],
+                  "qualifier": "須當月領券、Pay著刷／LEVEL2及臺灣臺幣；排除四大超商／稅費"
+                }
+              ]
+            }
+          },
+          {
+            "rate": "3",
+            "hi": true,
+            "label": "LINE Pay：Pay著刷＋當月券（2027/1–3月）",
+            "sub": "2.3%＋領券0.7%；限臺灣、新臺幣交易。1／2／3月券於1/5、1/29、2/26 10:00起在Richart Life領取，每月限25萬張；次月15日前入帳。",
+            "condition": "每月領券＋台新帳戶自扣＋台新官方LINE個人化綁定；原2.3%需切Pay著刷及LEVEL2",
+            "cap": "加碼0.7%每戶每月300點；另受原權益帳單消費額上限，正附卡合併",
+            "capSpend": 42857,
+            "capPeriod": "month",
+            "scenarios": [
+              "LINE Pay"
+            ],
+            "start": "2027-01-01",
+            "end": "2027-03-31",
+            "kind": "limited",
+            "audience": "all",
+            "source": "https://www.taishinbank.com.tw/TSB/personal/credit/intro/overview/future/77509a62-84c5-11f0-b432-0050568c09e3",
+            "checkedAt": "2026-12-31",
+            "verifiedFields": "期間2027/1/1–3/31／0.7%／每戶每月300點／逐月領券時間與25萬張／LINE綁定與自扣／入帳期限",
+            "search": {
+              "status": "verified",
+              "reason": "只提供支付服務查詢；期限依2027/1–3月逐月領券表。",
+              "merchants": [
+                "LINE Pay"
+              ],
+              "aliases": {
+                "LINE Pay": []
+              },
+              "source": "https://www.taishinbank.com.tw/TSB/personal/credit/intro/overview/future/77509a62-84c5-11f0-b432-0050568c09e3",
+              "checkedAt": "2026-12-31",
+              "end": "2027-03-31",
               "channels": [
                 "LINE Pay"
               ],
@@ -6282,6 +7090,154 @@ const cards = [
                 }
               ]
             }
+          },
+          {
+            "rate": "權益",
+            "label": "指定網購／影音／AI工具（2027上半年）",
+            "sub": "回饋率請以官網為準。ChatGPT、Claude、Gemini等AI工具，Netflix、Spotify、YouTube Premium等影音，蝦皮、momo、PChome、小樹購、酷澎。",
+            "condition": "CUBE正卡LEVEL2：本人本行帳戶以App繳卡費或自扣，次月升級；切換方案，附卡依正卡",
+            "cap": "每月消費額：消費日信用額度＋50萬元；2027/3/1起改＋20萬元",
+            "scenarios": [
+              "網購",
+              "影音訂閱"
+            ],
+            "start": "2027-01-01",
+            "end": "2027-06-30",
+            "kind": "regular",
+            "audience": "all",
+            "source": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list",
+            "checkedAt": "2026-12-31",
+            "verifiedFields": "期間2027/1/1–6/30／指定通路／每月消費額上限與3/1調整；官網方案頁未另列回饋率，回饋率待確認",
+            "search": {
+              "status": "verified",
+              "reason": "2027新權益玩數位具名名單；官網未另列回饋率，只作權益查詢。",
+              "merchants": [
+                "ChatGPT",
+                "Canva",
+                "Claude",
+                "Cursor",
+                "Duolingo",
+                "Gamma",
+                "Gemini",
+                "Notion",
+                "Perplexity",
+                "Speak",
+                "Apple媒體服務",
+                "Google Play",
+                "Disney+",
+                "Netflix",
+                "Spotify",
+                "YouTube Premium",
+                "Max",
+                "蝦皮",
+                "momo",
+                "PChome",
+                "小樹購",
+                "酷澎"
+              ],
+              "aliases": {
+                "ChatGPT": [],
+                "Canva": [],
+                "Claude": [],
+                "Cursor": [],
+                "Duolingo": [],
+                "Gamma": [],
+                "Gemini": [],
+                "Notion": [],
+                "Perplexity": [],
+                "Speak": [],
+                "Apple媒體服務": [],
+                "Google Play": [],
+                "Disney+": [
+                  "Disney Plus",
+                  "迪士尼+"
+                ],
+                "Netflix": [],
+                "Spotify": [],
+                "YouTube Premium": [],
+                "Max": [],
+                "蝦皮": [
+                  "蝦皮購物",
+                  "Shopee"
+                ],
+                "momo": [
+                  "momo購物網"
+                ],
+                "PChome": [
+                  "PChome",
+                  "PChome 24h購物"
+                ],
+                "小樹購": [],
+                "酷澎": [
+                  "Coupang"
+                ]
+              },
+              "source": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list",
+              "checkedAt": "2026-12-31",
+              "end": "2027-06-30",
+              "channels": [
+                "direct"
+              ],
+              "searchType": "perk",
+              "rules": [
+                {
+                  "merchants": [
+                    "ChatGPT",
+                    "Canva",
+                    "Claude",
+                    "Cursor",
+                    "Duolingo",
+                    "Gamma",
+                    "Gemini",
+                    "Notion",
+                    "Perplexity",
+                    "Speak",
+                    "Apple媒體服務",
+                    "Google Play",
+                    "Disney+",
+                    "Netflix",
+                    "Spotify",
+                    "YouTube Premium",
+                    "Max",
+                    "蝦皮",
+                    "momo",
+                    "PChome",
+                    "小樹購",
+                    "酷澎"
+                  ],
+                  "channels": [
+                    "direct"
+                  ],
+                  "qualifier": "須切玩數位；酷澎限臺灣，排除儲值與票券",
+                  "aliases": {
+                    "ChatGPT": [],
+                    "Canva": [],
+                    "Claude": [],
+                    "Cursor": [],
+                    "Duolingo": [],
+                    "Gamma": [],
+                    "Gemini": [],
+                    "Notion": [],
+                    "Perplexity": [],
+                    "Speak": [],
+                    "Apple媒體服務": [],
+                    "Google Play": [],
+                    "Disney+": [],
+                    "Netflix": [],
+                    "Spotify": [],
+                    "YouTube Premium": [],
+                    "Max": [],
+                    "蝦皮": [],
+                    "momo": [],
+                    "PChome": [
+                      "PChome 24h購物"
+                    ],
+                    "小樹購": [],
+                    "酷澎": []
+                  }
+                }
+              ]
+            }
           }
         ]
       },
@@ -6422,6 +7378,139 @@ const cards = [
                 "direct"
               ],
               "searchType": "cash"
+            }
+          },
+          {
+            "rate": "權益",
+            "label": "百貨／餐飲／外送／藥妝（2027上半年）",
+            "sub": "回饋率請以官網為準。SOGO、新光三越、遠百、微風等指定百貨，Uber Eats、foodpanda，國內餐飲、康是美、屈臣氏。百貨店中櫃不適用。",
+            "condition": "CUBE正卡LEVEL2：本人本行帳戶以App繳卡費或自扣，次月升級；切換方案，附卡依正卡",
+            "cap": "每月消費額：消費日信用額度＋50萬元；2027/3/1起改＋20萬元",
+            "scenarios": [
+              "百貨",
+              "美食外送"
+            ],
+            "start": "2027-01-01",
+            "end": "2027-06-30",
+            "kind": "regular",
+            "audience": "all",
+            "source": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list",
+            "checkedAt": "2026-12-31",
+            "verifiedFields": "期間2027/1/1–6/30／指定通路／每月消費額上限與3/1調整；官網方案頁未另列回饋率，回饋率待確認",
+            "search": {
+              "status": "unresolved",
+              "reason": "百貨排除店中櫃，統一時代排除DREAM PLAZA；餐飲屬MCC類別非完整品牌白名單，官方列小額支付例並連NCCC查詢，不能把例示當全部餐廳。需請款者/MCC/商品排除；四常駐3%需LEVEL2。",
+              "merchants": [
+                "遠東SOGO",
+                "遠東Garden City",
+                "新光三越",
+                "遠東百貨",
+                "台北101",
+                "BELLAVITA",
+                "微風廣場",
+                "統一時代台北店",
+                "誠品生活",
+                "ATT 4 FUN",
+                "京站",
+                "美麗華",
+                "NOKE忠泰樂生活",
+                "大葉高島屋",
+                "LaLaport南港",
+                "LaLaport台中",
+                "宏匯廣場",
+                "台茂購物中心",
+                "大江國際購物中心",
+                "遠東巨城",
+                "中友百貨",
+                "廣三SOGO",
+                "南紡購物中心",
+                "耐斯廣場",
+                "夢時代",
+                "漢神百貨",
+                "漢神巨蛋",
+                "新月廣場",
+                "CITYLINK",
+                "秀泰生活",
+                "環球購物中心",
+                "太平洋百貨",
+                "華泰名品城",
+                "SKM Park",
+                "MITSUI OUTLET PARK林口",
+                "MITSUI OUTLET PARK台中港",
+                "MITSUI OUTLET PARK台南",
+                "Uber Eats",
+                "foodpanda",
+                "拉亞漢堡",
+                "%Arabica",
+                "黑沃咖啡",
+                "SUBWAY",
+                "50嵐",
+                "麻古茶坊",
+                "六扇門時尚湯鍋",
+                "八方雲集",
+                "麥當勞",
+                "康是美",
+                "屈臣氏"
+              ],
+              "aliases": {
+                "遠東SOGO": [],
+                "遠東Garden City": [],
+                "新光三越": [],
+                "遠東百貨": [],
+                "台北101": [],
+                "BELLAVITA": [],
+                "微風廣場": [],
+                "統一時代台北店": [],
+                "誠品生活": [],
+                "ATT 4 FUN": [],
+                "京站": [],
+                "美麗華": [],
+                "NOKE忠泰樂生活": [],
+                "大葉高島屋": [],
+                "LaLaport南港": [],
+                "LaLaport台中": [],
+                "宏匯廣場": [],
+                "台茂購物中心": [],
+                "大江國際購物中心": [],
+                "遠東巨城": [],
+                "中友百貨": [],
+                "廣三SOGO": [],
+                "南紡購物中心": [],
+                "耐斯廣場": [],
+                "夢時代": [],
+                "漢神百貨": [],
+                "漢神巨蛋": [],
+                "新月廣場": [],
+                "CITYLINK": [],
+                "秀泰生活": [],
+                "環球購物中心": [],
+                "太平洋百貨": [],
+                "華泰名品城": [],
+                "SKM Park": [],
+                "MITSUI OUTLET PARK林口": [],
+                "MITSUI OUTLET PARK台中港": [],
+                "MITSUI OUTLET PARK台南": [],
+                "Uber Eats": [],
+                "foodpanda": [],
+                "拉亞漢堡": [],
+                "%Arabica": [],
+                "黑沃咖啡": [],
+                "SUBWAY": [],
+                "50嵐": [],
+                "麻古茶坊": [],
+                "六扇門時尚湯鍋": [],
+                "八方雲集": [],
+                "麥當勞": [],
+                "康是美": [],
+                "屈臣氏": []
+              },
+              "source": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list",
+              "checkedAt": "2026-12-31",
+              "end": "2027-06-30",
+              "channels": [
+                "direct"
+              ],
+              "searchType": "perk"
             }
           }
         ]
@@ -6722,10 +7811,9 @@ const cards = [
             }
           },
           {
-            "rate": "3",
-            "hi": true,
+            "rate": "權益",
             "label": "海外實體／航空／訂房／旅行社（2027上半年）",
-            "sub": "海外實體、航空、KKday／Klook／Agoda／Trip.com／易遊網、星野／東橫INN及Apple錢包Suica／PASMO／ICOCA。Booking.com、Airbnb已移出。",
+            "sub": "回饋率請以官網為準。海外實體、航空、KKday／Klook／Agoda／Trip.com／易遊網、星野／東橫INN及Apple錢包Suica／PASMO／ICOCA。Booking.com、Airbnb已移出。",
             "cap": "每月消費額：消費日信用額度＋50萬元；2027/3/1起改＋20萬元",
             "scenarios": [
               "旅遊機票",
@@ -6739,8 +7827,8 @@ const cards = [
             "start": "2027-01-01",
             "capPeriod": null,
             "source": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list",
-            "checkedAt": "2026-12-25",
-            "verifiedFields": "2026-12-25核對官網：期間／指定通路／LEVEL2 3%／每月消費額上限與3/1調整",
+            "checkedAt": "2026-12-31",
+            "verifiedFields": "期間2027/1/1–6/30／指定通路／每月消費額上限與3/1調整；官網方案頁未另列回饋率，回饋率待確認",
             "condition": "CUBE正卡LEVEL2：本人本行帳戶以App繳卡費或自扣，次月升級；切換方案，附卡依正卡",
             "search": {
               "status": "verified",
@@ -6856,7 +7944,7 @@ const cards = [
                 "國外實體一般消費": []
               },
               "source": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list",
-              "checkedAt": "2026-12-25",
+              "checkedAt": "2026-12-31",
               "end": "2027-06-30",
               "channels": [
                 "官方直接購票／服務",
@@ -6866,7 +7954,7 @@ const cards = [
                 "平台線上即時付款",
                 "physical"
               ],
-              "searchType": "cash",
+              "searchType": "perk",
               "rules": [
                 {
                   "merchants": [
@@ -7104,11 +8192,102 @@ const cards = [
                 }
               ]
             }
+          },
+          {
+            "rate": "2",
+            "label": "指定充電／停車／超市／加油／超商（2027上半年）",
+            "sub": "U-POWER、EVOASIS、EVALUE、iCharging；車麻吉不含加油充電，uTagGo不含月租；LOPIA、中油直營站、全家實體門市。",
+            "cap": "每月消費額：消費日信用額度＋50萬元；2027/3/1起改＋20萬元",
+            "scenarios": [
+              "停車"
+            ],
+            "start": "2027-01-01",
+            "end": "2027-06-30",
+            "kind": "regular",
+            "audience": "all",
+            "source": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list",
+            "checkedAt": "2026-12-31",
+            "verifiedFields": "期間2027/1/1–6/30／2%／完整通路名單／每月消費額上限與3/1調整",
+            "search": {
+              "status": "verified",
+              "reason": "2027新權益集精選具名名單，縮減後逐項列出。",
+              "merchants": [
+                "U-POWER",
+                "EVOASIS",
+                "EVALUE",
+                "iCharging",
+                "車麻吉",
+                "uTagGo",
+                "LOPIA",
+                "中油直營",
+                "全家"
+              ],
+              "aliases": {
+                "U-POWER": [],
+                "EVOASIS": [],
+                "EVALUE": [],
+                "iCharging": [],
+                "車麻吉": [
+                  "Autopass"
+                ],
+                "uTagGo": [],
+                "LOPIA": [],
+                "中油直營": [],
+                "全家": [
+                  "FamilyMart",
+                  "全家便利商店"
+                ]
+              },
+              "source": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list",
+              "checkedAt": "2026-12-31",
+              "end": "2027-06-30",
+              "channels": [
+                "官方充電資費",
+                "停車",
+                "臺灣實體直接刷卡"
+              ],
+              "searchType": "cash",
+              "rules": [
+                {
+                  "merchants": [
+                    "U-POWER",
+                    "EVOASIS",
+                    "EVALUE",
+                    "iCharging"
+                  ],
+                  "channels": [
+                    "官方充電資費"
+                  ],
+                  "qualifier": "切集精選；充電資費，不含購車"
+                },
+                {
+                  "merchants": [
+                    "車麻吉",
+                    "uTagGo"
+                  ],
+                  "channels": [
+                    "停車"
+                  ],
+                  "qualifier": "切集精選；車麻吉不含加油充電，uTagGo不含月租"
+                },
+                {
+                  "merchants": [
+                    "LOPIA",
+                    "中油直營",
+                    "全家"
+                  ],
+                  "channels": [
+                    "臺灣實體直接刷卡"
+                  ],
+                  "qualifier": "切集精選；限實體門市／直營站"
+                }
+              ]
+            }
           }
         ]
       },
       {
-        "name": "全支付（第5個可切換方案，2026/4/22–12/31）",
+        "name": "全支付",
         "hi": true,
         "tiers": [
           {
@@ -7165,11 +8344,62 @@ const cards = [
                 "全支付其他合作店的逐店別名尚未建立；可用全支付服務查詢。"
               ]
             }
+          },
+          {
+            "rate": "2",
+            "hi": true,
+            "label": "全聯／大全聯／全支付國內合作通路（2027上半年）",
+            "sub": "切換至「全支付」方案，以全支付綁定CUBE卡付款（全聯另可用PX Pay）。排除繳稅費、跨境支付、儲值、乘車碼、菸酒、嬰兒奶粉、禮券等。",
+            "cap": "每月消費額：消費日信用額度＋50萬元；2027/3/1起改＋20萬元",
+            "scenarios": [
+              "全支付"
+            ],
+            "start": "2027-01-01",
+            "end": "2027-06-30",
+            "kind": "regular",
+            "audience": "all",
+            "source": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list",
+            "checkedAt": "2026-12-31",
+            "verifiedFields": "期間2027/1/1–6/30／2%／通路與排除項目／每月消費額上限與3/1調整",
+            "search": {
+              "status": "verified",
+              "reason": "以銀行明列兩店與支付服務查詢；不推定全聯直接刷卡適用。",
+              "merchants": [
+                "全聯福利中心",
+                "大全聯",
+                "全支付"
+              ],
+              "aliases": {
+                "全聯福利中心": [],
+                "大全聯": [],
+                "全支付": []
+              },
+              "source": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list",
+              "checkedAt": "2026-12-31",
+              "end": "2027-06-30",
+              "channels": [
+                "全支付"
+              ],
+              "searchType": "cash",
+              "rules": [
+                {
+                  "merchants": [
+                    "全聯福利中心",
+                    "大全聯",
+                    "全支付"
+                  ],
+                  "channels": [
+                    "全支付"
+                  ],
+                  "qualifier": "須切全支付方案；限國內合格消費，不含繳費、跨境、儲值、捐款、菸酒、奶粉及禮券"
+                }
+              ]
+            }
           }
         ]
       },
       {
-        "name": "★ 童樂匯（家庭客群特殊權益，H2：2026/7/1–12/31）",
+        "name": "★ 童樂匯（家庭客群特殊權益）",
         "hi": true,
         "tiers": [
           {
@@ -7473,12 +8703,281 @@ const cards = [
                 "同層國內保費的特定保單排除尚未建立完整服務規則。"
               ]
             }
+          },
+          {
+            "rate": "10",
+            "hi": true,
+            "label": "五感體驗課（2027上半年）",
+            "sub": "Yamaha音樂教室（臺灣直營與揚昇石牌）、iSKI滑雪俱樂部、汐游寶寶／風城游汐谷、TutorABC Junior、51Talk；限課程，不含教材、場租。",
+            "cap": "每月消費額：消費日信用額度＋50萬元；2027/3/1起改＋20萬元",
+            "scenarios": [],
+            "start": "2027-01-01",
+            "end": "2027-06-30",
+            "kind": "regular",
+            "audience": "all",
+            "narrow": "限童樂匯資格",
+            "source": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list",
+            "checkedAt": "2026-12-31",
+            "verifiedFields": "期間2027/1/1–6/30／10%／完整通路名單／每月消費額上限與3/1調整",
+            "search": {
+              "status": "verified",
+              "reason": "2027新權益童樂匯10%課程名單。",
+              "merchants": [
+                "Yamaha音樂教室",
+                "iSKI滑雪俱樂部",
+                "汐游寶寶",
+                "風城游汐谷",
+                "TutorABC Junior",
+                "51Talk"
+              ],
+              "aliases": {
+                "Yamaha音樂教室": [],
+                "iSKI滑雪俱樂部": [],
+                "汐游寶寶": [],
+                "風城游汐谷": [],
+                "TutorABC Junior": [],
+                "51Talk": []
+              },
+              "source": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list",
+              "checkedAt": "2026-12-31",
+              "end": "2027-06-30",
+              "channels": [
+                "指定教學課程"
+              ],
+              "searchType": "cash",
+              "rules": [
+                {
+                  "merchants": [
+                    "Yamaha音樂教室",
+                    "iSKI滑雪俱樂部",
+                    "汐游寶寶",
+                    "風城游汐谷",
+                    "TutorABC Junior",
+                    "51Talk"
+                  ],
+                  "channels": [
+                    "指定教學課程"
+                  ],
+                  "qualifier": "童樂匯資格；不含教材、展演、場租；Yamaha限臺灣直營與揚昇石牌"
+                }
+              ]
+            }
+          },
+          {
+            "rate": "5",
+            "hi": true,
+            "label": "親子餐廳／育樂／飯店／育兒選物（2027上半年）",
+            "sub": "壽司郎、薩莉亞、涮乃葉、大戶屋等餐廳；Klook、指定樂園；指定親子飯店官網或臨櫃訂房；卡多摩、媽咪愛、博客來等。百貨商場內門市不適用。",
+            "cap": "每月消費額：消費日信用額度＋50萬元；2027/3/1起改＋20萬元",
+            "scenarios": [],
+            "start": "2027-01-01",
+            "end": "2027-06-30",
+            "kind": "regular",
+            "audience": "all",
+            "narrow": "限童樂匯資格",
+            "source": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list",
+            "checkedAt": "2026-12-31",
+            "verifiedFields": "期間2027/1/1–6/30／5%／四類通路／每月消費額上限與3/1調整",
+            "search": {
+              "status": "unresolved",
+              "reason": "陶板屋限王品瘋Pay、Xpark限館內人工櫃台、飯店限官網住宿、樂園限現場/官網購票、母嬰排除奶粉/藥品及店中店；甲蟲秘境7/26終止未收錄。需逐商家規則，不可共用direct。",
+              "merchants": [
+                "台灣壽司郎",
+                "雞湯大叔",
+                "陶板屋",
+                "YAYOI彌生軒",
+                "大戶屋",
+                "大樹先生的家",
+                "Money Jump媽妳講親子餐廳",
+                "小島3.5度親子餐廳",
+                "Klook",
+                "東京迪士尼樂園",
+                "日本環球影城",
+                "麗寶樂園",
+                "六福村主題樂園",
+                "九族文化村",
+                "劍湖山世界主題樂園",
+                "義大遊樂世界",
+                "小叮噹科學園區主題樂園",
+                "Xpark",
+                "巧虎夢想樂園",
+                "台北喜來登大飯店",
+                "蘭城晶英酒店",
+                "台南晶英酒店",
+                "礁溪寒沐酒店",
+                "大溪笠復威斯汀度假酒店",
+                "煙波大飯店新竹湖濱館",
+                "麗寶福容大飯店",
+                "雲品溫泉酒店",
+                "和逸飯店台南西門館",
+                "和逸飯店桃園館",
+                "義大皇家酒店",
+                "高雄萬豪酒店",
+                "墾丁凱撒大飯店",
+                "花蓮遠雄悅來大飯店",
+                "瑞穗天合國際觀光酒店",
+                "六福莊",
+                "宜蘭礁溪鳳凰酒店",
+                "桃園名人堂花園大飯店",
+                "卡多摩嬰童館",
+                "媽咪愛",
+                "樂兒屋",
+                "寶齡婦幼館",
+                "步步樂BuBuLuv",
+                "安琪兒婦嬰百貨",
+                "宜兒樂",
+                "麗兒采家",
+                "Taobaby濤寶日記",
+                "俏媽咪",
+                "媽媽好"
+              ],
+              "aliases": {
+                "台灣壽司郎": [],
+                "雞湯大叔": [],
+                "陶板屋": [],
+                "YAYOI彌生軒": [],
+                "大戶屋": [],
+                "大樹先生的家": [],
+                "Money Jump媽妳講親子餐廳": [],
+                "小島3.5度親子餐廳": [],
+                "Klook": [],
+                "東京迪士尼樂園": [],
+                "日本環球影城": [
+                  "USJ",
+                  "日本環球影城",
+                  "大阪環球影城"
+                ],
+                "麗寶樂園": [],
+                "六福村主題樂園": [],
+                "九族文化村": [],
+                "劍湖山世界主題樂園": [],
+                "義大遊樂世界": [],
+                "小叮噹科學園區主題樂園": [],
+                "Xpark": [],
+                "巧虎夢想樂園": [],
+                "台北喜來登大飯店": [],
+                "蘭城晶英酒店": [],
+                "台南晶英酒店": [],
+                "礁溪寒沐酒店": [],
+                "大溪笠復威斯汀度假酒店": [],
+                "煙波大飯店新竹湖濱館": [],
+                "麗寶福容大飯店": [],
+                "雲品溫泉酒店": [],
+                "和逸飯店台南西門館": [],
+                "和逸飯店桃園館": [],
+                "義大皇家酒店": [],
+                "高雄萬豪酒店": [],
+                "墾丁凱撒大飯店": [],
+                "花蓮遠雄悅來大飯店": [],
+                "瑞穗天合國際觀光酒店": [],
+                "六福莊": [],
+                "宜蘭礁溪鳳凰酒店": [],
+                "桃園名人堂花園大飯店": [],
+                "卡多摩嬰童館": [],
+                "媽咪愛": [],
+                "樂兒屋": [],
+                "寶齡婦幼館": [],
+                "步步樂BuBuLuv": [],
+                "安琪兒婦嬰百貨": [],
+                "宜兒樂": [],
+                "麗兒采家": [],
+                "Taobaby濤寶日記": [],
+                "俏媽咪": [],
+                "媽媽好": []
+              },
+              "source": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list",
+              "checkedAt": "2026-12-31",
+              "end": "2027-06-30",
+              "channels": [
+                "direct"
+              ],
+              "searchType": "cash"
+            }
+          },
+          {
+            "rate": "1",
+            "label": "指定私校學費／國內保費／愛心捐款（2027上半年）",
+            "sub": "學費限i繳費平台；保費分期與第三方支付不適用；捐款限伊甸、紅鼻子醫生、家扶、喜憨兒、國泰世華銀行基金會。",
+            "cap": "每月消費額：消費日信用額度＋50萬元；2027/3/1起改＋20萬元",
+            "scenarios": [],
+            "start": "2027-01-01",
+            "end": "2027-06-30",
+            "kind": "regular",
+            "audience": "all",
+            "narrow": "限童樂匯資格",
+            "source": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list",
+            "checkedAt": "2026-12-31",
+            "verifiedFields": "期間2027/1/1–6/30／1%／學校、保費、捐款範圍／每月消費額上限與3/1調整",
+            "search": {
+              "status": "verified",
+              "reason": "2027新權益私校名單；限i繳費平台，不以學校名稱匹配其他消費。",
+              "merchants": [
+                "台北美國學校",
+                "台北歐洲學校",
+                "康橋國際學校",
+                "復興實驗高中",
+                "臺北市私立薇閣學校",
+                "臺北市私立再興學校",
+                "高雄美國學校",
+                "馬禮遜學校",
+                "台北市私立道明外僑學校",
+                "康乃薾美國學校",
+                "台北私立立人國際國小",
+                "華盛頓小學",
+                "台北奎山學校"
+              ],
+              "aliases": {
+                "台北美國學校": [],
+                "台北歐洲學校": [],
+                "康橋國際學校": [],
+                "復興實驗高中": [],
+                "臺北市私立薇閣學校": [],
+                "臺北市私立再興學校": [],
+                "高雄美國學校": [],
+                "馬禮遜學校": [],
+                "台北市私立道明外僑學校": [],
+                "康乃薾美國學校": [],
+                "台北私立立人國際國小": [],
+                "華盛頓小學": [],
+                "台北奎山學校": []
+              },
+              "source": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list",
+              "checkedAt": "2026-12-31",
+              "end": "2027-06-30",
+              "channels": [
+                "i繳費學費"
+              ],
+              "searchType": "cash",
+              "rules": [
+                {
+                  "merchants": [
+                    "台北美國學校",
+                    "台北歐洲學校",
+                    "康橋國際學校",
+                    "復興實驗高中",
+                    "臺北市私立薇閣學校",
+                    "臺北市私立再興學校",
+                    "高雄美國學校",
+                    "馬禮遜學校",
+                    "台北市私立道明外僑學校",
+                    "康乃薾美國學校",
+                    "台北私立立人國際國小",
+                    "華盛頓小學",
+                    "台北奎山學校"
+                  ],
+                  "channels": [
+                    "i繳費學費"
+                  ],
+                  "qualifier": "童樂匯資格；限透過i繳費平台繳學費"
+                }
+              ]
+            }
           }
         ]
       },
       {
-        "end": "2026-12-31",
-        "name": "慶生月（壽星當月特殊權益，2026/10/1–12/31）",
+        "end": "2027-03-31",
+        "name": "慶生月（壽星當月特殊權益）",
         "hi": true,
         "tiers": [
           {
@@ -7708,6 +9207,234 @@ const cards = [
               "searchType": "cash"
             },
             "narrow": "限生日月"
+          },
+          {
+            "rate": "10",
+            "hi": true,
+            "label": "壽星指定餐廳／日本樂園／遊戲／KTV（2027/1–3月）",
+            "sub": "屋馬、茶六、鼎王、詹記等指定餐廳；東京迪士尼與大阪環球影城實體；PlayStation、Nintendo、巴哈姆特動畫瘋；錢櫃、好樂迪、星聚點、享溫馨。",
+            "condition": "限正卡人生日當月＋切換慶生月",
+            "cap": "每月消費額：消費日信用額度＋50萬元；2027/3/1起改＋20萬元",
+            "scenarios": [],
+            "start": "2027-01-01",
+            "end": "2027-03-31",
+            "kind": "limited",
+            "audience": "all",
+            "narrow": "限生日月",
+            "source": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list",
+            "checkedAt": "2026-12-31",
+            "verifiedFields": "期間2027/1/1–3/31／10%／通路名單／每月消費額上限與3/1調整",
+            "search": {
+              "status": "unresolved",
+              "reason": "全名單已按指定門市展開；餐飲排除百貨/飯店/商場/inline，日本樂園只實體；遊戲平台為線上、指定甜點可官網，不能共用physical/online。正卡生日月資格沿用但需逐商家排除。",
+              "merchants": [
+                "大腕燒肉",
+                "茶六燒肉堂",
+                "老井極上燒肉",
+                "屋馬燒肉",
+                "鼎王麻辣鍋",
+                "無老鍋",
+                "老四川巴蜀麻辣燙",
+                "詹記麻辣火鍋",
+                "青沐",
+                "所SUO",
+                "嵩sung",
+                "JAI宅",
+                "新東南海鮮餐廳",
+                "龍都酒樓",
+                "吉品海鮮餐廳",
+                "老新台菜",
+                "輕井澤鍋物",
+                "湯棧",
+                "Hābu小餐館",
+                "空盤KOMBOI",
+                "野驢小餐館",
+                "肉料理福",
+                "台灣壽司郎",
+                "UNCLE SHAWN燒肉餐酒館",
+                "UNCLE RAY台中店",
+                "蜀叔麻辣鍋台北店",
+                "Pastaio",
+                "Pastaio noodle cafe",
+                "小方舟串燒酒場",
+                "毛丼丼飯專門店",
+                "毛房蔥柚鍋．冷藏肉專門",
+                "毛蔬亞洲蔬食",
+                "法國的秘密甜點大安店",
+                "法國的秘密甜點官網",
+                "法朋烘焙甜點坊",
+                "Miss V Bakery",
+                "興波咖啡華山旗艦店",
+                "興波咖啡南港展覽館店",
+                "東京迪士尼樂園",
+                "日本環球影城",
+                "PlayStation",
+                "Nintendo",
+                "巴哈姆特動畫瘋",
+                "錢櫃",
+                "好樂迪",
+                "星聚點",
+                "享溫馨"
+              ],
+              "aliases": {
+                "大腕燒肉": [],
+                "茶六燒肉堂": [],
+                "老井極上燒肉": [],
+                "屋馬燒肉": [],
+                "鼎王麻辣鍋": [],
+                "無老鍋": [],
+                "老四川巴蜀麻辣燙": [],
+                "詹記麻辣火鍋": [],
+                "青沐": [],
+                "所SUO": [],
+                "嵩sung": [],
+                "JAI宅": [],
+                "新東南海鮮餐廳": [],
+                "龍都酒樓": [],
+                "吉品海鮮餐廳": [],
+                "老新台菜": [],
+                "輕井澤鍋物": [],
+                "湯棧": [],
+                "Hābu小餐館": [],
+                "空盤KOMBOI": [],
+                "野驢小餐館": [],
+                "肉料理福": [],
+                "台灣壽司郎": [],
+                "UNCLE SHAWN燒肉餐酒館": [],
+                "UNCLE RAY台中店": [],
+                "蜀叔麻辣鍋台北店": [],
+                "Pastaio": [],
+                "Pastaio noodle cafe": [],
+                "小方舟串燒酒場": [],
+                "毛丼丼飯專門店": [],
+                "毛房蔥柚鍋．冷藏肉專門": [],
+                "毛蔬亞洲蔬食": [],
+                "法國的秘密甜點大安店": [],
+                "法國的秘密甜點官網": [],
+                "法朋烘焙甜點坊": [],
+                "Miss V Bakery": [],
+                "興波咖啡華山旗艦店": [],
+                "興波咖啡南港展覽館店": [],
+                "東京迪士尼樂園": [],
+                "日本環球影城": [
+                  "USJ",
+                  "日本環球影城",
+                  "大阪環球影城"
+                ],
+                "PlayStation": [],
+                "Nintendo": [],
+                "巴哈姆特動畫瘋": [],
+                "錢櫃": [],
+                "好樂迪": [],
+                "星聚點": [],
+                "享溫馨": []
+              },
+              "source": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list",
+              "checkedAt": "2026-12-31",
+              "end": "2027-03-31",
+              "channels": [
+                "direct"
+              ],
+              "searchType": "cash"
+            }
+          },
+          {
+            "rate": "3.5",
+            "label": "慶生月：新光三越／Uber Eats／Klook（2027/1–3月）",
+            "sub": "新光三越不含台北車站商場、SKM Park高雄草衙及店中櫃；平台以實際扣款日的方案認定。",
+            "condition": "限正卡人生日當月＋切換慶生月",
+            "cap": "每月消費額：消費日信用額度＋50萬元；2027/3/1起改＋20萬元",
+            "scenarios": [
+              "百貨",
+              "美食外送",
+              "旅遊機票"
+            ],
+            "start": "2027-01-01",
+            "end": "2027-03-31",
+            "kind": "limited",
+            "audience": "all",
+            "narrow": "限生日月",
+            "source": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list",
+            "checkedAt": "2026-12-31",
+            "verifiedFields": "期間2027/1/1–3/31／3.5%／通路與排除門市／每月消費額上限與3/1調整",
+            "search": {
+              "status": "verified",
+              "reason": "生日資格沿用原tier；百貨與平台交易分開。",
+              "merchants": [
+                "新光三越",
+                "Uber Eats",
+                "Klook"
+              ],
+              "aliases": {
+                "新光三越": [],
+                "Uber Eats": [],
+                "Klook": []
+              },
+              "source": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list",
+              "checkedAt": "2026-12-31",
+              "end": "2027-03-31",
+              "channels": [
+                "physical",
+                "平台線上即時付款"
+              ],
+              "searchType": "cash",
+              "rules": [
+                {
+                  "merchants": [
+                    "新光三越"
+                  ],
+                  "channels": [
+                    "physical"
+                  ],
+                  "qualifier": "正卡生日月切慶生月；不含SKM Park及獨立店中櫃"
+                },
+                {
+                  "merchants": [
+                    "Uber Eats",
+                    "Klook"
+                  ],
+                  "channels": [
+                    "平台線上即時付款"
+                  ],
+                  "qualifier": "正卡生日月切慶生月；限平台實際扣款"
+                }
+              ]
+            }
+          },
+          {
+            "rate": "5",
+            "label": "慶生月：FunNow（2027/1–3月）",
+            "sub": "限實際扣款當日已切換慶生月。",
+            "condition": "限正卡人生日當月＋切換慶生月",
+            "cap": "每月消費額：消費日信用額度＋50萬元；2027/3/1起改＋20萬元",
+            "scenarios": [],
+            "start": "2027-01-01",
+            "end": "2027-03-31",
+            "kind": "limited",
+            "audience": "all",
+            "narrow": "限生日月",
+            "source": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list",
+            "checkedAt": "2026-12-31",
+            "verifiedFields": "期間2027/1/1–3/31／5%／每月消費額上限與3/1調整",
+            "search": {
+              "status": "verified",
+              "reason": "完整單一平台，正卡生日月並切慶生月，平台實際扣款而非只訂位或店家自行收款；非分期，原上限沿用。",
+              "merchants": [
+                "FunNow"
+              ],
+              "aliases": {
+                "FunNow": [
+                  "Funnow"
+                ]
+              },
+              "source": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list",
+              "checkedAt": "2026-12-31",
+              "end": "2027-03-31",
+              "channels": [
+                "online"
+              ],
+              "searchType": "cash"
+            }
           }
         ]
       },
@@ -7905,6 +9632,102 @@ const cards = [
                 }
               ]
             }
+          },
+          {
+            "rate": "2",
+            "label": "台塑家指定加油／品牌／超商（2027上半年）",
+            "sub": "台塑石油、台亞、福懋、統一速邁樂（限本島）加油站；台塑生醫、長庚生技、台塑蔬菜、台塑購物網；7-ELEVEN、全家、萊爾富實體門市。",
+            "cap": "每月消費額：消費日信用額度＋50萬元；2027/3/1起改＋20萬元",
+            "scenarios": [],
+            "start": "2027-01-01",
+            "end": "2027-06-30",
+            "kind": "regular",
+            "audience": "all",
+            "source": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list",
+            "checkedAt": "2026-12-31",
+            "verifiedFields": "期間2027/1/1–6/30／2%／完整通路名單／每月消費額上限與3/1調整",
+            "search": {
+              "status": "verified",
+              "reason": "加油、品牌實體及購物網分組，不泛配支付。",
+              "merchants": [
+                "台塑石油加油站",
+                "台亞加油站",
+                "福懋加油站",
+                "統一速邁樂",
+                "台塑生醫",
+                "長庚生技",
+                "台塑蔬菜",
+                "7-ELEVEN",
+                "全家",
+                "萊爾富",
+                "台塑購物網"
+              ],
+              "aliases": {
+                "台塑石油加油站": [],
+                "台亞加油站": [],
+                "福懋加油站": [],
+                "統一速邁樂": [],
+                "台塑生醫": [],
+                "長庚生技": [],
+                "台塑蔬菜": [],
+                "7-ELEVEN": [
+                  "7-11",
+                  "統一超商"
+                ],
+                "全家": [
+                  "FamilyMart",
+                  "全家便利商店"
+                ],
+                "萊爾富": [],
+                "台塑購物網": []
+              },
+              "source": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list",
+              "checkedAt": "2026-12-31",
+              "end": "2027-06-30",
+              "channels": [
+                "指定實體加油站",
+                "臺灣實體直接刷卡",
+                "online"
+              ],
+              "searchType": "cash",
+              "rules": [
+                {
+                  "merchants": [
+                    "台塑石油加油站",
+                    "台亞加油站",
+                    "福懋加油站",
+                    "統一速邁樂"
+                  ],
+                  "channels": [
+                    "指定實體加油站"
+                  ],
+                  "qualifier": "切台塑家；速邁樂限本島，不含一般電子支付"
+                },
+                {
+                  "merchants": [
+                    "台塑生醫",
+                    "長庚生技",
+                    "台塑蔬菜",
+                    "7-ELEVEN",
+                    "全家",
+                    "萊爾富"
+                  ],
+                  "channels": [
+                    "臺灣實體直接刷卡"
+                  ],
+                  "qualifier": "切台塑家；限指定品牌實體消費"
+                },
+                {
+                  "merchants": [
+                    "台塑購物網"
+                  ],
+                  "channels": [
+                    "online"
+                  ],
+                  "qualifier": "切台塑家；限指定網站直接付款"
+                }
+              ]
+            }
           }
         ]
       }
@@ -7920,7 +9743,7 @@ const cards = [
     "pointsCheckedAt": "2026-09-08",
     "tips": [
       "不同方案要先切換、不能疊加；通常每天可切換一次，固定回饋切入後會鎖定。",
-      "童樂匯：家長須為法定代理人或監護人、雙方都是有效存戶、子女2008/6/1以後出生；每月20日前符合，次月生效。"
+      "童樂匯：家長須為法定代理人或監護人、雙方都是有效存戶、子女2008/12/1以後出生；2027/1/1–5/20間每月20日前符合，次月生效。"
     ]
   },
   {
@@ -8588,7 +10411,36 @@ const cards = [
       "生活玩家精選通路不含一般LINE Pay。",
       "小額支付特店只享9%加碼，不是10%。",
       "指定地區與生活玩家的加碼上限分開計算。"
-    ]
+    ],
+    "noRenewal": {
+      "checkedAt": "2026-12-31",
+      "items": [
+        {
+          "label": "星耀領航LINE Pay",
+          "source": "https://www.dbs.com.tw/personal-zh/cards/dbs-aov/index.html"
+        },
+        {
+          "label": "星願集刷",
+          "source": "https://www.dbs.com.tw/personal-zh/cards/dbs-aov/index.html"
+        },
+        {
+          "label": "星饗世界",
+          "source": "https://www.dbs.com.tw/personal-zh/cards/dbs-aov/index.html"
+        },
+        {
+          "label": "摘星假期",
+          "source": "https://www.dbs.com.tw/personal-zh/cards/dbs-aov/index.html"
+        },
+        {
+          "label": "聚餐用星刷",
+          "source": "https://www.dbs.com.tw/personal-zh/cards/dbs-aov/index.html"
+        },
+        {
+          "label": "Apple Pay搭北捷",
+          "source": "https://www.dbs.com.tw/personal-zh/cards/dbs-aov/index.html"
+        }
+      ]
+    }
   },
   {
     "id": "dbs-eco",
@@ -9167,7 +11019,16 @@ const cards = [
     "end": "2026-12-31",
     "fee": "正卡3,000元／附卡免；首年免，年度12筆或3萬元或全年電子帳單免次年（年度起算待確認）",
     "feeSource": "https://www.dbs.com.tw/personal-zh/cards/dbs_eco/index.html",
-    "feeCheckedAt": "2026-10-01"
+    "feeCheckedAt": "2026-10-01",
+    "noRenewal": {
+      "checkedAt": "2026-12-31",
+      "items": [
+        {
+          "label": "整張卡的回饋與活動",
+          "source": "https://www.dbs.com.tw/personal-zh/cards/dbs_eco/index.html"
+        }
+      ]
+    }
   },
   {
     "id": "linebank",
@@ -9793,7 +11654,16 @@ const cards = [
     "feeCheckedAt": "2026-10-01",
     "tips": [
       "扣款禮5%：首次申辦180天內，前三次自扣各200元，不是長期加碼。"
-    ]
+    ],
+    "noRenewal": {
+      "checkedAt": "2026-12-31",
+      "items": [
+        {
+          "label": "Uber Eats／foodpanda外送活動",
+          "source": "https://activity.ubot.com.tw/aws_act/2026/202607delivery/index.htm"
+        }
+      ]
+    }
   },
   {
     "id": "breeze",
@@ -10474,15 +12344,28 @@ const cards = [
     "feeCheckedAt": "2026-10-01",
     "tips": [
       "市區停車公告到2027/1/31，但細則仍寫舊日期，使用前請先確認。"
-    ]
+    ],
+    "noRenewal": {
+      "checkedAt": "2026-12-31",
+      "items": [
+        {
+          "label": "微風百貨停車、館內折扣、酬賓券、影城等卡片權益",
+          "source": "https://activity.ubot.com.tw/aws_act/2026/2026breeze-shopping/index.htm"
+        },
+        {
+          "label": "貴賓室與館內專屬折扣",
+          "source": "https://card.ubot.com.tw/CardDetail/cardDetail103"
+        }
+      ]
+    }
   },
   {
     "id": "mcard",
     "name": "聯邦 M 卡",
     "issuer": "聯邦銀行 · 刷卡金",
     "rail": "#1f2d5c",
-    "url": "https://activity.ubot.com.tw/2026Mcard/index.htm",
-    "valid": "~2026/12/31；旅遊滿額禮至2027/03/31",
+    "url": "https://activity.ubot.com.tw/2027Mcard/index.htm",
+    "valid": "2027/01/01–12/31；旅遊滿額禮與Mastercard海外指定商戶至2027/03/31",
     "tags": [
       "旅遊機票",
       "旅日",
@@ -11197,23 +13080,370 @@ const cards = [
             }
           ]
         }
+      },
+      {
+        "rate": "1",
+        "label": "國內一般消費（2027）",
+        "sub": "需申辦電子化帳單，未申辦僅0.5%。",
+        "cap": "無上限",
+        "capPeriod": "postingMonth",
+        "scenarios": [
+          "無腦日常"
+        ],
+        "start": "2027-01-01",
+        "end": "2027-12-31",
+        "kind": "regular",
+        "audience": "all",
+        "source": "https://activity.ubot.com.tw/2027Mcard/index.htm",
+        "checkedAt": "2026-12-31",
+        "verifiedFields": "期間116/1/1–12/31／1%無上限／未辦電子帳單0.5%",
+        "search": {
+          "status": "verified",
+          "reason": "官方一般消費類別；不自動匹配任意商家。",
+          "merchants": [
+            "國內一般消費"
+          ],
+          "aliases": {
+            "國內一般消費": []
+          },
+          "source": "https://activity.ubot.com.tw/2027Mcard/index.htm",
+          "checkedAt": "2026-12-31",
+          "end": "2027-12-31",
+          "channels": [
+            "direct"
+          ],
+          "searchType": "cash",
+          "rules": [
+            {
+              "merchants": [
+                "國內一般消費"
+              ],
+              "channels": [
+                "direct"
+              ],
+              "qualifier": "僅合格一般消費；不含分期及銀行排除項目，仍須達卡片任務"
+            }
+          ]
+        }
+      },
+      {
+        "rate": "3",
+        "label": "海外一般消費（含網路，2027）",
+        "sub": "海外實體、歐洲實體與海外網路都是3%；需申辦電子化帳單，未申辦1.5%。",
+        "cap": "無上限",
+        "capPeriod": "postingMonth",
+        "scenarios": [
+          "旅日",
+          "旅韓",
+          "旅歐美"
+        ],
+        "start": "2027-01-01",
+        "end": "2027-12-31",
+        "kind": "regular",
+        "audience": "all",
+        "source": "https://activity.ubot.com.tw/2027Mcard/index.htm",
+        "checkedAt": "2026-12-31",
+        "verifiedFields": "期間116/1/1–12/31／3%無上限／含歐洲實體與海外網路／未辦電子帳單1.5%",
+        "search": {
+          "status": "verified",
+          "reason": "官方一般消費類別；不自動匹配任意商家。",
+          "merchants": [
+            "國外一般消費"
+          ],
+          "aliases": {
+            "國外一般消費": []
+          },
+          "source": "https://activity.ubot.com.tw/2027Mcard/index.htm",
+          "checkedAt": "2026-12-31",
+          "end": "2027-12-31",
+          "channels": [
+            "direct"
+          ],
+          "searchType": "cash",
+          "rules": [
+            {
+              "merchants": [
+                "國外一般消費"
+              ],
+              "channels": [
+                "direct"
+              ],
+              "qualifier": "僅合格一般消費；不含分期及銀行排除項目，仍須達卡片任務"
+            }
+          ]
+        }
+      },
+      {
+        "rate": "6",
+        "hi": true,
+        "label": "機票／訂房網／旅行社／行程／交通（2027）",
+        "sub": "航空公司；Booking.com、Agoda、Trip.com等訂房網與國內飯店；雄獅、可樂等旅行社；Klook、KKday、FunNow、萬達通；台鐵、客運、計程車（含Uber、Bolt）、租車。需電子帳單。",
+        "cap": "6%總回饋上限300元／入帳月 · 可刷5,000，超額國內1%、海外3%",
+        "capSpend": 5000,
+        "capPeriod": "postingMonth",
+        "scenarios": [
+          "旅遊機票"
+        ],
+        "start": "2027-01-01",
+        "end": "2027-12-31",
+        "kind": "regular",
+        "audience": "all",
+        "source": "https://activity.ubot.com.tw/2027Mcard/index.htm",
+        "checkedAt": "2026-12-31",
+        "verifiedFields": "期間116/1/1–12/31／6%／每月300元／五大通路名單／超額回饋",
+        "search": {
+          "status": "verified",
+          "reason": "2027指定交通／旅遊完整列舉名單及MCC類別已核。",
+          "merchants": [
+            "Agoda",
+            "Booking.com",
+            "Hotels.com",
+            "Expedia",
+            "Trip.com",
+            "AsiaYo",
+            "易遊網",
+            "Airbnb",
+            "Klook",
+            "KKday",
+            "FunNow",
+            "萬達通",
+            "東南旅遊",
+            "山富旅遊",
+            "五福旅遊",
+            "雄獅旅遊",
+            "鳳凰旅遊",
+            "可樂旅遊",
+            "台鐵",
+            "國光客運",
+            "統聯客運",
+            "和欣客運",
+            "葛瑪蘭客運",
+            "Uber",
+            "LINE GO",
+            "yoxi",
+            "台灣大車隊",
+            "大都會計程車",
+            "聯邦租車",
+            "和運租車",
+            "格上租車",
+            "航空公司購票",
+            "國內飯店住宿",
+            "Bolt",
+            "旅天下",
+            "加利利旅行社"
+          ],
+          "aliases": {
+            "Agoda": [],
+            "Booking.com": [],
+            "Hotels.com": [],
+            "Expedia": [],
+            "Trip.com": [],
+            "AsiaYo": [],
+            "易遊網": [],
+            "Airbnb": [],
+            "Klook": [],
+            "KKday": [],
+            "FunNow": [],
+            "萬達通": [],
+            "東南旅遊": [],
+            "山富旅遊": [],
+            "五福旅遊": [],
+            "雄獅旅遊": [],
+            "鳳凰旅遊": [],
+            "可樂旅遊": [],
+            "台鐵": [],
+            "國光客運": [],
+            "統聯客運": [],
+            "和欣客運": [],
+            "葛瑪蘭客運": [],
+            "Uber": [],
+            "LINE GO": [],
+            "yoxi": [],
+            "台灣大車隊": [],
+            "大都會計程車": [],
+            "聯邦租車": [],
+            "和運租車": [],
+            "格上租車": [],
+            "航空公司購票": [],
+            "國內飯店住宿": [],
+            "Bolt": [],
+            "旅天下": [],
+            "加利利旅行社": []
+          },
+          "source": "https://activity.ubot.com.tw/2027Mcard/index.htm",
+          "checkedAt": "2026-12-31",
+          "end": "2027-12-31",
+          "channels": [
+            "平台線上即時付款",
+            "direct",
+            "指定MCC直接付款"
+          ],
+          "searchType": "cash",
+          "rules": [
+            {
+              "merchants": [
+                "Agoda",
+                "Booking.com",
+                "Hotels.com",
+                "Expedia",
+                "Trip.com",
+                "AsiaYo",
+                "易遊網",
+                "Airbnb",
+                "Klook",
+                "KKday",
+                "FunNow",
+                "萬達通"
+              ],
+              "channels": [
+                "平台線上即時付款"
+              ],
+              "qualifier": "需電子帳單；平台直接請款，不含現場飯店付款"
+            },
+            {
+              "merchants": [
+                "東南旅遊",
+                "山富旅遊",
+                "五福旅遊",
+                "雄獅旅遊",
+                "鳳凰旅遊",
+                "可樂旅遊",
+                "台鐵",
+                "國光客運",
+                "統聯客運",
+                "和欣客運",
+                "葛瑪蘭客運",
+                "Uber",
+                "LINE GO",
+                "yoxi",
+                "台灣大車隊",
+                "大都會計程車",
+                "聯邦租車",
+                "和運租車",
+                "格上租車",
+                "Bolt",
+                "旅天下",
+                "加利利旅行社"
+              ],
+              "channels": [
+                "direct"
+              ],
+              "qualifier": "需電子帳單；指定交通／旅行服務直接請款"
+            },
+            {
+              "merchants": [
+                "航空公司購票",
+                "國內飯店住宿"
+              ],
+              "channels": [
+                "指定MCC直接付款"
+              ],
+              "qualifier": "依銀行認列航空／國內飯店行業代碼，非任意平台請款"
+            }
+          ]
+        }
+      },
+      {
+        "rate": "1.2",
+        "label": "國內保費（2027）",
+        "sub": "需申辦電子化帳單，未申辦0.5%；與保費分期擇一。",
+        "cap": "活動期間保險類上限10,000元 · 可刷約833,333",
+        "capSpend": 833333,
+        "capPeriod": "campaign",
+        "scenarios": [
+          "保費"
+        ],
+        "start": "2027-01-01",
+        "end": "2027-12-31",
+        "kind": "regular",
+        "audience": "all",
+        "source": "https://activity.ubot.com.tw/2027Mcard/index.htm",
+        "checkedAt": "2026-12-31",
+        "verifiedFields": "期間116/1/1–12/31／1.2%／活動期間上限10,000元／與分期擇一",
+        "search": {
+          "status": "verified",
+          "reason": "國內保費類別，不泛配保險品牌或海外保單。",
+          "merchants": [
+            "國內保費"
+          ],
+          "aliases": {
+            "國內保費": []
+          },
+          "source": "https://activity.ubot.com.tw/2027Mcard/index.htm",
+          "checkedAt": "2026-12-31",
+          "end": "2027-12-31",
+          "channels": [
+            "direct"
+          ],
+          "searchType": "cash",
+          "rules": [
+            {
+              "merchants": [
+                "國內保費"
+              ],
+              "channels": [
+                "direct"
+              ],
+              "qualifier": "需電子帳單，且未登錄保費分期"
+            }
+          ]
+        }
+      },
+      {
+        "rate": "權益",
+        "label": "Mastercard海外指定商戶（2027/1–3月，最高15%）",
+        "sub": "消費前先到Mastercard Travel Rewards註冊並啟用，30日內入帳。只限指定商戶，不是全部海外消費。",
+        "condition": "須事前註冊並啟用",
+        "cap": "各商戶門檻與上限依Mastercard平台，待確認",
+        "scenarios": [],
+        "start": "2027-01-01",
+        "end": "2027-03-31",
+        "kind": "limited",
+        "audience": "all",
+        "source": "https://activity.ubot.com.tw/2027Mcard/index.htm",
+        "checkedAt": "2026-12-31",
+        "verifiedFields": "期間116/1/1–3/31／最高15%／須先註冊；個別商戶比率與上限待確認",
+        "suspendRanking": true,
+        "search": {
+          "status": "unresolved",
+          "reason": "Mastercard個別商戶完整優惠與啟用條件位於登入後頁面；未取得授權資料，不猜測最高率適用所有商家。",
+          "merchants": [],
+          "aliases": {},
+          "source": "https://activity.ubot.com.tw/2027Mcard/index.htm",
+          "checkedAt": "2026-12-31",
+          "end": "2027-03-31",
+          "channels": [
+            "direct"
+          ],
+          "searchType": "perk"
+        }
       }
     ],
-    "end": "2026-12-31",
+    "end": "2027-12-31",
     "fee": "正附各1,000元；首年免，年6萬元或6次免次年，或有效電子帳單免",
     "feeSource": "https://activity.ubot.com.tw/2026Mcard/index.htm",
     "feeCheckedAt": "2026-10-01",
-    "tips": [
-      "跨場景250元活動（2026/12/31止）：每月1,000份，需三種場景且滿5,000元；每戶每月一次、整段最多兩份。"
-    ]
+    "noRenewal": {
+      "checkedAt": "2026-12-31",
+      "items": [
+        {
+          "label": "指定國家實體超額加碼",
+          "source": "https://activity.ubot.com.tw/aws_act/2026/20260607overseas/index.htm"
+        },
+        {
+          "label": "跨場景250元活動",
+          "source": "https://activity.ubot.com.tw/2027Mcard/index.htm"
+        }
+      ]
+    }
   },
   {
     "id": "jihe",
     "name": "聯邦 吉鶴",
     "issuer": "聯邦銀行 · JCB晶緻卡",
     "rail": "#c8262e",
-    "url": "https://activity.ubot.com.tw/2026JiHoCard/index.htm",
-    "valid": "日本優惠至2027/06/30；其餘至2026/12/31",
+    "url": "https://activity.ubot.com.tw/2027JiHoCard/index.htm",
+    "valid": "2027/01/01–06/30；國內滿額加碼與旅遊滿額禮至2027/03/31",
     "tags": [
       "旅日"
     ],
@@ -12314,6 +14544,268 @@ const cards = [
             }
           ]
         }
+      },
+      {
+        "rate": "1",
+        "label": "國內一般消費（2027上半年）",
+        "sub": "基本回饋。",
+        "cap": "無上限",
+        "capPeriod": "postingMonth",
+        "scenarios": [],
+        "start": "2027-01-01",
+        "end": "2027-06-30",
+        "kind": "regular",
+        "audience": "all",
+        "source": "https://activity.ubot.com.tw/2027JiHoCard/domestic.htm",
+        "checkedAt": "2026-12-31",
+        "verifiedFields": "期間116/1/1–6/30／1%無上限",
+        "search": {
+          "status": "verified",
+          "reason": "官方一般消費類別；不自動匹配任意商家。",
+          "merchants": [
+            "國內一般消費"
+          ],
+          "aliases": {
+            "國內一般消費": []
+          },
+          "source": "https://activity.ubot.com.tw/2027JiHoCard/domestic.htm",
+          "checkedAt": "2026-12-31",
+          "end": "2027-06-30",
+          "channels": [
+            "direct"
+          ],
+          "searchType": "cash",
+          "rules": [
+            {
+              "merchants": [
+                "國內一般消費"
+              ],
+              "channels": [
+                "direct"
+              ],
+              "qualifier": "僅合格一般消費；不含分期及銀行排除項目，仍須達卡片任務"
+            }
+          ]
+        }
+      },
+      {
+        "rate": "2",
+        "label": "國內實體＋聯邦帳戶自扣（2027上半年）",
+        "sub": "基本1%＋自扣加碼1%；不含保險。",
+        "condition": "綁聯邦帳戶自動扣繳並登錄一次",
+        "cap": "自扣加碼：每月消費以永久信用額度＋30萬元為限",
+        "capPeriod": "postingMonth",
+        "scenarios": [],
+        "start": "2027-01-01",
+        "end": "2027-06-30",
+        "kind": "regular",
+        "audience": "all",
+        "source": "https://activity.ubot.com.tw/2027JiHoCard/domestic.htm",
+        "checkedAt": "2026-12-31",
+        "verifiedFields": "期間116/1/1–6/30／1%＋1%／登錄規則／消費額上限",
+        "search": {
+          "status": "verified",
+          "reason": "官方明列國內實體一般消費；自扣加碼需登錄。",
+          "merchants": [
+            "國內實體一般消費"
+          ],
+          "aliases": {
+            "國內實體一般消費": []
+          },
+          "source": "https://activity.ubot.com.tw/2027JiHoCard/domestic.htm",
+          "checkedAt": "2026-12-31",
+          "end": "2027-06-30",
+          "channels": [
+            "physical"
+          ],
+          "searchType": "cash",
+          "rules": [
+            {
+              "merchants": [
+                "國內實體一般消費"
+              ],
+              "channels": [
+                "physical"
+              ],
+              "qualifier": "須綁聯邦帳戶自扣並登錄；限國內實體，不含保險"
+            }
+          ]
+        }
+      },
+      {
+        "rate": "6",
+        "label": "國內嚴選日系名店（2027上半年，疊加後）",
+        "sub": "基本1%＋自扣1%＋名店加碼4%。LOPIA、思夢樂、大創、松本清、日藥本舖、Tomod’s、UNIQLO、GU等指定門市；限實體卡或感應，第三方支付不適用。",
+        "condition": "自扣1%須綁聯邦帳戶並登錄；未自扣為5%",
+        "cap": "名店加碼上限500/月 · 可刷12,500",
+        "capSpend": 12500,
+        "capPeriod": "postingMonth",
+        "scenarios": [],
+        "start": "2027-01-01",
+        "end": "2027-06-30",
+        "kind": "regular",
+        "audience": "all",
+        "source": "https://activity.ubot.com.tw/2027JiHoCard/domestic.htm",
+        "checkedAt": "2026-12-31",
+        "verifiedFields": "期間116/1/1–6/30／1%＋1%＋4%／每月500元／店家名單與付款方式",
+        "search": {
+          "status": "verified",
+          "reason": "2027上半年官方名單；UNIQLO／GU須指定門市。",
+          "merchants": [
+            "LOPIA",
+            "iColor",
+            "思夢樂",
+            "GLOBAL WORK",
+            "niko and …",
+            "LOWRYS FARM",
+            "LAKOLE",
+            "studio CLIP",
+            "repipi armario",
+            "HARE",
+            "Heather",
+            "PAGEBOY",
+            "RAGEBLUE",
+            "LEPSIM",
+            "JEANASIS",
+            "DAISO大創百貨",
+            "Standard Products",
+            "THREEPPY",
+            "日藥本舖",
+            "松本清",
+            "Tomod’s",
+            "UNIQLO",
+            "GU"
+          ],
+          "aliases": {
+            "LOPIA": [],
+            "iColor": [],
+            "思夢樂": [],
+            "GLOBAL WORK": [],
+            "niko and …": [],
+            "LOWRYS FARM": [],
+            "LAKOLE": [],
+            "studio CLIP": [],
+            "repipi armario": [],
+            "HARE": [],
+            "Heather": [],
+            "PAGEBOY": [],
+            "RAGEBLUE": [],
+            "LEPSIM": [],
+            "JEANASIS": [],
+            "DAISO大創百貨": [],
+            "Standard Products": [],
+            "THREEPPY": [],
+            "日藥本舖": [],
+            "松本清": [],
+            "Tomod’s": [],
+            "UNIQLO": [],
+            "GU": []
+          },
+          "source": "https://activity.ubot.com.tw/2027JiHoCard/domestic.htm",
+          "checkedAt": "2026-12-31",
+          "end": "2027-06-30",
+          "channels": [
+            "臺灣指定實體門市"
+          ],
+          "searchType": "cash",
+          "rules": [
+            {
+              "merchants": [
+                "LOPIA",
+                "iColor",
+                "思夢樂",
+                "GLOBAL WORK",
+                "niko and …",
+                "LOWRYS FARM",
+                "LAKOLE",
+                "studio CLIP",
+                "repipi armario",
+                "HARE",
+                "Heather",
+                "PAGEBOY",
+                "RAGEBLUE",
+                "LEPSIM",
+                "JEANASIS",
+                "DAISO大創百貨",
+                "Standard Products",
+                "THREEPPY",
+                "日藥本舖",
+                "松本清",
+                "Tomod’s"
+              ],
+              "channels": [
+                "臺灣指定實體門市"
+              ],
+              "qualifier": "限實體卡或感應，不含第三方支付及部分店中店；含自扣登錄1%"
+            },
+            {
+              "merchants": [
+                "UNIQLO",
+                "GU"
+              ],
+              "channels": [
+                "臺灣指定實體門市"
+              ],
+              "qualifier": "限官方列名門市；含自扣登錄1%"
+            }
+          ]
+        }
+      },
+      {
+        "rate": "+2",
+        "label": "國內當月累積滿2萬元加碼（2027/1–3月）",
+        "sub": "當月國內消費累積滿2萬元再加碼2%，依交易日計算，次月10日前請款。",
+        "condition": "每月15日10:00起登錄，每月限20,000名",
+        "cap": "每月600元",
+        "capPeriod": "month",
+        "scenarios": [],
+        "start": "2027-01-01",
+        "end": "2027-03-31",
+        "kind": "limited",
+        "audience": "all",
+        "source": "https://activity.ubot.com.tw/2027JiHoCard/domestic.htm",
+        "checkedAt": "2026-12-31",
+        "verifiedFields": "期間116/1/1–3/31／2%／每月600元／登錄時間與名額／請款期限",
+        "search": {
+          "status": "nonMerchant",
+          "reason": "依當月累積消費認定，無指定商家。",
+          "merchants": [],
+          "aliases": {},
+          "source": "https://activity.ubot.com.tw/2027JiHoCard/domestic.htm",
+          "checkedAt": "2026-12-31",
+          "end": "2027-03-31",
+          "channels": [
+            "direct"
+          ],
+          "searchType": "perk"
+        }
+      },
+      {
+        "rate": "折扣",
+        "label": "國內日系人氣餐廳平日現折最高10%（2027上半年）",
+        "sub": "週一至週五於指定35家日系餐廳（逾300間門市）現折，各店門檻不同，依官網清單。",
+        "cap": "各店折抵金額不同，待確認",
+        "scenarios": [],
+        "start": "2027-01-01",
+        "end": "2027-06-30",
+        "kind": "limited",
+        "audience": "all",
+        "source": "https://activity.ubot.com.tw/2027JiHoCard/domestic.htm",
+        "checkedAt": "2026-12-31",
+        "verifiedFields": "期間116/1/1–6/30／最高現折10%／35家品牌；各店門檻與折抵上限待確認",
+        "search": {
+          "status": "unresolved",
+          "reason": "官網列35家品牌，各店門檻與門市不同，尚未逐店整理，暫不推薦。",
+          "merchants": [],
+          "aliases": {},
+          "source": "https://activity.ubot.com.tw/2027JiHoCard/domestic.htm",
+          "checkedAt": "2026-12-31",
+          "end": "2027-06-30",
+          "channels": [
+            "direct"
+          ],
+          "searchType": "perk"
+        }
       }
     ],
     "end": "2027-06-30",
@@ -12321,17 +14813,33 @@ const cards = [
     "feeSource": "https://activity.ubot.com.tw/2026JiHoCard/japan.htm",
     "feeCheckedAt": "2026-10-01",
     "tips": [
-      "2027/1/1起是新一期活動，要另外登錄，登錄前的消費不補。",
-      "交通卡儲值1.5%官網只寫到2026/12/31，之後是否續辦待確認。"
-    ]
+      "2027/1/1起是新一期活動，要另外登錄，登錄前的消費不補。"
+    ],
+    "noRenewal": {
+      "checkedAt": "2026-12-31",
+      "items": [
+        {
+          "label": "日本三大交通卡儲值",
+          "source": "https://activity.ubot.com.tw/2027JiHoCard/japan.htm"
+        },
+        {
+          "label": "前月帳單滿3萬升級加碼",
+          "source": "https://activity.ubot.com.tw/2027JiHoCard/japan.htm"
+        },
+        {
+          "label": "指定國家實體超額加碼",
+          "source": "https://activity.ubot.com.tw/aws_act/2026/20260607overseas/index.htm"
+        }
+      ]
+    }
   },
   {
     "id": "green",
     "name": "聯邦 綠卡",
     "issuer": "聯邦銀行 · 現金回饋",
     "rail": "#3a9e57",
-    "url": "https://activity.ubot.com.tw/2026GreenCard/index.htm",
-    "valid": "2026/07/01–12/31；旅遊滿額禮至2027/03/31",
+    "url": "https://activity.ubot.com.tw/2027GreenCard/index.htm",
+    "valid": "2027/01/01–06/30；旅遊滿額禮至2027/03/31",
     "tags": [
       "綠色消費",
       "旅日",
@@ -13145,15 +15653,401 @@ const cards = [
             }
           ]
         }
+      },
+      {
+        "rate": "1",
+        "label": "一般消費（國內1%／國外2%，2027上半年）",
+        "sub": "國內1%、國外2% · 需成功申辦電子化帳單",
+        "cap": "無上限",
+        "capPeriod": "postingMonth",
+        "scenarioRates": {
+          "旅日": 2,
+          "旅韓": 2,
+          "旅歐美": 2
+        },
+        "scenarios": [
+          "旅日",
+          "旅韓",
+          "旅歐美"
+        ],
+        "start": "2027-01-01",
+        "end": "2027-06-30",
+        "kind": "regular",
+        "audience": "all",
+        "source": "https://activity.ubot.com.tw/2027GreenCard/index.htm",
+        "checkedAt": "2026-12-31",
+        "verifiedFields": "期間116/1/1–6/30／國內1%／國外2%／無上限／電子帳單",
+        "search": {
+          "status": "verified",
+          "reason": "2027上半年官網確認國內1%／國外2%無上限；原同層scenarioRates引用，不另存回饋率。",
+          "merchants": [
+            "國內一般消費",
+            "國外一般消費"
+          ],
+          "aliases": {
+            "國內一般消費": [],
+            "國外一般消費": []
+          },
+          "source": "https://activity.ubot.com.tw/2027GreenCard/index.htm",
+          "checkedAt": "2026-12-31",
+          "end": "2027-06-30",
+          "channels": [
+            "direct"
+          ],
+          "searchType": "cash",
+          "rules": [
+            {
+              "merchants": [
+                "國內一般消費",
+                "國外一般消費"
+              ],
+              "channels": [
+                "direct"
+              ],
+              "qualifier": "需成功申辦電子化帳單，非一般消費不適用"
+            }
+          ],
+          "queryScenarios": {
+            "國外一般消費": "旅日"
+          }
+        }
+      },
+      {
+        "rate": "6",
+        "hi": true,
+        "label": "指定綠色消費（1%＋加碼5%，2027上半年）",
+        "sub": "充電與電池資費、共享交通、有機與永續選物、指定公益捐款；需電子帳單。購車不適用。",
+        "cap": "加碼5%每月合計上限300元（可刷6,000），達上限後以1%計",
+        "capSpend": 6000,
+        "capPeriod": "postingMonth",
+        "scenarios": [
+          "綠色消費"
+        ],
+        "start": "2027-01-01",
+        "end": "2027-06-30",
+        "kind": "regular",
+        "audience": "all",
+        "source": "https://activity.ubot.com.tw/2027GreenCard/index.htm",
+        "checkedAt": "2026-12-31",
+        "verifiedFields": "期間116/1/1–6/30／1%＋5%／加碼每月300元／達上限後1%／電子帳單",
+        "search": {
+          "status": "verified",
+          "reason": "2027上半年官網名單；蔬食餐廳已不在新名單。",
+          "merchants": [
+            "聖德科斯",
+            "里仁",
+            "棉花田",
+            "台灣主婦聯盟",
+            "安永鮮物",
+            "Green & Safe",
+            "野菜村有機生活館",
+            "直接跟農夫買",
+            "甘樂文創",
+            "鮮乳坊",
+            "茶籽堂",
+            "AESOP",
+            "10/10 HOPE",
+            "綠藤生機",
+            "O’right歐萊德",
+            "全國特急電",
+            "EVALUE",
+            "EVOASIS",
+            "Tesla充電",
+            "Gogoro電池資費",
+            "eMoving電池資費",
+            "iRent",
+            "GoShare",
+            "WeMo Scooter",
+            "臺灣野灣野生動物保育協會",
+            "黑潮海洋文教基金會",
+            "台灣重新思考環境教育協會",
+            "中華民國荒野保護協會",
+            "台灣千里步道協會",
+            "看見齊柏林基金會",
+            "主婦聯盟環境保護基金會"
+          ],
+          "aliases": {
+            "聖德科斯": [],
+            "里仁": [],
+            "棉花田": [],
+            "台灣主婦聯盟": [],
+            "安永鮮物": [],
+            "Green & Safe": [],
+            "野菜村有機生活館": [],
+            "直接跟農夫買": [],
+            "甘樂文創": [],
+            "鮮乳坊": [],
+            "茶籽堂": [],
+            "AESOP": [],
+            "10/10 HOPE": [],
+            "綠藤生機": [],
+            "O’right歐萊德": [],
+            "全國特急電": [],
+            "EVALUE": [],
+            "EVOASIS": [],
+            "Tesla充電": [],
+            "Gogoro電池資費": [],
+            "eMoving電池資費": [],
+            "iRent": [],
+            "GoShare": [],
+            "WeMo Scooter": [],
+            "臺灣野灣野生動物保育協會": [],
+            "黑潮海洋文教基金會": [],
+            "台灣重新思考環境教育協會": [],
+            "中華民國荒野保護協會": [],
+            "台灣千里步道協會": [],
+            "看見齊柏林基金會": [],
+            "主婦聯盟環境保護基金會": []
+          },
+          "source": "https://activity.ubot.com.tw/2027GreenCard/index.htm",
+          "checkedAt": "2026-12-31",
+          "end": "2027-06-30",
+          "channels": [
+            "指定獨立店／官網",
+            "臺灣官網",
+            "永康信義體驗店／官網",
+            "官方充電／電池資費",
+            "direct",
+            "官方捐款"
+          ],
+          "searchType": "cash",
+          "rules": [
+            {
+              "merchants": [
+                "聖德科斯",
+                "里仁",
+                "棉花田",
+                "台灣主婦聯盟",
+                "安永鮮物",
+                "Green & Safe",
+                "野菜村有機生活館",
+                "直接跟農夫買",
+                "甘樂文創",
+                "鮮乳坊",
+                "茶籽堂",
+                "AESOP",
+                "10/10 HOPE"
+              ],
+              "channels": [
+                "指定獨立店／官網"
+              ],
+              "qualifier": "需電子帳單；排除百貨店中店，帳單須為指定商家"
+            },
+            {
+              "merchants": [
+                "綠藤生機"
+              ],
+              "channels": [
+                "臺灣官網"
+              ],
+              "qualifier": "限官網直接刷卡"
+            },
+            {
+              "merchants": [
+                "O’right歐萊德"
+              ],
+              "channels": [
+                "永康信義體驗店／官網"
+              ],
+              "qualifier": "不含其他店家"
+            },
+            {
+              "merchants": [
+                "全國特急電",
+                "EVALUE",
+                "EVOASIS",
+                "Tesla充電",
+                "Gogoro電池資費",
+                "eMoving電池資費"
+              ],
+              "channels": [
+                "官方充電／電池資費"
+              ],
+              "qualifier": "限官方App／網站資費，不含購車"
+            },
+            {
+              "merchants": [
+                "iRent",
+                "GoShare",
+                "WeMo Scooter"
+              ],
+              "channels": [
+                "direct"
+              ],
+              "qualifier": "限共享交通費用"
+            },
+            {
+              "merchants": [
+                "臺灣野灣野生動物保育協會",
+                "黑潮海洋文教基金會",
+                "台灣重新思考環境教育協會",
+                "中華民國荒野保護協會",
+                "台灣千里步道協會",
+                "看見齊柏林基金會",
+                "主婦聯盟環境保護基金會"
+              ],
+              "channels": [
+                "官方捐款"
+              ],
+              "qualifier": "須指定機構直接請款"
+            }
+          ]
+        }
+      },
+      {
+        "rate": "1",
+        "label": "生活代扣繳（電信／水電瓦斯／路邊停車，2027上半年）",
+        "sub": "須設定指定事業自動代扣並申辦電子帳單。",
+        "cap": "上限100元/月 · 可刷10,000",
+        "capSpend": 10000,
+        "capPeriod": "postingMonth",
+        "scenarios": [],
+        "start": "2027-01-01",
+        "end": "2027-06-30",
+        "kind": "regular",
+        "audience": "all",
+        "source": "https://activity.ubot.com.tw/2027GreenCard/index.htm",
+        "checkedAt": "2026-12-31",
+        "verifiedFields": "期間116/1/1–6/30／1%／每月100元／代扣項目",
+        "search": {
+          "status": "verified",
+          "reason": "官網列舉代扣事業與城市清單，服務名稱查詢不適用商品購買。",
+          "merchants": [
+            "台電",
+            "台北自來水",
+            "台灣自來水",
+            "大台北瓦斯",
+            "欣泰油氣",
+            "欣欣天然",
+            "新海瓦斯",
+            "欣湖天然氣",
+            "欣中天然氣",
+            "欣桃天然氣",
+            "陽明山瓦斯",
+            "欣南天然氣",
+            "欣雄天然氣",
+            "欣高石油氣",
+            "中華電信",
+            "台灣大哥大",
+            "遠傳電信",
+            "指定城市路邊停車"
+          ],
+          "aliases": {
+            "台電": [],
+            "台北自來水": [],
+            "台灣自來水": [],
+            "大台北瓦斯": [],
+            "欣泰油氣": [],
+            "欣欣天然": [],
+            "新海瓦斯": [],
+            "欣湖天然氣": [],
+            "欣中天然氣": [],
+            "欣桃天然氣": [],
+            "陽明山瓦斯": [],
+            "欣南天然氣": [],
+            "欣雄天然氣": [],
+            "欣高石油氣": [],
+            "中華電信": [],
+            "台灣大哥大": [],
+            "遠傳電信": [],
+            "指定城市路邊停車": []
+          },
+          "source": "https://activity.ubot.com.tw/2027GreenCard/index.htm",
+          "checkedAt": "2026-12-31",
+          "end": "2027-06-30",
+          "channels": [
+            "銀行自動代扣"
+          ],
+          "searchType": "cash",
+          "rules": [
+            {
+              "merchants": [
+                "台電",
+                "台北自來水",
+                "台灣自來水",
+                "大台北瓦斯",
+                "欣泰油氣",
+                "欣欣天然",
+                "新海瓦斯",
+                "欣湖天然氣",
+                "欣中天然氣",
+                "欣桃天然氣",
+                "陽明山瓦斯",
+                "欣南天然氣",
+                "欣雄天然氣",
+                "欣高石油氣",
+                "中華電信",
+                "台灣大哥大",
+                "遠傳電信",
+                "指定城市路邊停車"
+              ],
+              "channels": [
+                "銀行自動代扣"
+              ],
+              "qualifier": "需電子帳單；非自行到繳費平台付款；路邊停車限台北、新北、桃園、新竹縣市、台中、台南、高雄"
+            }
+          ]
+        }
+      },
+      {
+        "rate": "權益",
+        "label": "一卡通大眾運輸綠點3倍送（2027上半年）",
+        "sub": "以綠卡的一卡通票證搭全台大眾運輸，每趟送0.3點綠點，1點可折抵1元。",
+        "cap": "上限待確認",
+        "scenarios": [],
+        "start": "2027-01-01",
+        "end": "2027-06-30",
+        "kind": "regular",
+        "audience": "all",
+        "source": "https://activity.ubot.com.tw/2027GreenCard/index.htm",
+        "checkedAt": "2026-12-31",
+        "verifiedFields": "期間116/1/1–6/30／每趟0.3點／1點1元；上限待確認",
+        "search": {
+          "status": "verified",
+          "reason": "每趟點數權益獨立顯示，不換算百分比。",
+          "merchants": [
+            "一卡通大眾運輸"
+          ],
+          "aliases": {
+            "一卡通大眾運輸": []
+          },
+          "source": "https://activity.ubot.com.tw/2027GreenCard/index.htm",
+          "checkedAt": "2026-12-31",
+          "end": "2027-06-30",
+          "channels": [
+            "實體一卡通票證"
+          ],
+          "searchType": "perk",
+          "rules": [
+            {
+              "merchants": [
+                "一卡通大眾運輸"
+              ],
+              "channels": [
+                "實體一卡通票證"
+              ],
+              "qualifier": "限綠卡一卡通票證功能搭乘大眾運輸；不是直接信用卡購票"
+            }
+          ]
+        }
       }
     ],
-    "end": "2026-12-31",
+    "end": "2027-06-30",
     "fee": "正附各1,000元；首年免。每張卡年費到期日往前一年，依同身分證消費滿6萬元或6次免，或有效電子化帳單期間免",
     "feeSource": "https://card.ubot.com.tw/eCard/fee/64A/index.html",
     "feeCheckedAt": "2026-10-01",
     "tips": [
       "代扣繳回饋按入帳月計算。"
-    ]
+    ],
+    "noRenewal": {
+      "checkedAt": "2026-12-31",
+      "items": [
+        {
+          "label": "iPASS MONEY餘額繳聯邦卡費",
+          "source": "https://activity.ubot.com.tw/aws_act/2026/2026ipassmoneybill/index.htm"
+        }
+      ]
+    }
   },
   {
     "id": "costco",
@@ -13651,6 +16545,90 @@ const cards = [
           ],
           "searchType": "cash"
         }
+      },
+      {
+        "rate": "8",
+        "label": "世界卡高鐵／臺鐵最高回饋（2027上半年）",
+        "sub": "前月店外一般消費達門檻（6,000或12,000元）＋富邦帳戶自扣＋當月登錄，最高8%（含原權益1%）。哪個門檻對應8%，請以優惠頁為準。",
+        "condition": "每月登錄",
+        "cap": "加碼每戶每月550元",
+        "capPeriod": "month",
+        "scenarios": [],
+        "start": "2027-01-01",
+        "end": "2027-06-30",
+        "kind": "limited",
+        "audience": "all",
+        "source": "https://cardpromote.taipeifubon.com.tw/promotion/Detail?sn=C000106",
+        "checkedAt": "2026-12-31",
+        "verifiedFields": "期間2027/1/1–6/30／最高8%／加碼上限550元／每月登錄；兩段門檻與8%的對應待確認",
+        "search": {
+          "status": "verified",
+          "reason": "限世界卡且達前月店外門檻、自扣、當月登錄；兩段門檻與8%的對應官網表格待確認。",
+          "merchants": [
+            "台灣高鐵",
+            "台鐵"
+          ],
+          "aliases": {
+            "台灣高鐵": [
+              "高鐵",
+              "臺灣高鐵",
+              "THSR"
+            ],
+            "台鐵": [
+              "臺鐵",
+              "台灣鐵路"
+            ]
+          },
+          "source": "https://cardpromote.taipeifubon.com.tw/promotion/Detail?sn=C000106",
+          "checkedAt": "2026-12-31",
+          "end": "2027-06-30",
+          "channels": [
+            "direct"
+          ],
+          "searchType": "cash"
+        }
+      },
+      {
+        "rate": "6",
+        "label": "鈦商／鈦金卡高鐵／臺鐵最高回饋（2027上半年）",
+        "sub": "前月店外一般消費12,000元＋富邦帳戶自扣＋當月登錄才6%（含原權益1%）；6,000元門檻為4%。未設自扣依門檻為2%／3%。",
+        "condition": "每月登錄",
+        "cap": "加碼每戶每月450元",
+        "capPeriod": "month",
+        "scenarios": [],
+        "start": "2027-01-01",
+        "end": "2027-06-30",
+        "kind": "limited",
+        "audience": "all",
+        "source": "https://cardpromote.taipeifubon.com.tw/promotion/Detail?sn=C000106",
+        "checkedAt": "2026-12-31",
+        "verifiedFields": "期間2027/1/1–6/30／各門檻回饋率／加碼上限450元／每月登錄",
+        "search": {
+          "status": "verified",
+          "reason": "限鈦商/鈦金且前月店外12000、自扣、當月登錄；官網/APP/臨櫃/售票機，排除高鐵回數/定期APP續購、升等、列車補票、悠遊自動加值；不可與世界卡層混用。",
+          "merchants": [
+            "台灣高鐵",
+            "台鐵"
+          ],
+          "aliases": {
+            "台灣高鐵": [
+              "高鐵",
+              "臺灣高鐵",
+              "THSR"
+            ],
+            "台鐵": [
+              "臺鐵",
+              "台灣鐵路"
+            ]
+          },
+          "source": "https://cardpromote.taipeifubon.com.tw/promotion/Detail?sn=C000106",
+          "checkedAt": "2026-12-31",
+          "end": "2027-06-30",
+          "channels": [
+            "direct"
+          ],
+          "searchType": "cash"
+        }
       }
     ],
     "end": "2027-12-31",
@@ -13658,9 +16636,33 @@ const cards = [
     "feeSource": "https://www.fubon.com/banking/Personal/credit_card/all_card/Costco/costco.htm",
     "feeCheckedAt": "2026-09-08",
     "tips": [
-      "年費不含好市多會員費；好多金有年度到期機制。",
-      "精選旅遊加碼限5萬名（10/1起），登錄代碼1002。"
-    ]
+      "年費不含好市多會員費；好多金有年度到期機制。"
+    ],
+    "noRenewal": {
+      "checkedAt": "2026-12-31",
+      "items": [
+        {
+          "label": "精選海外實體商店",
+          "source": "https://www.fubon.com/banking/Personal/credit_card/all_card/Costco/costco.htm"
+        },
+        {
+          "label": "精選航空／旅行社／訂房／免稅店",
+          "source": "https://www.fubon.com/banking/Personal/credit_card/all_card/Costco/costco.htm"
+        },
+        {
+          "label": "Uber Eats好市多專區",
+          "source": "https://www.fubon.com/banking/Personal/credit_card/all_card/Costco/costco.htm"
+        },
+        {
+          "label": "Mastercard Travel Rewards",
+          "source": "https://www.fubon.com/banking/Personal/credit_card/all_card/Costco/costco.htm"
+        },
+        {
+          "label": "網路投保",
+          "source": "https://www.fubon.com/banking/event/credit_card/costcoweb/travel/evt5-23.html"
+        }
+      ]
+    }
   },
   {
     "id": "fubon-j",
@@ -14044,7 +17046,20 @@ const cards = [
     "tips": [
       "J Points另須綁定LINE Pay。",
       "不同活動要各自登錄。"
-    ]
+    ],
+    "noRenewal": {
+      "checkedAt": "2026-12-31",
+      "items": [
+        {
+          "label": "整張卡的主要回饋",
+          "source": "https://www.fubon.com/banking/Personal/credit_card/all_card/omiyage/omiyage.htm"
+        },
+        {
+          "label": "一卡通大眾運輸",
+          "source": "https://cardpromote.taipeifubon.com.tw/promotion/Detail?sn=C000146"
+        }
+      ]
+    }
   },
   {
     "id": "ubear",
@@ -14824,7 +17839,16 @@ const cards = [
     "feeCheckedAt": "2026-09-08",
     "tips": [
       "網購加碼與訂閱回饋的上限分開計算，都以帳單週期計。"
-    ]
+    ],
+    "noRenewal": {
+      "checkedAt": "2026-12-31",
+      "items": [
+        {
+          "label": "旅遊滿額禮",
+          "source": "https://event.esunbank.com.tw/credit/travel-campaign/index.html"
+        }
+      ]
+    }
   },
   {
     "id": "pi",
@@ -15270,7 +18294,20 @@ const cards = [
     "feeCheckedAt": "2026-09-08",
     "tips": [
       "一般消費加碼每月擇優一次，不含保費；上一期登錄過的不用重登，新登錄從當月生效、不回溯。"
-    ]
+    ],
+    "noRenewal": {
+      "checkedAt": "2026-12-31",
+      "items": [
+        {
+          "label": "旅遊滿額禮",
+          "source": "https://event.esunbank.com.tw/credit/travel-campaign/index.html"
+        },
+        {
+          "label": "大丸福岡天神店",
+          "source": "https://event.esunbank.com.tw/credit/1120424daimaru/index.html"
+        }
+      ]
+    }
   },
   {
     "id": "kumamon",
@@ -15278,9 +18315,10 @@ const cards = [
     "issuer": "玉山銀行 · 現金回饋",
     "rail": "#e2231a",
     "url": "https://event.esunbank.com.tw/credit/kumamon-card/index.html",
-    "valid": "日本一般消費至2027/06/30；指定商店至2027/03/31",
+    "valid": "日本一般消費至2027/06/30；指定商店與韓國活動至2027/03/31",
     "tags": [
-      "旅日"
+      "旅日",
+      "旅韓"
     ],
     "pts": "現金回饋 · 每期直接折抵帳單 · 需電子帳單＋玉山帳戶自扣",
     "tiers": [
@@ -16504,6 +19542,212 @@ const cards = [
             }
           ]
         }
+      },
+      {
+        "rate": "2.5",
+        "label": "韓國實體消費（2027/1–3月）",
+        "sub": "韓國實體商店以韓元結帳，活動期間累積滿新臺幣6,666元才有；結帳時不要選臺幣。",
+        "condition": "需登錄一次＋累積滿6,666元",
+        "cap": "無上限",
+        "scenarios": [
+          "旅韓"
+        ],
+        "start": "2027-01-01",
+        "end": "2027-03-31",
+        "kind": "limited",
+        "audience": "all",
+        "source": "https://www.esunbank.com/zh-tw/personal/credit-card/intro/bank-card/kumamon_card",
+        "checkedAt": "2026-12-31",
+        "verifiedFields": "期間2027/1/1–3/31／2.5%無上限／累積6,666元／登錄／限韓元",
+        "search": {
+          "status": "verified",
+          "reason": "官方明列韓國實體以韓元結算的消費；須登錄並累積達標。",
+          "merchants": [
+            "韓國實體一般消費"
+          ],
+          "aliases": {
+            "韓國實體一般消費": []
+          },
+          "source": "https://www.esunbank.com/zh-tw/personal/credit-card/intro/bank-card/kumamon_card",
+          "checkedAt": "2026-12-31",
+          "end": "2027-03-31",
+          "channels": [
+            "physical"
+          ],
+          "searchType": "cash",
+          "rules": [
+            {
+              "merchants": [
+                "韓國實體一般消費"
+              ],
+              "channels": [
+                "physical"
+              ],
+              "qualifier": "須登錄並累積滿新臺幣6,666元；限韓元結帳"
+            }
+          ]
+        }
+      },
+      {
+        "rate": "8.5",
+        "hi": true,
+        "label": "韓國指定商店加碼（2027/1–3月，+6%）",
+        "sub": "韓國實體2.5%＋指定商店6%：T-money、Olive Young、現代百貨、樂天百貨、樂天超市、新世界免稅店。",
+        "condition": "2.5%與6%須分別登錄；2.5%另須累積滿6,666元",
+        "cap": "+6%加碼每歸戶每期400元，與日本、韓國、台灣指定商店共用 · 可刷6,666",
+        "capSpend": 6666,
+        "capPeriod": "statement",
+        "scenarios": [
+          "旅韓"
+        ],
+        "start": "2027-01-01",
+        "end": "2027-03-31",
+        "kind": "limited",
+        "audience": "all",
+        "narrow": "限韓國指定商店",
+        "source": "https://www.esunbank.com/zh-tw/personal/credit-card/intro/bank-card/kumamon_card",
+        "checkedAt": "2026-12-31",
+        "verifiedFields": "期間2027/1/1–3/31／2.5%＋6%／每期400元共用／指定商店名單／分別登錄",
+        "search": {
+          "status": "verified",
+          "reason": "官網列出的韓國指定商店；須分別登錄。",
+          "merchants": [
+            "T-money",
+            "Olive Young",
+            "現代百貨",
+            "樂天百貨",
+            "樂天超市",
+            "新世界免稅店"
+          ],
+          "aliases": {
+            "T-money": [],
+            "Olive Young": [
+              "OLIVE YOUNG"
+            ],
+            "現代百貨": [],
+            "樂天百貨": [],
+            "樂天超市": [],
+            "新世界免稅店": []
+          },
+          "source": "https://www.esunbank.com/zh-tw/personal/credit-card/intro/bank-card/kumamon_card",
+          "checkedAt": "2026-12-31",
+          "end": "2027-03-31",
+          "channels": [
+            "韓國韓元直接付款"
+          ],
+          "searchType": "cash",
+          "rules": [
+            {
+              "merchants": [
+                "T-money",
+                "Olive Young",
+                "現代百貨",
+                "樂天百貨",
+                "樂天超市",
+                "新世界免稅店"
+              ],
+              "channels": [
+                "韓國韓元直接付款"
+              ],
+              "qualifier": "兩項活動須分別登錄；限韓國以韓元結帳"
+            }
+          ]
+        }
+      },
+      {
+        "rate": "6.5",
+        "label": "台灣街口支付（2027/1–3月）",
+        "sub": "街口支付綁熊本熊卡：基本0.5%＋加碼6%。便利商店、繳稅繳費等非一般消費不計。",
+        "condition": "需登錄",
+        "cap": "+6%加碼每歸戶每期400元，與日本、韓國、台灣指定商店共用 · 可刷6,666",
+        "capSpend": 6666,
+        "capPeriod": "statement",
+        "scenarios": [],
+        "start": "2027-01-01",
+        "end": "2027-03-31",
+        "kind": "limited",
+        "audience": "all",
+        "narrow": "限街口支付",
+        "source": "https://www.esunbank.com/zh-tw/personal/credit-card/intro/bank-card/kumamon_card",
+        "checkedAt": "2026-12-31",
+        "verifiedFields": "期間2027/1/1–3/31／0.5%＋6%／每期400元共用／排除項目",
+        "search": {
+          "status": "verified",
+          "reason": "官網明列街口支付綁卡；只提供支付服務查詢。",
+          "merchants": [
+            "街口支付"
+          ],
+          "aliases": {
+            "街口支付": [
+              "街口",
+              "JKOPAY"
+            ]
+          },
+          "source": "https://www.esunbank.com/zh-tw/personal/credit-card/intro/bank-card/kumamon_card",
+          "checkedAt": "2026-12-31",
+          "end": "2027-03-31",
+          "channels": [
+            "街口支付"
+          ],
+          "searchType": "cash",
+          "rules": [
+            {
+              "merchants": [
+                "街口支付"
+              ],
+              "channels": [
+                "街口支付"
+              ],
+              "qualifier": "須登錄；不含便利商店、繳稅繳費"
+            }
+          ]
+        }
+      },
+      {
+        "rate": "6",
+        "label": "NOL World購票（2027/1–3月）",
+        "sub": "只有加碼6%，沒有一般消費回饋。",
+        "condition": "需登錄",
+        "cap": "+6%加碼每歸戶每期400元，與日本、韓國、台灣指定商店共用 · 可刷6,666",
+        "capSpend": 6666,
+        "capPeriod": "statement",
+        "scenarios": [],
+        "start": "2027-01-01",
+        "end": "2027-03-31",
+        "kind": "limited",
+        "audience": "all",
+        "narrow": "限 NOL World",
+        "source": "https://www.esunbank.com/zh-tw/personal/credit-card/intro/bank-card/kumamon_card",
+        "checkedAt": "2026-12-31",
+        "verifiedFields": "期間2027/1/1–3/31／6%／每期400元共用",
+        "search": {
+          "status": "verified",
+          "reason": "官網明列NOL World購票6%。",
+          "merchants": [
+            "NOL World"
+          ],
+          "aliases": {
+            "NOL World": []
+          },
+          "source": "https://www.esunbank.com/zh-tw/personal/credit-card/intro/bank-card/kumamon_card",
+          "checkedAt": "2026-12-31",
+          "end": "2027-03-31",
+          "channels": [
+            "online"
+          ],
+          "searchType": "cash",
+          "rules": [
+            {
+              "merchants": [
+                "NOL World"
+              ],
+              "channels": [
+                "online"
+              ],
+              "qualifier": "須登錄；限NOL World購票"
+            }
+          ]
+        }
       }
     ],
     "end": "2027-06-30",
@@ -16511,10 +19755,43 @@ const cards = [
     "feeSource": "https://www.esunbank.com/zh-tw/personal/credit-card/intro/bank-card/kumamon_card",
     "feeCheckedAt": "2026-09-08",
     "tips": [
-      "指定商店加碼依帳單期、PayPay回饋依季計算，兩者不共用也不疊加。",
+      "指定商店加碼依帳單期計算，日本、韓國、台灣共用同一個上限。",
       "指定商店須能從請款名稱辨識，訂房須由日本商店請款。",
-      "日本PayPay 3.5%只到2026/12/31；新制條款前後不一，用前先向玉山確認。"
-    ]
+      "日本PayPay：官網一處列指定商店6%，另一處寫PayPay不享6%，用前先向玉山確認。"
+    ],
+    "noRenewal": {
+      "checkedAt": "2026-12-31",
+      "items": [
+        {
+          "label": "日本PayPay回饋",
+          "source": "https://www.esunbank.com/zh-tw/personal/credit-card/intro/bank-card/kumamon_card"
+        },
+        {
+          "label": "國內滿額禮",
+          "source": "https://www.esunbank.com/zh-tw/personal/credit-card/intro/bank-card/kumamon_card"
+        },
+        {
+          "label": "台灣中油直營站",
+          "source": "https://www.esunbank.com/zh-tw/personal/credit-card/intro/bank-card/kumamon_card"
+        },
+        {
+          "label": "日本三越伊勢丹滿額回饋",
+          "source": "https://www.esunbank.com/zh-tw/personal/credit-card/intro/bank-card/kumamon_card"
+        },
+        {
+          "label": "新申辦自扣加碼",
+          "source": "https://www.esunbank.com/zh-tw/personal/credit-card/intro/bank-card/kumamon_card"
+        },
+        {
+          "label": "旅遊滿額禮",
+          "source": "https://event.esunbank.com.tw/credit/travel-campaign/index.html"
+        },
+        {
+          "label": "大丸福岡天神店",
+          "source": "https://event.esunbank.com.tw/credit/1120424daimaru/index.html"
+        }
+      ]
+    }
   },
   {
     "id": "hsbc-travel",
@@ -16522,7 +19799,7 @@ const cards = [
     "issuer": "匯豐銀行 · 旅遊積分",
     "rail": "#db0011",
     "url": "https://www.hsbc.com.tw/content/hsbc/tw/zh_tw/credit-cards/products/travel/visa-infinite/",
-    "valid": "累哩Q4：2026/10/01–12/31；旅遊權益至2027/06/30",
+    "valid": "累哩：2027/01/01–03/31；旅遊權益至2027/06/30",
     "tags": [
       "哩程"
     ],
@@ -16662,15 +19939,88 @@ const cards = [
           ],
           "searchType": "perk"
         }
+      },
+      {
+        "rate": "18元/哩",
+        "label": "國內一般消費（2027/1–3月）",
+        "sub": "NT$18 = 1 旅遊積分（1:1 兌哩）",
+        "cap": "無上限",
+        "scenarios": [
+          "哩程"
+        ],
+        "start": "2027-01-01",
+        "end": "2027-03-31",
+        "kind": "regular",
+        "audience": "all",
+        "source": "https://shop.hsbc.com.tw/installments/creditcard/rewards/info.html",
+        "checkedAt": "2026-12-31",
+        "verifiedFields": "期間2027/1/1–3/31／國內18元1積分／辦法不變",
+        "search": {
+          "status": "verified",
+          "reason": "2027Q1旅遊積分條款；僅國內一般消費類別，排除銀行列示非一般消費，不泛化商家。",
+          "merchants": [
+            "國內一般消費"
+          ],
+          "aliases": {
+            "國內一般消費": []
+          },
+          "source": "https://shop.hsbc.com.tw/installments/creditcard/rewards/info.html",
+          "checkedAt": "2026-12-31",
+          "end": "2027-03-31",
+          "channels": [
+            "direct"
+          ],
+          "searchType": "mile"
+        }
+      },
+      {
+        "rate": "10元/哩",
+        "hi": true,
+        "label": "國外一般消費（2027/1–3月）",
+        "sub": "海外一般消費含網購，每10元1旅遊積分；須於臺灣以外交易且帳單收取國外交易手續費。",
+        "cap": "無上限",
+        "scenarios": [
+          "哩程"
+        ],
+        "start": "2027-01-01",
+        "end": "2027-03-31",
+        "kind": "regular",
+        "audience": "all",
+        "source": "https://shop.hsbc.com.tw/installments/creditcard/rewards/info.html",
+        "checkedAt": "2026-12-31",
+        "verifiedFields": "期間2027/1/1–3/31／海外10元1積分／辦法不變",
+        "search": {
+          "status": "verified",
+          "reason": "2027Q1旅遊積分條款；須臺灣以外交易且帳單收取國外交易手續費，僅類別查詢，不推定海外網站必然適用。",
+          "merchants": [
+            "國外一般消費"
+          ],
+          "aliases": {
+            "國外一般消費": []
+          },
+          "source": "https://shop.hsbc.com.tw/installments/creditcard/rewards/info.html",
+          "checkedAt": "2026-12-31",
+          "end": "2027-03-31",
+          "channels": [
+            "direct"
+          ],
+          "searchType": "mile"
+        }
       }
     ],
     "end": null,
     "fee": "正卡8,000元（無年費優惠辦法）",
     "feeCheckedAt": "2026-09-08",
     "feeSource": "https://www.hsbc.com.tw/content/dam/hsbc/tw/docs/credit-cards/product-tour.pdf",
-    "tips": [
-      "首刷禮（2026/10/1–12/31）：核卡30天內消費1萬元並登入Card+，60天內繳全額年費並設定電子或行動帳單，送8,000積分；新舊戶資格待確認。"
-    ]
+    "noRenewal": {
+      "checkedAt": "2026-12-31",
+      "items": [
+        {
+          "label": "首刷禮",
+          "source": "https://www.hsbc.com.tw/content/hsbc/tw/zh_tw/credit-cards/products/travel/visa-infinite/"
+        }
+      ]
+    }
   },
   {
     "id": "ctbc-ci",
@@ -16678,7 +20028,7 @@ const cards = [
     "issuer": "中國信託 · 華航哩程",
     "rail": "#b89a5e",
     "url": "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/CTBCCI/index.html",
-    "valid": "累哩2026/07/01–12/31；旅遊權益依各細則",
+    "valid": "累哩2027/01/01–08/31；旅遊權益依各細則",
     "tags": [
       "哩程"
     ],
@@ -16878,6 +20228,169 @@ const cards = [
           ],
           "searchType": "perk"
         }
+      },
+      {
+        "rate": "18元/哩",
+        "label": "國內外一般消費（基本，2027/1–8月）",
+        "sub": "NT$18 = 1 華航哩",
+        "cap": "官網未載基本哩上限（僅載加碼哩每月上限）",
+        "scenarios": [
+          "哩程"
+        ],
+        "start": "2027-01-01",
+        "end": "2027-08-31",
+        "kind": "regular",
+        "audience": "all",
+        "source": "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/CTBCCI/index.html",
+        "checkedAt": "2026-12-31",
+        "verifiedFields": "期間2027/1/1–8/31／18元1哩；基本哩上限官網未載",
+        "search": {
+          "status": "verified",
+          "reason": "官方卡等表核對鼎尊基本哩；僅國內外一般消費類別，不推定任意商家符合排除規則。",
+          "merchants": [
+            "國內一般消費",
+            "國外一般消費"
+          ],
+          "aliases": {
+            "國內一般消費": [],
+            "國外一般消費": []
+          },
+          "source": "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/CTBCCI/index.html",
+          "checkedAt": "2026-12-31",
+          "end": "2027-08-31",
+          "channels": [
+            "direct"
+          ],
+          "searchType": "mile"
+        }
+      },
+      {
+        "rate": "9元/哩",
+        "hi": true,
+        "label": "國外實體／華航官網機票／eMall／旅遊訂房（x2，2027/1–8月）",
+        "sub": "國外實體、華航／華信官網、eMall、Sky Boutique；六大訂房平台限國外訂房且收海外手續費。倍數含基本。",
+        "cap": "2倍／生日3倍共用加碼額度：正卡8萬、附卡2萬哩／月（官網僅寫「每月」，未註明日曆月或帳單月）",
+        "scenarios": [
+          "哩程"
+        ],
+        "start": "2027-01-01",
+        "end": "2027-08-31",
+        "kind": "regular",
+        "audience": "all",
+        "source": "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/CTBCCI/index.html",
+        "checkedAt": "2026-12-31",
+        "verifiedFields": "期間2027/1/1–8/31／加碼哩2倍／通路／每月加碼哩上限",
+        "search": {
+          "status": "verified",
+          "reason": "指定航空及六家住宿平台已核，按請款交易條件分組。",
+          "merchants": [
+            "中華航空官網購票",
+            "華信航空官網購票",
+            "華航eMall",
+            "華航Sky Boutique",
+            "華航機上免稅品",
+            "Agoda",
+            "Hotels.com",
+            "Expedia",
+            "Trip.com",
+            "Booking.com",
+            "Airbnb",
+            "國外實體一般消費"
+          ],
+          "aliases": {
+            "中華航空官網購票": [],
+            "華信航空官網購票": [],
+            "華航eMall": [],
+            "華航Sky Boutique": [],
+            "華航機上免稅品": [],
+            "Agoda": [],
+            "Hotels.com": [],
+            "Expedia": [],
+            "Trip.com": [],
+            "Booking.com": [],
+            "Airbnb": [],
+            "國外實體一般消費": []
+          },
+          "source": "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/CTBCCI/index.html",
+          "checkedAt": "2026-12-31",
+          "end": "2027-08-31",
+          "channels": [
+            "direct",
+            "海外住宿（國外請款）",
+            "physical"
+          ],
+          "searchType": "mile",
+          "rules": [
+            {
+              "merchants": [
+                "中華航空官網購票",
+                "華信航空官網購票",
+                "華航eMall",
+                "華航Sky Boutique",
+                "華航機上免稅品"
+              ],
+              "channels": [
+                "direct"
+              ],
+              "qualifier": "限官網購票或指定免稅／eMall，不含第三方支付"
+            },
+            {
+              "merchants": [
+                "Agoda",
+                "Hotels.com",
+                "Expedia",
+                "Trip.com",
+                "Booking.com",
+                "Airbnb"
+              ],
+              "channels": [
+                "海外住宿（國外請款）"
+              ],
+              "qualifier": "限國外住宿，且帳單有國外交易手續費"
+            },
+            {
+              "merchants": [
+                "國外實體一般消費"
+              ],
+              "channels": [
+                "physical"
+              ],
+              "qualifier": "限海外實體面對面一般消費；不含網路、條碼及第三方支付，仍須符合原方案／卡等及上限"
+            }
+          ]
+        }
+      },
+      {
+        "rate": "6元/哩",
+        "hi": true,
+        "label": "生日當月 海外實體（x3，2027/1–8月）",
+        "sub": "生日月國外面對面消費；網路／條碼／第三方不算。",
+        "cap": "2倍／生日3倍共用加碼額度：正卡8萬、附卡2萬哩／月（官網僅寫「每月」，未註明日曆月或帳單月）",
+        "scenarios": [],
+        "start": "2027-01-01",
+        "end": "2027-08-31",
+        "kind": "limited",
+        "audience": "all",
+        "source": "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/CTBCCI/index.html",
+        "checkedAt": "2026-12-31",
+        "verifiedFields": "期間2027/1/1–8/31／生日加碼哩3倍／每月加碼哩上限",
+        "search": {
+          "status": "verified",
+          "reason": "僅生日月海外實體一般消費類別；面對面且國別碼非臺灣，排除網路／條碼／第三方支付。原tier生日條件及共用額度仍須顯示。",
+          "merchants": [
+            "生日當月國外實體一般消費"
+          ],
+          "aliases": {
+            "生日當月國外實體一般消費": []
+          },
+          "source": "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/CTBCCI/index.html",
+          "checkedAt": "2026-12-31",
+          "end": "2027-08-31",
+          "channels": [
+            "physical"
+          ],
+          "searchType": "mile"
+        }
       }
     ],
     "end": null,
@@ -16890,7 +20403,7 @@ const cards = [
     "pointsCheckedAt": "2026-10-01",
     "tips": [
       "首次申辦送的2年華夏金卡，須繳年費、綁定會員、首刷後申請；續卡不會每年再送。",
-      "首刷最優20,000哩，門檻待確認。"
+      "首刷最優20,000哩：迎賓3,000哩，加上核卡30天內滿8,888元並繳年費22,000元的17,000哩。續卡繳年費送20,000哩。"
     ]
   },
   {
@@ -16899,7 +20412,7 @@ const cards = [
     "issuer": "國泰世華 · 長榮哩程",
     "rail": "#0a6b3b",
     "url": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/eva",
-    "valid": "累哩、長榮貴賓室至2026/12/31；接送、停車、U.First至2027/12/31",
+    "valid": "累哩、接送、停車、U.First至2027/12/31",
     "tags": [
       "哩程"
     ],
@@ -17219,6 +20732,224 @@ const cards = [
           ],
           "searchType": "perk"
         }
+      },
+      {
+        "rate": "20元/哩",
+        "label": "國內一般消費（2027）",
+        "sub": "NT$20 = 1 哩（極致無限卡）",
+        "cap": "官網未載基本哩上限",
+        "scenarios": [
+          "哩程"
+        ],
+        "start": "2027-01-01",
+        "end": "2027-12-31",
+        "kind": "regular",
+        "audience": "all",
+        "source": "https://www.cathaybk.com.tw/cathaybk/personal/credit-card/cards/intro/eva/login/",
+        "checkedAt": "2026-12-31",
+        "verifiedFields": "期間2027/1/1–12/31／國內依卡別最優20元1哩；基本哩上限官網未載",
+        "search": {
+          "status": "verified",
+          "reason": "手冊一般消費示例確認極致無限卡基本哩；僅國內一般消費類別，保留原上限未知。",
+          "merchants": [
+            "國內一般消費"
+          ],
+          "aliases": {
+            "國內一般消費": []
+          },
+          "source": "https://www.cathaybk.com.tw/cathaybk/personal/credit-card/cards/intro/eva/login/",
+          "checkedAt": "2026-12-31",
+          "end": "2027-12-31",
+          "channels": [
+            "direct"
+          ],
+          "searchType": "mile"
+        }
+      },
+      {
+        "rate": "15元/哩",
+        "label": "海外一般消費（2027）",
+        "sub": "不屬於指定消費的海外交易，含機上免稅品預購。",
+        "cap": "官網未載基本哩上限",
+        "scenarios": [
+          "哩程"
+        ],
+        "start": "2027-01-01",
+        "end": "2027-12-31",
+        "kind": "regular",
+        "audience": "all",
+        "source": "https://www.cathaybk.com.tw/cathaybk/personal/credit-card/cards/intro/eva/login/",
+        "checkedAt": "2026-12-31",
+        "verifiedFields": "期間2027/1/1–12/31／海外一般15元1哩；基本哩上限官網未載",
+        "search": {
+          "status": "verified",
+          "reason": "官網明列海外一般交易15元1哩；僅類別查詢。",
+          "merchants": [
+            "國外一般消費"
+          ],
+          "aliases": {
+            "國外一般消費": []
+          },
+          "source": "https://www.cathaybk.com.tw/cathaybk/personal/credit-card/cards/intro/eva/login/",
+          "checkedAt": "2026-12-31",
+          "end": "2027-12-31",
+          "channels": [
+            "direct"
+          ],
+          "searchType": "mile"
+        }
+      },
+      {
+        "rate": "10元/哩",
+        "hi": true,
+        "label": "長榮官網/App／機上免稅／海外指定消費（2027）",
+        "sub": "免登錄。長榮官網或App購票、海外實體與指定線上旅遊（Agoda、Klook、Booking.com等）、機上免稅品；預購免稅品為15元／哩。",
+        "cap": "10元/哩優惠每年20萬哩（極致無限卡），超過以一般哩計",
+        "capPeriod": "year",
+        "scenarios": [
+          "哩程"
+        ],
+        "start": "2027-01-01",
+        "end": "2027-12-31",
+        "kind": "regular",
+        "audience": "all",
+        "source": "https://www.cathaybk.com.tw/cathaybk/personal/credit-card/cards/intro/eva/login/",
+        "checkedAt": "2026-12-31",
+        "verifiedFields": "期間2027/1/1–12/31／10元1哩／免登錄項目／20萬哩上限",
+        "search": {
+          "status": "verified",
+          "reason": "先涵蓋原tier標籤明確列示的航空與海外住宿，不借用10元/哩套其他新增服務。",
+          "merchants": [
+            "長榮航空官網/App購票",
+            "長榮航空機上免稅品",
+            "Agoda",
+            "Airbnb",
+            "Hotels.com",
+            "Expedia",
+            "Booking.com",
+            "Trip.com",
+            "AsiaYo",
+            "KKday",
+            "Klook",
+            "國外實體一般消費"
+          ],
+          "aliases": {
+            "長榮航空官網/App購票": [],
+            "長榮航空機上免稅品": [],
+            "Agoda": [],
+            "Airbnb": [],
+            "Hotels.com": [],
+            "Expedia": [],
+            "Booking.com": [],
+            "Trip.com": [],
+            "AsiaYo": [],
+            "KKday": [],
+            "Klook": [],
+            "國外實體一般消費": []
+          },
+          "source": "https://www.cathaybk.com.tw/cathaybk/personal/credit-card/cards/intro/eva/login/",
+          "checkedAt": "2026-12-31",
+          "end": "2027-12-31",
+          "channels": [
+            "direct",
+            "海外住宿（國外請款）",
+            "海外住宿（外幣請款）",
+            "physical"
+          ],
+          "searchType": "mile",
+          "rules": [
+            {
+              "merchants": [
+                "長榮航空官網/App購票",
+                "長榮航空機上免稅品"
+              ],
+              "channels": [
+                "direct"
+              ],
+              "qualifier": "不含免稅品預購"
+            },
+            {
+              "merchants": [
+                "Agoda",
+                "Airbnb",
+                "Hotels.com",
+                "Expedia",
+                "Booking.com",
+                "Trip.com",
+                "AsiaYo"
+              ],
+              "channels": [
+                "海外住宿（國外請款）"
+              ],
+              "qualifier": "須海外請款住宿，不含30天以上長租"
+            },
+            {
+              "merchants": [
+                "KKday",
+                "Klook"
+              ],
+              "channels": [
+                "海外住宿（外幣請款）"
+              ],
+              "qualifier": "須海外住宿且外幣請款"
+            },
+            {
+              "merchants": [
+                "國外實體一般消費"
+              ],
+              "channels": [
+                "physical"
+              ],
+              "qualifier": "限海外實體面對面一般消費；不含網路、條碼及第三方支付，仍須符合原方案／卡等及上限"
+            }
+          ]
+        }
+      },
+      {
+        "rate": "10元/哩",
+        "hi": true,
+        "label": "旅行社長榮機票／國外自由行／團體旅遊（2027，登錄）",
+        "sub": "搭機後5～210天內登錄；每航程限單筆消費。",
+        "cap": "10元/哩優惠每年20萬哩（極致無限卡），超過以一般哩計",
+        "capPeriod": "year",
+        "scenarios": [
+          "哩程"
+        ],
+        "start": "2027-01-01",
+        "end": "2027-12-31",
+        "kind": "regular",
+        "audience": "all",
+        "source": "https://www.cathaybk.com.tw/cathaybk/personal/credit-card/cards/intro/eva/login/",
+        "checkedAt": "2026-12-31",
+        "verifiedFields": "期間2027/1/1–12/31／搭機後5–210天登錄／每航程單筆／20萬哩上限",
+        "search": {
+          "status": "verified",
+          "reason": "限定航程登錄服務查詢，不映射任意旅行社所有商品。",
+          "merchants": [
+            "旅行社長榮機票／旅遊登錄"
+          ],
+          "aliases": {
+            "旅行社長榮機票／旅遊登錄": []
+          },
+          "source": "https://www.cathaybk.com.tw/cathaybk/personal/credit-card/cards/intro/eva/login/",
+          "checkedAt": "2026-12-31",
+          "end": "2027-12-31",
+          "channels": [
+            "指定長榮航程"
+          ],
+          "searchType": "mile",
+          "rules": [
+            {
+              "merchants": [
+                "旅行社長榮機票／旅遊登錄"
+              ],
+              "channels": [
+                "指定長榮航程"
+              ],
+              "qualifier": "限本人搭乘、單筆指定機票／團費，搭後5–210日成功登錄"
+            }
+          ]
+        }
       }
     ],
     "end": null,
@@ -17228,7 +20959,16 @@ const cards = [
     "tips": [
       "首刷禮（2026年核卡）：繳全額年費，60日內消費且請款滿1萬元送35,000哩；首次申辦長榮正卡的新戶滿5萬元共50,000哩。每戶一次，保費等不計。",
       "續卡繳全額年費送20,000哩；最高30,000哩的加碼門檻待確認。"
-    ]
+    ],
+    "noRenewal": {
+      "checkedAt": "2026-12-31",
+      "items": [
+        {
+          "label": "長榮貴賓室",
+          "source": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/eva"
+        }
+      ]
+    }
   },
   {
     "id": "esun-starlux",
@@ -17236,7 +20976,7 @@ const cards = [
     "issuer": "玉山銀行 · 星宇哩程",
     "rail": "#1a1a2e",
     "url": "https://www.esunbank.com/zh-tw/personal/credit-card/intro/co-branded-card/starlux-card",
-    "valid": "哩程、貴賓室至2026/12/31；接送至2027/12/31",
+    "valid": "貴賓室、接送至2027/12/31；哩程官網仍寫至2026/12/31",
     "tags": [
       "哩程"
     ],
@@ -17645,16 +21385,65 @@ const cards = [
             }
           ]
         }
+      },
+      {
+        "rate": "權益",
+        "hi": true,
+        "label": "世界卡機場貴賓室12次／曆年（2027）",
+        "sub": "使用前60天滿3萬元且含國際機票／國外團費，或180天滿20萬元；正附卡門檻分算。每日限1次，須申請本人U.First貴賓卡。私銀／極致理財會員最近1期帳單新增1筆消費即可。",
+        "cap": "每曆年12次；每次出國2次",
+        "capPeriod": "year",
+        "scenarios": [],
+        "start": "2027-01-01",
+        "end": "2027-12-31",
+        "kind": "regular",
+        "audience": "all",
+        "source": "https://www.esunbank.com/zh-tw/personal/credit-card/benefit/vip-room",
+        "checkedAt": "2026-12-31",
+        "verifiedFields": "期間2027/1/1–12/31／全年12次／每次出國2次／每日1次／兩種資格門檻",
+        "search": {
+          "status": "verified",
+          "reason": "官方動態世界卡專屬區塊確認；一般資格按原tier門檻，私銀／極致另有資格，正附分算。只查U.First服務，不泛化所有機場商家。",
+          "merchants": [
+            "玉山U.First機場貴賓室服務"
+          ],
+          "aliases": {
+            "玉山U.First機場貴賓室服務": [
+              "玉山U First機場貴賓室服務",
+              "玉山機場貴賓室"
+            ]
+          },
+          "source": "https://www.esunbank.com/zh-tw/personal/credit-card/benefit/vip-room",
+          "checkedAt": "2026-12-31",
+          "end": "2027-12-31",
+          "channels": [
+            "direct"
+          ],
+          "searchType": "perk"
+        }
       }
     ],
     "end": null,
     "fee": "正卡6,000元，附卡免；世界卡無免年費條件",
     "feeCheckedAt": "2026-10-01",
     "feeSource": "https://www.esunbank.com/zh-tw/personal/credit-card/intro/co-branded-card/starlux-card",
-    "tips": [
-      "續卡繳全額年費送5,000哩（2026年）。",
-      "2026/9/1–12/31首次申辦並核卡、符合首刷禮，且核卡30天內首次設定玉山帳戶自扣，加贈1,000哩（每正卡一次）。"
-    ]
+    "noRenewal": {
+      "checkedAt": "2026-12-31",
+      "items": [
+        {
+          "label": "基本哩程、生日禮、星宇指定通路",
+          "source": "https://www.esunbank.com/zh-tw/personal/credit-card/intro/co-branded-card/starlux-card"
+        },
+        {
+          "label": "續卡禮與首刷加贈",
+          "source": "https://www.esunbank.com/zh-tw/personal/credit-card/intro/co-branded-card/starlux-card"
+        },
+        {
+          "label": "旅遊滿額禮",
+          "source": "https://event.esunbank.com.tw/credit/travel-campaign/index.html"
+        }
+      ]
+    }
   },
   {
     "id": "ctbc-linepay",
@@ -17662,7 +21451,7 @@ const cards = [
     "issuer": "中國信託 · LINE POINTS",
     "rail": "#06c755",
     "url": "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/LINEPay/index.html",
-    "valid": "2026/07/01–12/31",
+    "valid": "2027/01/01–12/31",
     "tags": [
       "LINE Pay",
       "旅日",
@@ -17905,12 +21694,170 @@ const cards = [
           ]
         },
         "narrow": "限 Klook 指定商品"
+      },
+      {
+        "rate": "1",
+        "label": "國內外一般消費（2027）",
+        "sub": "須綁台灣LINE Pay帳號；排除官方不回饋項目。",
+        "cap": "官網未載上限",
+        "scenarios": [
+          "LINE Pay"
+        ],
+        "start": "2027-01-01",
+        "end": "2027-12-31",
+        "kind": "regular",
+        "audience": "all",
+        "source": "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/LINEPay/notice.html",
+        "checkedAt": "2026-12-31",
+        "verifiedFields": "期間2027/1/1–12/31／1%／須綁臺灣LINE Pay；官網未載上限",
+        "search": {
+          "status": "verified",
+          "reason": "基本一般消費不以面對面為限；須綁臺灣LINE Pay，排除分期與非一般消費。僅國內／國外類別，不推定所有LINE Pay商家。",
+          "merchants": [
+            "國內一般消費",
+            "國外一般消費"
+          ],
+          "aliases": {
+            "國內一般消費": [],
+            "國外一般消費": []
+          },
+          "source": "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/LINEPay/notice.html",
+          "checkedAt": "2026-12-31",
+          "end": "2027-12-31",
+          "channels": [
+            "direct",
+            "LINE Pay"
+          ],
+          "searchType": "cash"
+        }
+      },
+      {
+        "rate": "2.8",
+        "hi": true,
+        "label": "國外實體商店消費（2027）",
+        "sub": "面對面交易，基本1%＋加碼1.8%；含韓國指定商店以LINE Pay掃碼。",
+        "cap": "官網未載上限",
+        "scenarios": [
+          "旅日",
+          "旅韓",
+          "旅歐美"
+        ],
+        "start": "2027-01-01",
+        "end": "2027-12-31",
+        "kind": "regular",
+        "audience": "all",
+        "source": "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/LINEPay/notice.html",
+        "checkedAt": "2026-12-31",
+        "verifiedFields": "期間2027/1/1–12/31／1%＋1.8%；官網未載上限",
+        "search": {
+          "status": "verified",
+          "reason": "官方不限國別海外面對面條款；先限定非歐洲的日本、韓國、美國。",
+          "merchants": [
+            "日本實體一般消費",
+            "韓國實體一般消費",
+            "美國實體一般消費"
+          ],
+          "aliases": {
+            "日本實體一般消費": [],
+            "韓國實體一般消費": [],
+            "美國實體一般消費": []
+          },
+          "source": "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/LINEPay/notice.html",
+          "checkedAt": "2026-12-31",
+          "end": "2027-12-31",
+          "channels": [
+            "physical"
+          ],
+          "searchType": "cash",
+          "rules": [
+            {
+              "merchants": [
+                "日本實體一般消費",
+                "韓國實體一般消費",
+                "美國實體一般消費"
+              ],
+              "channels": [
+                "physical"
+              ],
+              "qualifier": "限國別碼為當地的面對面一般交易；不含網路、條碼、第三方支付及銀行不回饋項目；5%另須當期限量登錄"
+            }
+          ]
+        }
+      },
+      {
+        "rate": "5",
+        "hi": true,
+        "label": "國外實體消費登錄加碼（2027/1–3月）",
+        "sub": "基本1%＋海外實體1.8%＋登錄2.2%。每月2號、20號12:00各開放8,000名，整季限25,000名。",
+        "condition": "限LINE Pay信用卡，須完成本期登錄；2027/4/20前入帳",
+        "cap": "加碼2.2%整檔每歸戶450點；可刷約20,454元",
+        "capSpend": 20454,
+        "capPeriod": "campaign",
+        "scenarios": [
+          "旅日",
+          "旅韓",
+          "旅歐美"
+        ],
+        "start": "2027-01-01",
+        "end": "2027-03-31",
+        "kind": "limited",
+        "audience": "all",
+        "source": "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/LINEPay/page_travel.html",
+        "checkedAt": "2026-12-31",
+        "verifiedFields": "期間2027/1/1–3/31／2.2%／整檔450點／登錄時間與名額／入帳期限",
+        "search": {
+          "status": "verified",
+          "reason": "官方不限國別海外面對面條款；先限定非歐洲的日本、韓國、美國。",
+          "merchants": [
+            "日本實體一般消費",
+            "韓國實體一般消費",
+            "美國實體一般消費"
+          ],
+          "aliases": {
+            "日本實體一般消費": [],
+            "韓國實體一般消費": [],
+            "美國實體一般消費": []
+          },
+          "source": "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/LINEPay/page_travel.html",
+          "checkedAt": "2026-12-31",
+          "end": "2027-03-31",
+          "channels": [
+            "physical"
+          ],
+          "searchType": "cash",
+          "rules": [
+            {
+              "merchants": [
+                "日本實體一般消費",
+                "韓國實體一般消費",
+                "美國實體一般消費"
+              ],
+              "channels": [
+                "physical"
+              ],
+              "qualifier": "限國別碼為當地的面對面一般交易；不含網路、條碼、第三方支付及銀行不回饋項目；5%另須當期限量登錄"
+            }
+          ]
+        }
       }
     ],
-    "end": "2026-12-31",
+    "end": "2027-12-31",
     "fee": "一般卡正卡1,800元／附卡900元；電子／行動帳單或LINE Pay綁卡可享免年費資格，依年費產生時公告",
     "feeSource": "https://service.ctbcbank.com/FAQ/Page01?kmid=11631@km",
-    "feeCheckedAt": "2026-09-08"
+    "feeCheckedAt": "2026-09-08",
+    "noRenewal": {
+      "checkedAt": "2026-12-31",
+      "items": [
+        {
+          "label": "一卡通大眾運輸",
+          "source": "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/LINEPay/index.html"
+        },
+        {
+          "label": "Klook指定商品優惠",
+          "source": "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/LINEPay/page_travel.html"
+        }
+      ]
+    }
   }
 ];
 
@@ -17998,7 +21945,7 @@ let ownedOnly=ownedCards.size>0;
 const SWITCHABLE_CARDS=['cube','richart','unicard'];
 // 免切換／不限方案的方案不需要切換；個別活動實際綁定某方案時在此對照（不改 cards 資料）。
 const ALWAYS_ON_SCHEME=/免切換|不限方案|^基本回饋$/;
-const SCHEME_PLAN_OVERRIDE={richart:{'LINE Pay 11–12月領券加碼（Q4活動）':'Pay 著刷 / LINE Pay'}};
+const SCHEME_PLAN_OVERRIDE={richart:{'LINE Pay 每月領券加碼':'Pay 著刷 / LINE Pay'}};
 function schemePlan(cardId,scheme){
   if(!scheme||!SWITCHABLE_CARDS.includes(cardId))return null;
   const o=SCHEME_PLAN_OVERRIDE[cardId]?.[scheme];if(o)return o;
@@ -18010,7 +21957,10 @@ let activeSchemes={};
   const saved=readStore(SCHEMES_KEY);if(!saved||typeof saved!=='object'||Array.isArray(saved))return;
   for(const id of SWITCHABLE_CARDS){
     const c=cards.find(x=>x.id===id),v=saved[id];
-    if(c?.schemes&&typeof v==='string'&&c.schemes.some(s=>s.name===v)&&schemePlan(id,v)===v)activeSchemes[id]=v;
+    if(!c?.schemes||typeof v!=='string')continue;
+    // 方案名稱曾帶日期，改名後以去掉括號的短名沿用原本的選擇
+    const name=(c.schemes.find(s=>s.name===v)||c.schemes.find(s=>shortPlan(s.name)===shortPlan(v)))?.name;
+    if(name&&schemePlan(id,name)===name)activeSchemes[id]=name;
   }
 })();
 let registeredOffers=new Set((Array.isArray(readStore(REG_KEY))?readStore(REG_KEY):[]).filter(k=>typeof k==='string'&&k.length<200));
@@ -18050,7 +22000,7 @@ function dataFreshness(now=Date.now()){
     }
     if(!live)deadCards.push(c.id);
   }
-  const ratio=total?active/total:1;
+  const ratio=total?(total-expiredN)/total:1; // 尚未開始的下一期優惠不算過期
   const ageDays=latest?Math.round((Date.parse(taipeiDate(now)+'T00:00:00+08:00')-Date.parse(latest+'T00:00:00+08:00'))/86400000):Infinity;
   return {total,active,expired:expiredN,ratio,latest,ageDays,deadCards,stale:ratio<FRESH_MIN_RATIO||ageDays>FRESH_MAX_AGE_DAYS};
 }
@@ -18065,7 +22015,7 @@ function renderFreshness(now=Date.now()){
   if(!box)return f;
   if(!f.stale){box.hidden=true;box.textContent='';return f;}
   const reasons=[];
-  if(f.ratio<FRESH_MIN_RATIO)reasons.push(`${f.total} 項優惠中 ${f.total-f.active} 項已到期或尚未生效（目前有效 ${Math.round(f.ratio*100)}%）${f.deadCards.length?`，${f.deadCards.length} 張卡目前沒有有效優惠`:''}`);
+  if(f.ratio<FRESH_MIN_RATIO)reasons.push(`${f.total} 項優惠中 ${f.total-f.active} 項已到期或尚未生效（目前有效 ${Math.round(f.active/f.total*100)}%）${f.deadCards.length?`，${f.deadCards.length} 張卡目前沒有有效優惠`:''}`);
   if(f.ageDays>FRESH_MAX_AGE_DAYS)reasons.push(`最後查證已超過 ${f.ageDays} 天`);
   box.hidden=false;
   box.innerHTML=`<b>⚠ 資料可能過期：</b>${escapeText(reasons.join('；'))}。最後更新 <b>${escapeText(slashDate(f.latest)||'未知')}</b>；沒有列出不代表該卡沒有回饋，請以銀行最新公告為準。`;
@@ -18177,7 +22127,15 @@ function rateSuffix(r){
 }
 
 // 整張卡的權益期間已過才標示；快到期不另外提醒（期間就寫在旁邊）
-function expBadge(c){return c.end&&expired(c.end)?'<span class="expire ended">已到期 請確認新方案</span>':'';}
+function expBadge(c){return c.end&&expired(c.end)?`<span class="expire ended">已到期 ${c.noRenewal?NO_RENEWAL:'請確認新方案'}</span>`:'';}
+// 官網沒有公告下一期的項目：只列名稱與來源，不留舊的回饋數字（noRenewal 不是優惠層，不影響排序、搜尋與筆數）
+const NO_RENEWAL='官網尚未公告新期權益';
+function renewalHTML(c){
+  if(!c.noRenewal)return '';
+  return `<div class="no-renewal"><b>${NO_RENEWAL}</b>：${c.noRenewal.items.map(x=>`<a href="${x.source}" target="_blank" rel="noopener">${x.label}</a>`).join('、')}（${slashDate(c.noRenewal.checkedAt)} 核對）</div>`;
+}
+// 已核對過續期的到期層改由 noRenewal 或新一期的層表示，不再以「續行待確認」列出舊數字
+const renewalChecked=(c,t)=>!!c.noRenewal&&(t.end>=c.noRenewal.checkedAt||(!!c.end&&expired(c.end)));
 
 function renderAudit(c){
   const sources=new Map();
@@ -18320,7 +22278,7 @@ function renderCardBody(c){
   const allowed=cardOffers(c).filter(o=>offerAllowed(o.t));
   const live=allowed.filter(o=>!expired(o.t.end));
   // 條款期間已過、但官方仍展示且續行未確認的層：不能藏起來（否則使用者看不到「這項可能已不存在」）
-  const stale=allowed.filter(o=>expired(o.t.end)&&/待確認|續行/.test(o.t.label+(o.t.verifiedFields||'')));
+  const stale=allowed.filter(o=>expired(o.t.end)&&!renewalChecked(c,o.t)&&/待確認|續行/.test(o.t.label+(o.t.verifiedFields||'')));
   const picks=pickHighlights(c,activeScenario,live);
   const rest=live.filter(o=>!picks.includes(o));
   const limited=rest.filter(o=>o.t.kind==='limited'),regular=rest.filter(o=>o.t.kind!=='limited');
@@ -18374,7 +22332,8 @@ function wallRows(list){
 function cardRowHTML(r){
   const c=r.c,t=r.t,plain=activeTab==='mile'||activeScenario==='全部'||r.value==null;
   const badges=plain||todoOnly?[]:[...r.tags.map(text=>({text,cls:''})),...offerStateTags(r),...(r.calc?.overseas&&r.calc.net<=0?[{text:'扣手續費後不划算',cls:'switch'}]:[]),...(r.calc?.overseas&&r.calc.fee===0?[{text:'免海外手續費',cls:''}]:[]),...(t.checkedAt?[]:[{text:'尚未查證',cls:'reg'}])];
-  const label=t?plainText(t.label).replace(/（[^）]*(?:登錄|領券)[^）]*）/g,''):'目前沒有有效優惠，請確認新方案';
+  if(c.noRenewal&&c.end&&expired(c.end))badges.unshift({text:'卡片權益已到期',cls:'switch'});
+  const label=t?plainText(t.label).replace(/（[^）]*(?:登錄|領券)[^）]*）/g,''):c.noRenewal?NO_RENEWAL:'目前沒有有效優惠，請確認新方案';
   const rate=!t?'—':r.value!=null?rateText(r):t.rate;
   return '<span class="rail" style="background:'+c.rail+'"></span><span class="m-main"><span class="m-name" id="heading-'+c.id+'">'+escapeText(c.name)+'</span>'+
     '<span class="m-cap"><span class="m-label">'+escapeText(label)+'</span>'+(plain?'':'<span class="m-limit">'+escapeText(capShort(t,r.market))+'</span>')+'</span>'+
@@ -18411,6 +22370,7 @@ function renderGrid(){
         <div class="card-meta">${c.issuer}｜適用期間 ${c.valid} ${expBadge(c)}</div>
         ${schemePickerHTML(c)}
         ${renderCardBody(c)}
+        ${renewalHTML(c)}
         ${c.tips?.length?`<ul class="tips">${c.tips.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}
         <details class="meta-fold" data-detail-key="${c.id}:pts-fee"><summary>點數與年費</summary><div class="meta-body">
           <span class="pts">點數 · <b>${c.pts}</b></span>
@@ -18467,7 +22427,7 @@ function searchGroups(t){const r=searchRule(t);return r.rules?r.rules.map(g=>({.
 // Country context is explicit, never inferred from an arbitrary merchant name.
 const COUNTRY_NAMES=['日本','韓國','美國'];
 const COUNTRY_SPECIALS={
-  kumamon:{'日本指定商店加碼（+6%）':['日本'],'日本 PayPay 現金回饋（另免海外手續費）':['日本'],'日本三越伊勢丹滿額回饋（最高3萬日圓）':['日本'],'大丸福岡天神店・每筆5%現金回饋':['日本'],'九州JR博多City／AMU PLAZA':['日本'],'日本指定商店加碼（2027/1–3月，+6%）':['日本'],'冬日旅行季：日韓等地實體滿額加碼（需登錄）':['日本']},
+  kumamon:{'日本指定商店加碼（+6%）':['日本'],'日本 PayPay 現金回饋（另免海外手續費）':['日本'],'日本三越伊勢丹滿額回饋（最高3萬日圓）':['日本'],'大丸福岡天神店・每筆5%現金回饋':['日本'],'九州JR博多City／AMU PLAZA':['日本'],'日本指定商店加碼（2027/1–3月，+6%）':['日本'],'韓國指定商店加碼（2027/1–3月，+6%）':['韓國'],'冬日旅行季：日韓等地實體滿額加碼（需登錄）':['日本']},
   jihe:{'日本實體 Apple/Google Pay 感應（需登錄）':['日本'],'前月帳單滿3萬 升級加碼':['日本'],'日本熱門商店（疊加天花板）':['日本'],'日本三大交通卡儲值':['日本'],'新戶日本實體消費加碼':['日本'],'日本 Apple／Google Pay 感應（2027上半年）':['日本'],'日本11大熱門商店（2027上半年，疊加後）':['日本'],'新戶日本實體加碼（2027上半年）':['日本']},
   unicard:{'大丸福岡天神店・每筆5%現金回饋':['日本'],'冬日旅行季：日韓等地實體滿額加碼（需登錄）':['日本']},
   pi:{'大丸福岡天神店・每筆5%現金回饋':['日本']},
@@ -18475,7 +22435,7 @@ const COUNTRY_SPECIALS={
   cube:{'秋日遊：日本四大機場指定免稅店':['日本'],'秋日遊：日本指定品牌／餐廳預約平台':['日本']},
   'dbs-aov':{'星饗世界：海外實體餐飲活動':COUNTRY_NAMES},
   'dbs-eco':{'星饗世界：海外實體餐飲活動':COUNTRY_NAMES},
-  'ctbc-ci':{'生日當月 海外實體（x3）':COUNTRY_NAMES},
+  'ctbc-ci':{'生日當月 海外實體（x3）':COUNTRY_NAMES,'生日當月 海外實體（x3，2027/1–8月）':COUNTRY_NAMES},
   'esun-starlux':{'生日當月 海外實體（2倍，需登錄）':COUNTRY_NAMES}
 };
 function countryForName(name){return COUNTRY_NAMES.find(n=>name===n+'實體一般消費')||null;}

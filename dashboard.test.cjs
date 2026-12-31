@@ -351,7 +351,9 @@ test('Richart insurance cap and starway month use verified periods',()=>{
 test('verified mile base periods expire rather than remaining indefinitely active',()=>{
   const b=boot(undefined,'2027-01-01T00:00:00+08:00');
   assert.equal(b.run("bestOffer(cards.find(c=>c.id==='esun-starlux'),'哩程')"),null);
-  assert.equal(b.run("bestOffer(cards.find(c=>c.id==='cathay-eva'),'哩程')"),null);
+  assert.equal(b.run("bestOffer(cards.find(c=>c.id==='cathay-eva'),'哩程').end"),'2027-12-31');
+  const next=boot(undefined,'2028-01-01T00:00:00+08:00');
+  assert.equal(next.run("bestOffer(cards.find(c=>c.id==='cathay-eva'),'哩程')"),null);
 });
 test('DAWHO Plus auto topup participates in conditional maximum',()=>{
   assert.equal(boot().run("bestOffer(cards.find(c=>c.name.includes('DAWHO')),'悠遊卡加值').value"),5);
@@ -719,19 +721,19 @@ test('Japan query: channel buttons pass values, union is stable and LINE Pay / N
 test('dataFreshness: fresh on 2026-12-21, stale on 2027-01-01 with banner and derived update date',()=>{
   const dec=boot(undefined,DEC);
   const f=dec.run('dataFreshness()');
-  assert.equal(f.total,206);assert.equal(f.latest,'2026-12-25');assert.equal(f.stale,false);assert.ok(1-f.expired/f.total>0.9); // 尚未開始的 2027 優惠不算過期
+  assert.equal(f.total,263);assert.equal(f.latest,'2026-12-31');assert.equal(f.stale,false);assert.ok(1-f.expired/f.total>0.9); // 尚未開始的 2027 優惠不算過期
   dec.run('renderFreshness()');assert.equal(dec.get('freshnessBanner').hidden,true);
   const jan=boot(undefined,'2027-01-01T08:00:00+08:00');
   const g=jan.run('dataFreshness()');
-  assert.equal(g.active,69);assert.equal(g.total-g.active,137);assert.equal(g.expired,137);assert.equal(g.deadCards.length,4);assert.equal(g.stale,true);assert.ok(g.ratio<0.7);
+  assert.equal(g.active,126);assert.equal(g.total-g.active,137);assert.equal(g.expired,137);assert.deepEqual([...g.deadCards],['dbs-eco','fubon-j']);assert.equal(g.stale,true);assert.ok(g.ratio<0.7);
   jan.run('renderFreshness()');
   assert.equal(jan.get('freshnessBanner').hidden,false);
-  assert.match(jan.get('freshnessBanner').innerHTML,/206 項優惠中 137 項/);
-  assert.match(jan.get('freshnessBanner').innerHTML,/4 張卡/);
-  assert.match(jan.get('freshnessBanner').innerHTML,/2026\/12\/25/);
+  assert.match(jan.get('freshnessBanner').innerHTML,/263 項優惠中 137 項/);
+  assert.match(jan.get('freshnessBanner').innerHTML,/2 張卡/);
+  assert.match(jan.get('freshnessBanner').innerHTML,/2026\/12\/31/);
   // 查證天數達 46 天才視為過舊
-  assert.equal(dec.run("dataFreshness(Date.parse('2027-02-09T12:00:00+08:00')).ageDays>FRESH_MAX_AGE_DAYS"),true);
-  assert.equal(dec.run("dataFreshness(Date.parse('2027-02-08T12:00:00+08:00')).ageDays>FRESH_MAX_AGE_DAYS"),false);
+  assert.equal(dec.run("dataFreshness(Date.parse('2027-02-15T12:00:00+08:00')).ageDays>FRESH_MAX_AGE_DAYS"),true);
+  assert.equal(dec.run("dataFreshness(Date.parse('2027-02-14T12:00:00+08:00')).ageDays>FRESH_MAX_AGE_DAYS"),false);
   assert.equal(dec.run("dataFreshness(Date.parse('2026-12-28T12:00:00+08:00')).stale"),false);
 });
 test('crossing Taipei midnight recalculates expiry, freshness and recommendations',()=>{
@@ -774,7 +776,7 @@ test('active plan and registration state persist and produce switch / registrati
   assert.match(b.run(`offerStateTags(${JSON.stringify(cube)}).map(x=>x.text).join()`),/需切換至/);
   assert.equal(b.run("schemePlan('richart','保費（免切換）')"),null);
   assert.equal(b.run("schemePlan('unicard','限時活動（不限方案，需領券／登錄）')"),null);
-  assert.equal(b.run("schemePlan('richart','LINE Pay 11–12月領券加碼（Q4活動）')"),'Pay 著刷 / LINE Pay');
+  assert.equal(b.run("schemePlan('richart','LINE Pay 每月領券加碼')"),'Pay 著刷 / LINE Pay');
   assert.match(wall(b,'美食外送').find(r=>r.id==='cube').html,/需切換至/);
   b.run("setActiveScheme('cube','樂饗購（4大常駐之一）')");
   assert.equal(JSON.parse(b.storage.get('ccg-schemes')).cube,'樂饗購（4大常駐之一）');
@@ -950,8 +952,8 @@ test('2027上半年旅日優惠：12/31前用舊制、1/1起切換新制，未�
   assert.equal(best(dec,'jihe')[0],8);assert.equal(best(jan,'jihe')[0],9);
   assert.match(best(dec,'kumamon')[1],/^日本指定商店加碼（\+6%）$/);assert.match(best(jan,'kumamon')[1],/2027/);
   assert.equal(jan.run("cards.find(c=>c.id==='kumamon').tiers.find(t=>t.label.includes('2027/1–3月')).capSpend"),6666);
-  for(const [id,rate] of [['dawho',6],['dbs-aov',5],['unicard',4.5],['cube',3]])assert.equal(best(jan,id)[0],rate,id);
-  for(const id of ['fubon-j','ctbc-linepay','mcard','green','dbs-eco'])assert.equal(jan.run(`bestOffer(cards.find(c=>c.id==='${id}'),'旅日')`),null,id);
+  for(const [id,rate] of [['dawho',6],['dbs-aov',5],['unicard',4.5],['cube',2.5],['mcard',3],['green',2],['ctbc-linepay',5],['ctbc-101',1.2]])assert.equal(best(jan,id)[0],rate,id);
+  for(const id of ['fubon-j','dbs-eco','costco'])assert.equal(jan.run(`bestOffer(cards.find(c=>c.id==='${id}'),'旅日')`),null,id);
   const rate=(id,ch)=>jan.run(`merchantResults('日本消費'${ch?`,'${ch}'`:''}).ranked.find(r=>r.c.id==='${id}')?.value`);
   assert.equal(rate('jihe'),3.5);assert.equal(rate('jihe','日本Apple／Google Pay感應'),6);
   assert.equal(jan.run("merchantResults('Booking.com').ranked.some(r=>r.c.id==='cube')"),false);
@@ -1001,4 +1003,44 @@ test('opened details say each condition once',()=>{
     assert.equal(new Set(parts).size,parts.length,text);
     assert.doesNotMatch(text,/依原優惠限制|須符合國別／外幣請款/);
   }
+});
+
+test('官網尚未公告新期權益：1/1 起仍標示，且不再顯示舊期數字',()=>{
+  const jan=boot(undefined,'2027-01-01T08:00:00+08:00'),dec=boot(undefined,'2026-12-31T12:00:00+08:00');
+  const pending=['ctbc-101','unicard','dbs-aov','dbs-eco','linebank','breeze','mcard','jihe','green','costco','fubon-j','ubear','pi','kumamon','hsbc-travel','cathay-eva','esun-starlux','ctbc-linepay'];
+  assert.deepEqual([...jan.run('cards.filter(c=>c.noRenewal).map(c=>c.id)')].sort(),[...pending].sort());
+  for(const b of [dec,jan])for(const id of pending)
+    assert.match(b.run(`renewalHTML(cards.find(c=>c.id==='${id}'))`),/官網尚未公告新期權益<\/b>：<a href="https:/,id);
+  // 到期的層不論查證紀錄怎麼寫，都不以「續行待確認」列出舊數字
+  assert.equal(jan.run("cards.map(renderCardBody).join('')").includes('過期待確認'),false);
+  // 名稱裡不可夾帶舊的回饋率
+  assert.equal(jan.run("cards.some(c=>c.noRenewal?.items.some(x=>/\\d(\\.\\d+)?%/.test(x.label)))"),false);
+  for(const id of ['dbs-eco','fubon-j']){
+    const row=jan.run(`cardRowHTML(wallRows([cards.find(c=>c.id==='${id}')])[0])`);
+    assert.match(row,/官網尚未公告新期權益/);assert.match(row,/<strong>—<\/strong>/);
+  }
+  for(const id of ['dbs-eco','breeze','fubon-j']){
+    assert.match(jan.run(`expBadge(cards.find(c=>c.id==='${id}'))`),/已到期 官網尚未公告新期權益/);
+    assert.match(jan.run(`cardRowHTML(wallRows([cards.find(c=>c.id==='${id}')])[0])`),/卡片權益已到期/);
+    assert.doesNotMatch(dec.run(`cardRowHTML(wallRows([cards.find(c=>c.id==='${id}')])[0])`),/卡片權益已到期/);
+  }
+});
+test('2027 新一期權益：1/1 才生效，回饋率與上限依官網',()=>{
+  const dec=boot(undefined,'2026-12-31T23:59:00+08:00'),jan=boot(undefined,'2027-01-01T00:00:00+08:00');
+  const live=(b,id,label)=>b.run(`(o=>o&&{rate:o.rate,cap:o.cap,end:o.end,capSpend:o.capSpend})(allOffers(cards.find(c=>c.id==='${id}')).find(t=>t.label.startsWith('${label}')&&offerActive(t)&&t.start==='2027-01-01'))`);
+  for(const [id,label,rate,end] of [
+    ['ctbc-101','台北101館內最高3%','3','2027-12-31'],['richart','歡樂微醺','10','2027-03-31'],['richart','LINE Pay：Pay著刷','3','2027-03-31'],
+    ['cube','指定網購／影音／AI工具','權益','2027-06-30'],['cube','百貨／餐飲','權益','2027-06-30'],['cube','海外實體／航空','權益','2027-06-30'],['cube','台塑家','2','2027-06-30'],['cube','壽星指定餐廳','10','2027-03-31'],
+    ['mcard','機票','6','2027-12-31'],['jihe','國內嚴選日系名店','6','2027-06-30'],['green','指定綠色消費','6','2027-06-30'],['costco','世界卡高鐵','8','2027-06-30'],
+    ['kumamon','韓國實體消費','2.5','2027-03-31'],['hsbc-travel','國外一般消費','10元/哩','2027-03-31'],['ctbc-ci','生日當月','6元/哩','2027-08-31'],['cathay-eva','海外一般消費','15元/哩','2027-12-31'],
+    ['esun-starlux','世界卡機場貴賓室','權益','2027-12-31'],['ctbc-linepay','國外實體商店消費','2.8','2027-12-31']]){
+    assert.equal(live(dec,id,label),undefined,id+label+' 提前生效');
+    const t=live(jan,id,label);assert.ok(t,id+label);assert.equal(t.rate,rate,id+label);assert.equal(t.end,end,id+label);
+  }
+  assert.equal(live(jan,'green','指定綠色消費').capSpend,6000);
+});
+test('方案改名後沿用先前儲存的選擇',()=>{
+  const b=boot(undefined,DEC,{'ccg-schemes':{cube:'慶生月（壽星當月特殊權益，2026/10/1–12/31）',richart:'Chill刷（限時方案，至2026/12/31）'}});
+  assert.equal(b.run('activeSchemes.cube'),'慶生月（壽星當月特殊權益）');
+  assert.equal(b.run('activeSchemes.richart'),'Chill刷（限時方案）');
 });
