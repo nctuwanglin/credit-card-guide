@@ -721,14 +721,14 @@ test('Japan query: channel buttons pass values, union is stable and LINE Pay / N
 test('dataFreshness: handled old tiers never count, so 2027-01-02 shows no banner',()=>{
   const dec=boot(undefined,DEC);
   const f=dec.run('dataFreshness()');
-  assert.equal(f.total,264);assert.equal(f.latest,'2026-12-31');assert.equal(f.stale,false);assert.ok(1-f.expired/f.total>0.9); // 尚未開始的 2027 優惠不算過期
+  assert.equal(f.total,267);assert.equal(f.latest,'2026-12-31');assert.equal(f.stale,false);assert.ok(1-f.expired/f.total>0.9); // 尚未開始的 2027 優惠不算過期
   dec.run('renderFreshness()');assert.equal(dec.get('freshnessBanner').hidden,true);
   for(const now of ['2027-01-01T00:00:00+08:00','2027-01-02T12:00:00+08:00']){
     const jan=boot(undefined,now),g=jan.run('dataFreshness()');
     // 只剩真正未處理的到期層；已被取代或標示未公告的不在筆數內
     const open=jan.run("cards.flatMap(c=>cardOffers(c).filter(o=>expired(o.t.end)&&!renewalHandled(c,o.t)).map(o=>c.id+'/'+o.t.label))");
     assert.deepEqual([...open].map(x=>x.split('/')[0]),[...Array(7).fill('cube'),'breeze','ubear','kumamon']);
-    assert.equal(g.expired,10);assert.equal(g.active,127);assert.equal(g.total,g.active+g.expired);
+    assert.equal(g.expired,10);assert.equal(g.active,130);assert.equal(g.total,g.active+g.expired);
     assert.deepEqual([...g.deadCards],[]);assert.equal(g.stale,false);assert.ok(g.ratio>0.9);
     jan.run('renderFreshness()');
     assert.equal(jan.get('freshnessBanner').hidden,true);assert.equal(jan.get('freshnessBanner').textContent,'');
@@ -1031,7 +1031,7 @@ test('opened details say each condition once',()=>{
 
 test('官網尚未公告新期權益：1/1 起仍標示，且不再顯示舊期數字',()=>{
   const jan=boot(undefined,'2027-01-01T08:00:00+08:00'),dec=boot(undefined,'2026-12-31T12:00:00+08:00');
-  const pending=['ctbc-101','unicard','dbs-aov','dbs-eco','breeze','mcard','jihe','green','costco','fubon-j','ubear','pi','kumamon','hsbc-travel','cathay-eva','esun-starlux','ctbc-linepay'];
+  const pending=['ctbc-101','unicard','cube','dbs-aov','dbs-eco','breeze','mcard','jihe','green','costco','fubon-j','ubear','pi','kumamon','hsbc-travel','cathay-eva','esun-starlux','ctbc-linepay'];
   assert.deepEqual([...jan.run('cards.filter(c=>c.noRenewal).map(c=>c.id)')].sort(),[...pending].sort());
   for(const b of [dec,jan])for(const id of pending)
     assert.match(b.run(`renewalHTML(cards.find(c=>c.id==='${id}'))`),/官網尚未公告新期權益<\/b>：<a href="https:/,id);
@@ -1069,6 +1069,32 @@ test('2027 新一期權益：1/1 才生效，回饋率與上限依官網',()=>{
   assert.deepEqual({...live(jan,'linebank','Uber Eats')},{rate:'5',cap:'5%每戶每月最高100元；升級10%每戶每月最高300元',end:'2027-06-30',capSpend:2000});
   assert.equal(jan.run("needsRegistration(cards.find(c=>c.id==='linebank').tiers.at(-1))"),true);
   for(const q of ['Uber Eats','foodpanda','Netflix','ChatGPT'])assert.equal(jan.run(`merchantResults('${q}').ranked.find(r=>r.c.id==='linebank')?.value`),5,q);
+});
+test('聯邦「刷聯邦有好數」：M 卡、吉鶴、綠卡與 LINE Bank 條件相同，微風不加',()=>{
+  const dec=boot(undefined,'2026-12-31T23:59:00+08:00'),jan=boot(undefined,'2027-01-01T00:00:00+08:00');
+  const last=(b,id)=>JSON.parse(b.run(`JSON.stringify(cards.find(c=>c.id==='${id}').tiers.at(-1))`));
+  const base=last(jan,'linebank');
+  assert.equal(base.source,'https://activity.ubot.com.tw/aws_act/2027/202701sub/index.htm');assert.match(base.verifiedFields,/併享待確認/);
+  for(const id of ['mcard','jihe','green']){
+    assert.deepEqual(last(jan,id),base,id);
+    for(const s of base.scenarios)assert.ok(jan.run(`cards.find(c=>c.id==='${id}').tags.includes('${s}')`),id+s);
+    for(const q of ['Uber Eats','foodpanda','Netflix','ChatGPT']){
+      assert.equal(jan.run(`merchantResults('${q}').ranked.find(r=>r.c.id==='${id}')?.value`),5,id+q);
+      assert.equal(dec.run(`merchantResults('${q}').ranked.some(r=>r.c.id==='${id}')`),false,id+q+' 提前生效');
+    }
+  }
+  assert.equal(jan.run(`cards.find(c=>c.id==='breeze').tiers.some(t=>t.source==='${base.source}')`),false);
+});
+test('CUBE 童樂匯：2027 沒列出的品牌與課程標示未公告，舊層仍算已處理',()=>{
+  const jan=boot(undefined,'2027-01-02T12:00:00+08:00'),names=['10mois','Mamas&Papas','古北町','Little Wonders','Seahorse Originals','雲門舞集舞蹈教室','Etalking Kids'];
+  const note=jan.run("renewalHTML(cards.find(c=>c.id==='cube'))");
+  for(const n of names){
+    assert.ok(note.includes(n),n);
+    assert.equal(jan.run(`merchantResults('${n}').ranked.some(r=>r.c.id==='cube')`),false,n);
+  }
+  for(const n of ['Yamaha音樂教室','iSKI滑雪俱樂部','TutorABC Junior'])assert.equal(note.includes(n),false,n);
+  assert.equal(jan.run("(c=>{const o=cardOffers(c).find(o=>o.t.label==='指定五感課程／嬰幼童品牌臺灣官網');return renewalHandled(c,o.t);})(cards.find(c=>c.id==='cube'))"),true);
+  assert.equal(jan.run("renderCardBody(cards.find(c=>c.id==='cube'))").includes('指定五感課程／嬰幼童品牌臺灣官網'),false);
 });
 test('Unicard 玉山人壽保費 1.2% 不標需領券',()=>{
   const b=boot(undefined,'2027-01-02T12:00:00+08:00');

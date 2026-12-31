@@ -437,6 +437,12 @@ test('2027-01-02 shows no stale-data banner because old tiers are already handle
     await expect(linebank).toContainText('Uber Eats／foodpanda等指定外送');
     await expect(linebank).not.toContainText('官網尚未公告新期權益');
     await expect(unicard).toContainText('扣繳玉山人壽傳統型保費');
+    for(const id of ['mcard','jihe','green'])await expect(page.locator('#card-'+id)).toContainText('Uber Eats／foodpanda等指定外送');
+    await expect(page.locator('#card-breeze')).not.toContainText('Uber Eats／foodpanda等指定外送');
+    const cube=page.locator('#card-cube');
+    await expect(cube.locator('.no-renewal')).toBeVisible();
+    await expect(cube.locator('.no-renewal')).toContainText(/官網尚未公告新期權益.*10mois.*雲門舞集舞蹈教室、Etalking Kids/);
+    await expect(cube).not.toContainText('指定五感課程／嬰幼童品牌臺灣官網');
     await expect(unicard).not.toContainText('扣繳玉山人壽傳統型保費（領券）');
     expect(await noOverflow(page)).toBe(true);
   }

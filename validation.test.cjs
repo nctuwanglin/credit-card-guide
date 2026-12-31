@@ -65,11 +65,12 @@ test('scheme-level end is format-checked (warning) and inherited for the card-en
   assert.match(r.warnings.join('\n'),/方案B：方案層 end 日期格式無效/);
   assert.match(r.warnings.join('\n'),/早於優惠層最晚 end（2027-03-31）/);
 });
-test('real data keeps zero errors and reports the year-end cluster and card-end mismatches',()=>{
+test('real data keeps zero errors and reports the next expiry cluster and card-end mismatches',()=>{
   const {readData}=require('./validate-data.cjs');
   const r=validateData(readData(),{now:NOW});
   assert.equal(r.errors.length,0);
-  assert.match(r.warnings.join('\n'),/資料集：\d+\/\d+ 個未到期優惠層/);
+  // 補上 2027 的層之後，年底到期已不到半數；下一次集中到期是 2027/6/30
+  assert.match(validateData(readData(),{now:Date.parse('2027-06-25T12:00:00+08:00')}).warnings.join('\n'),/資料集：\d+\/\d+ 個未到期優惠層/);
   for(const id of ['unicard','breeze','kumamon'])assert.match(r.warnings.join('\n'),new RegExp(id+'：卡片 end'));
 });
 test('renewal links must resolve to one later tier or an existing noRenewal item',()=>{

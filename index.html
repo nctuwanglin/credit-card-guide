@@ -9777,7 +9777,20 @@ const cards = [
     "tips": [
       "不同方案要先切換、不能疊加；通常每天可切換一次，固定回饋切入後會鎖定。",
       "童樂匯：家長須為法定代理人或監護人、雙方都是有效存戶、子女2008/12/1以後出生；2027/1/1–5/20間每月20日前符合，次月生效。"
-    ]
+    ],
+    "noRenewal": {
+      "checkedAt": "2026-12-31",
+      "items": [
+        {
+          "label": "童樂匯嬰幼童品牌台灣官網（10mois、Mamas&Papas、古北町、Little Wonders、Seahorse Originals）",
+          "source": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list"
+        },
+        {
+          "label": "童樂匯五感課程（雲門舞集舞蹈教室、Etalking Kids）",
+          "source": "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list"
+        }
+      ]
+    }
   },
   {
     "id": "dbs-aov",
@@ -12563,14 +12576,17 @@ const cards = [
     "issuer": "聯邦銀行 · 刷卡金",
     "rail": "#1f2d5c",
     "url": "https://activity.ubot.com.tw/2027Mcard/index.htm",
-    "valid": "2027/01/01–12/31；旅遊滿額禮與Mastercard海外指定商戶至2027/03/31",
+    "valid": "2027/01/01–12/31；旅遊滿額禮與Mastercard海外指定商戶至2027/03/31；外送影音遊戲AI活動至2027/06/30",
     "tags": [
       "旅遊機票",
       "旅日",
       "旅韓",
       "旅歐美",
       "保費",
-      "無腦日常"
+      "無腦日常",
+      "美食外送",
+      "影音訂閱",
+      "售票電玩"
     ],
     "pts": "刷卡金 · 無上限 · 須申辦電子化帳單才享最高回饋",
     "tiers": [
@@ -13622,6 +13638,156 @@ const cards = [
           ],
           "searchType": "perk"
         }
+      },
+      {
+        "rate": "5",
+        "label": "Uber Eats／foodpanda等指定外送、影音、遊戲、AI（2027上半年，最高10%）",
+        "sub": "單筆滿159元享5%；當月一般消費累積滿8,000元升級10%，每戶每月擇優回饋一次。影音：Netflix、Disney+、愛奇藝、YouTube、Spotify、KKBOX、LINE TV（含KKTV）；遊戲：Steam、PlayStation Plus、Nintendo Switch Online；AI：ChatGPT、Canva、Claude、Perplexity、Gemini、Gamma、Notion、Speak AI。",
+        "cap": "5%每戶每月最高100元；升級10%每戶每月最高300元",
+        "capSpend": 2000,
+        "capPeriod": "month",
+        "start": "2027-01-01",
+        "end": "2027-06-30",
+        "kind": "limited",
+        "audience": "all",
+        "scenarios": [
+          "美食外送",
+          "影音訂閱",
+          "售票電玩"
+        ],
+        "condition": "須當月登錄：每月10日15:00起，限6,000名；直接刷卡或Apple／Google／Samsung Pay，LINE Pay等第三方支付不適用；外送限App內外送，不含Uber One及搭車",
+        "source": "https://activity.ubot.com.tw/aws_act/2027/202701sub/index.htm",
+        "checkedAt": "2026-12-31",
+        "verifiedFields": "期間116/1/1–6/30／5%與升級10%門檻／每戶月上限100與300元／登錄時間與名額／指定通路／付款方式；是否與卡片原有回饋併享待確認",
+        "search": {
+          "status": "verified",
+          "reason": "已核對2027上半年「刷聯邦有好數」官網完整名單；以未達升級門檻的5%排序。",
+          "merchants": [
+            "Uber Eats",
+            "foodpanda",
+            "Netflix",
+            "Disney+",
+            "愛奇藝",
+            "YouTube Premium",
+            "Spotify",
+            "KKBOX",
+            "LINE TV",
+            "KKTV",
+            "Steam",
+            "PlayStation Plus",
+            "Nintendo Switch Online",
+            "ChatGPT",
+            "Canva",
+            "Claude",
+            "Perplexity",
+            "Gemini",
+            "Gamma",
+            "Notion",
+            "Speak"
+          ],
+          "aliases": {
+            "Uber Eats": [],
+            "foodpanda": [],
+            "Netflix": [],
+            "Disney+": [],
+            "愛奇藝": [],
+            "YouTube Premium": [
+              "YouTube"
+            ],
+            "Spotify": [],
+            "KKBOX": [],
+            "LINE TV": [],
+            "KKTV": [],
+            "Steam": [],
+            "PlayStation Plus": [],
+            "Nintendo Switch Online": [],
+            "ChatGPT": [],
+            "Canva": [],
+            "Claude": [],
+            "Perplexity": [],
+            "Gemini": [
+              "Google AI"
+            ],
+            "Gamma": [],
+            "Notion": [],
+            "Speak": [
+              "Speak AI"
+            ]
+          },
+          "source": "https://activity.ubot.com.tw/aws_act/2027/202701sub/index.htm",
+          "checkedAt": "2026-12-31",
+          "end": "2027-06-30",
+          "channels": [
+            "direct"
+          ],
+          "searchType": "cash",
+          "rules": [
+            {
+              "merchants": [
+                "Uber Eats",
+                "foodpanda"
+              ],
+              "channels": [
+                "direct"
+              ],
+              "qualifier": "須當月登錄且單筆滿159元；直接刷卡或Apple／Google／Samsung Pay，第三方支付不適用；當月一般消費滿8,000元升級10%；限App內外送，不含Uber One或搭車"
+            },
+            {
+              "merchants": [
+                "Netflix",
+                "Disney+",
+                "愛奇藝",
+                "YouTube Premium",
+                "Spotify",
+                "KKBOX",
+                "LINE TV",
+                "KKTV",
+                "Steam",
+                "PlayStation Plus",
+                "Nintendo Switch Online",
+                "ChatGPT",
+                "Canva",
+                "Claude",
+                "Perplexity",
+                "Gemini",
+                "Gamma",
+                "Notion",
+                "Speak"
+              ],
+              "aliases": {
+                "Netflix": [],
+                "Disney+": [],
+                "愛奇藝": [],
+                "YouTube Premium": [
+                  "YouTube"
+                ],
+                "Spotify": [],
+                "KKBOX": [],
+                "LINE TV": [],
+                "KKTV": [],
+                "Steam": [],
+                "PlayStation Plus": [],
+                "Nintendo Switch Online": [],
+                "ChatGPT": [],
+                "Canva": [],
+                "Claude": [],
+                "Perplexity": [],
+                "Gemini": [
+                  "Google AI"
+                ],
+                "Gamma": [],
+                "Notion": [],
+                "Speak": [
+                  "Speak AI"
+                ]
+              },
+              "channels": [
+                "direct"
+              ],
+              "qualifier": "須當月登錄且單筆滿159元；直接刷卡或Apple／Google／Samsung Pay，第三方支付不適用；當月一般消費滿8,000元升級10%"
+            }
+          ]
+        }
       }
     ],
     "end": "2027-12-31",
@@ -13650,7 +13816,10 @@ const cards = [
     "url": "https://activity.ubot.com.tw/2027JiHoCard/index.htm",
     "valid": "2027/01/01–06/30；國內滿額加碼與旅遊滿額禮至2027/03/31",
     "tags": [
-      "旅日"
+      "旅日",
+      "美食外送",
+      "影音訂閱",
+      "售票電玩"
     ],
     "pts": "刷卡金 · LoungeKey次數／門檻／期限待查證",
     "tiers": [
@@ -15020,6 +15189,156 @@ const cards = [
           ],
           "searchType": "perk"
         }
+      },
+      {
+        "rate": "5",
+        "label": "Uber Eats／foodpanda等指定外送、影音、遊戲、AI（2027上半年，最高10%）",
+        "sub": "單筆滿159元享5%；當月一般消費累積滿8,000元升級10%，每戶每月擇優回饋一次。影音：Netflix、Disney+、愛奇藝、YouTube、Spotify、KKBOX、LINE TV（含KKTV）；遊戲：Steam、PlayStation Plus、Nintendo Switch Online；AI：ChatGPT、Canva、Claude、Perplexity、Gemini、Gamma、Notion、Speak AI。",
+        "cap": "5%每戶每月最高100元；升級10%每戶每月最高300元",
+        "capSpend": 2000,
+        "capPeriod": "month",
+        "start": "2027-01-01",
+        "end": "2027-06-30",
+        "kind": "limited",
+        "audience": "all",
+        "scenarios": [
+          "美食外送",
+          "影音訂閱",
+          "售票電玩"
+        ],
+        "condition": "須當月登錄：每月10日15:00起，限6,000名；直接刷卡或Apple／Google／Samsung Pay，LINE Pay等第三方支付不適用；外送限App內外送，不含Uber One及搭車",
+        "source": "https://activity.ubot.com.tw/aws_act/2027/202701sub/index.htm",
+        "checkedAt": "2026-12-31",
+        "verifiedFields": "期間116/1/1–6/30／5%與升級10%門檻／每戶月上限100與300元／登錄時間與名額／指定通路／付款方式；是否與卡片原有回饋併享待確認",
+        "search": {
+          "status": "verified",
+          "reason": "已核對2027上半年「刷聯邦有好數」官網完整名單；以未達升級門檻的5%排序。",
+          "merchants": [
+            "Uber Eats",
+            "foodpanda",
+            "Netflix",
+            "Disney+",
+            "愛奇藝",
+            "YouTube Premium",
+            "Spotify",
+            "KKBOX",
+            "LINE TV",
+            "KKTV",
+            "Steam",
+            "PlayStation Plus",
+            "Nintendo Switch Online",
+            "ChatGPT",
+            "Canva",
+            "Claude",
+            "Perplexity",
+            "Gemini",
+            "Gamma",
+            "Notion",
+            "Speak"
+          ],
+          "aliases": {
+            "Uber Eats": [],
+            "foodpanda": [],
+            "Netflix": [],
+            "Disney+": [],
+            "愛奇藝": [],
+            "YouTube Premium": [
+              "YouTube"
+            ],
+            "Spotify": [],
+            "KKBOX": [],
+            "LINE TV": [],
+            "KKTV": [],
+            "Steam": [],
+            "PlayStation Plus": [],
+            "Nintendo Switch Online": [],
+            "ChatGPT": [],
+            "Canva": [],
+            "Claude": [],
+            "Perplexity": [],
+            "Gemini": [
+              "Google AI"
+            ],
+            "Gamma": [],
+            "Notion": [],
+            "Speak": [
+              "Speak AI"
+            ]
+          },
+          "source": "https://activity.ubot.com.tw/aws_act/2027/202701sub/index.htm",
+          "checkedAt": "2026-12-31",
+          "end": "2027-06-30",
+          "channels": [
+            "direct"
+          ],
+          "searchType": "cash",
+          "rules": [
+            {
+              "merchants": [
+                "Uber Eats",
+                "foodpanda"
+              ],
+              "channels": [
+                "direct"
+              ],
+              "qualifier": "須當月登錄且單筆滿159元；直接刷卡或Apple／Google／Samsung Pay，第三方支付不適用；當月一般消費滿8,000元升級10%；限App內外送，不含Uber One或搭車"
+            },
+            {
+              "merchants": [
+                "Netflix",
+                "Disney+",
+                "愛奇藝",
+                "YouTube Premium",
+                "Spotify",
+                "KKBOX",
+                "LINE TV",
+                "KKTV",
+                "Steam",
+                "PlayStation Plus",
+                "Nintendo Switch Online",
+                "ChatGPT",
+                "Canva",
+                "Claude",
+                "Perplexity",
+                "Gemini",
+                "Gamma",
+                "Notion",
+                "Speak"
+              ],
+              "aliases": {
+                "Netflix": [],
+                "Disney+": [],
+                "愛奇藝": [],
+                "YouTube Premium": [
+                  "YouTube"
+                ],
+                "Spotify": [],
+                "KKBOX": [],
+                "LINE TV": [],
+                "KKTV": [],
+                "Steam": [],
+                "PlayStation Plus": [],
+                "Nintendo Switch Online": [],
+                "ChatGPT": [],
+                "Canva": [],
+                "Claude": [],
+                "Perplexity": [],
+                "Gemini": [
+                  "Google AI"
+                ],
+                "Gamma": [],
+                "Notion": [],
+                "Speak": [
+                  "Speak AI"
+                ]
+              },
+              "channels": [
+                "direct"
+              ],
+              "qualifier": "須當月登錄且單筆滿159元；直接刷卡或Apple／Google／Samsung Pay，第三方支付不適用；當月一般消費滿8,000元升級10%"
+            }
+          ]
+        }
       }
     ],
     "end": "2027-06-30",
@@ -15058,7 +15377,10 @@ const cards = [
       "綠色消費",
       "旅日",
       "旅韓",
-      "旅歐美"
+      "旅歐美",
+      "美食外送",
+      "影音訂閱",
+      "售票電玩"
     ],
     "pts": "現金回饋 · 需電子帳單",
     "tiers": [
@@ -16247,6 +16569,156 @@ const cards = [
                 "實體一卡通票證"
               ],
               "qualifier": "限綠卡一卡通票證功能搭乘大眾運輸；不是直接信用卡購票"
+            }
+          ]
+        }
+      },
+      {
+        "rate": "5",
+        "label": "Uber Eats／foodpanda等指定外送、影音、遊戲、AI（2027上半年，最高10%）",
+        "sub": "單筆滿159元享5%；當月一般消費累積滿8,000元升級10%，每戶每月擇優回饋一次。影音：Netflix、Disney+、愛奇藝、YouTube、Spotify、KKBOX、LINE TV（含KKTV）；遊戲：Steam、PlayStation Plus、Nintendo Switch Online；AI：ChatGPT、Canva、Claude、Perplexity、Gemini、Gamma、Notion、Speak AI。",
+        "cap": "5%每戶每月最高100元；升級10%每戶每月最高300元",
+        "capSpend": 2000,
+        "capPeriod": "month",
+        "start": "2027-01-01",
+        "end": "2027-06-30",
+        "kind": "limited",
+        "audience": "all",
+        "scenarios": [
+          "美食外送",
+          "影音訂閱",
+          "售票電玩"
+        ],
+        "condition": "須當月登錄：每月10日15:00起，限6,000名；直接刷卡或Apple／Google／Samsung Pay，LINE Pay等第三方支付不適用；外送限App內外送，不含Uber One及搭車",
+        "source": "https://activity.ubot.com.tw/aws_act/2027/202701sub/index.htm",
+        "checkedAt": "2026-12-31",
+        "verifiedFields": "期間116/1/1–6/30／5%與升級10%門檻／每戶月上限100與300元／登錄時間與名額／指定通路／付款方式；是否與卡片原有回饋併享待確認",
+        "search": {
+          "status": "verified",
+          "reason": "已核對2027上半年「刷聯邦有好數」官網完整名單；以未達升級門檻的5%排序。",
+          "merchants": [
+            "Uber Eats",
+            "foodpanda",
+            "Netflix",
+            "Disney+",
+            "愛奇藝",
+            "YouTube Premium",
+            "Spotify",
+            "KKBOX",
+            "LINE TV",
+            "KKTV",
+            "Steam",
+            "PlayStation Plus",
+            "Nintendo Switch Online",
+            "ChatGPT",
+            "Canva",
+            "Claude",
+            "Perplexity",
+            "Gemini",
+            "Gamma",
+            "Notion",
+            "Speak"
+          ],
+          "aliases": {
+            "Uber Eats": [],
+            "foodpanda": [],
+            "Netflix": [],
+            "Disney+": [],
+            "愛奇藝": [],
+            "YouTube Premium": [
+              "YouTube"
+            ],
+            "Spotify": [],
+            "KKBOX": [],
+            "LINE TV": [],
+            "KKTV": [],
+            "Steam": [],
+            "PlayStation Plus": [],
+            "Nintendo Switch Online": [],
+            "ChatGPT": [],
+            "Canva": [],
+            "Claude": [],
+            "Perplexity": [],
+            "Gemini": [
+              "Google AI"
+            ],
+            "Gamma": [],
+            "Notion": [],
+            "Speak": [
+              "Speak AI"
+            ]
+          },
+          "source": "https://activity.ubot.com.tw/aws_act/2027/202701sub/index.htm",
+          "checkedAt": "2026-12-31",
+          "end": "2027-06-30",
+          "channels": [
+            "direct"
+          ],
+          "searchType": "cash",
+          "rules": [
+            {
+              "merchants": [
+                "Uber Eats",
+                "foodpanda"
+              ],
+              "channels": [
+                "direct"
+              ],
+              "qualifier": "須當月登錄且單筆滿159元；直接刷卡或Apple／Google／Samsung Pay，第三方支付不適用；當月一般消費滿8,000元升級10%；限App內外送，不含Uber One或搭車"
+            },
+            {
+              "merchants": [
+                "Netflix",
+                "Disney+",
+                "愛奇藝",
+                "YouTube Premium",
+                "Spotify",
+                "KKBOX",
+                "LINE TV",
+                "KKTV",
+                "Steam",
+                "PlayStation Plus",
+                "Nintendo Switch Online",
+                "ChatGPT",
+                "Canva",
+                "Claude",
+                "Perplexity",
+                "Gemini",
+                "Gamma",
+                "Notion",
+                "Speak"
+              ],
+              "aliases": {
+                "Netflix": [],
+                "Disney+": [],
+                "愛奇藝": [],
+                "YouTube Premium": [
+                  "YouTube"
+                ],
+                "Spotify": [],
+                "KKBOX": [],
+                "LINE TV": [],
+                "KKTV": [],
+                "Steam": [],
+                "PlayStation Plus": [],
+                "Nintendo Switch Online": [],
+                "ChatGPT": [],
+                "Canva": [],
+                "Claude": [],
+                "Perplexity": [],
+                "Gemini": [
+                  "Google AI"
+                ],
+                "Gamma": [],
+                "Notion": [],
+                "Speak": [
+                  "Speak AI"
+                ]
+              },
+              "channels": [
+                "direct"
+              ],
+              "qualifier": "須當月登錄且單筆滿159元；直接刷卡或Apple／Google／Samsung Pay，第三方支付不適用；當月一般消費滿8,000元升級10%"
             }
           ]
         }
