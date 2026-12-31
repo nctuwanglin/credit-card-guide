@@ -4018,5 +4018,103 @@
         "qualifier": "限綠卡一卡通票證功能搭乘大眾運輸；不是直接信用卡購票"
       }
     ]
+  },
+  {
+    "cardId": "linebank",
+    "scheme": null,
+    "label": "Uber Eats／foodpanda等指定外送、影音、遊戲、AI（2027上半年，最高10%）",
+    "status": "verified",
+    "reason": "已核對2027上半年「刷聯邦有好數」官網完整名單；以未達升級門檻的5%排序。",
+    "merchants": [
+      "Uber Eats",
+      "foodpanda",
+      "Netflix",
+      "Disney+",
+      "愛奇藝",
+      "YouTube Premium",
+      "Spotify",
+      "KKBOX",
+      "LINE TV",
+      "KKTV",
+      "Steam",
+      "PlayStation Plus",
+      "Nintendo Switch Online",
+      "ChatGPT",
+      "Canva",
+      "Claude",
+      "Perplexity",
+      "Gemini",
+      "Gamma",
+      "Notion",
+      "Speak"
+    ],
+    "aliases": {
+      "YouTube Premium": [
+        "YouTube"
+      ],
+      "Gemini": [
+        "Google AI"
+      ],
+      "Speak": [
+        "Speak AI"
+      ]
+    },
+    "source": "https://activity.ubot.com.tw/aws_act/2027/202701sub/index.htm",
+    "end": "2027-06-30",
+    "channels": [
+      "direct"
+    ],
+    "searchType": "cash",
+    "checkedAt": "2026-12-31",
+    "rules": [
+      {
+        "merchants": [
+          "Uber Eats",
+          "foodpanda"
+        ],
+        "channels": [
+          "direct"
+        ],
+        "qualifier": "須當月登錄且單筆滿159元；直接刷卡或Apple／Google／Samsung Pay，第三方支付不適用；當月一般消費滿8,000元升級10%；限App內外送，不含Uber One或搭車"
+      },
+      {
+        "merchants": [
+          "Netflix",
+          "Disney+",
+          "愛奇藝",
+          "YouTube Premium",
+          "Spotify",
+          "KKBOX",
+          "LINE TV",
+          "KKTV",
+          "Steam",
+          "PlayStation Plus",
+          "Nintendo Switch Online",
+          "ChatGPT",
+          "Canva",
+          "Claude",
+          "Perplexity",
+          "Gemini",
+          "Gamma",
+          "Notion",
+          "Speak"
+        ],
+        "aliases": {
+          "YouTube Premium": [
+            "YouTube"
+          ],
+          "Gemini": [
+            "Google AI"
+          ],
+          "Speak": [
+            "Speak AI"
+          ]
+        },
+        "channels": [
+          "direct"
+        ],
+        "qualifier": "須當月登錄且單筆滿159元；直接刷卡或Apple／Google／Samsung Pay，第三方支付不適用；當月一般消費滿8,000元升級10%"
+      }
+    ]
   }
 ]

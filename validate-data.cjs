@@ -30,6 +30,17 @@ function validateData({cards,scenarios},{now=Date.now()}={}){
     if(!Array.isArray(c.tags)||c.tags.some(s=>!allowed.has(s)))fail('tags 情境無效');
     const offers=[...(c.tiers||[]),...(c.schemes||[]).flatMap(s=>(s.tiers||[]).map(t=>({...t,source:t.source||s.source})))];
     if(!offers.length)fail('缺少優惠層');
+    // 舊期層的續期連結必須對得到，否則首頁過期提示會漏算或誤算
+    for(const t of offers){
+      if(t.replacedBy===undefined&&t.noRenewalItem===undefined)continue;
+      const bad=m=>fail(`${t.label||'未命名優惠'}：${m}`);
+      if(t.replacedBy!==undefined&&t.noRenewalItem!==undefined)bad('replacedBy 與 noRenewalItem 只能擇一');
+      if(t.replacedBy!==undefined){
+        const next=offers.filter(x=>x.label===t.replacedBy);
+        if(next.length!==1||!(date(t.end)&&date(next[0].end)&&next[0].end>t.end))bad('replacedBy 必須對應同卡唯一一個截止日較晚的優惠層');
+      }
+      if(t.noRenewalItem!==undefined&&!(c.noRenewal?.items||[]).some(x=>x?.label===t.noRenewalItem))bad('noRenewalItem 必須對應同卡 noRenewal 的項目');
+    }
     // 以下為第二波新增檢查，一律只發 WARN（不改變 0 errors 契約）
     for(const s of c.schemes||[])if(s.end!=null&&!date(s.end))warnings.push(`${c.id}/${s.name||'未命名方案'}：方案層 end 日期格式無效（${s.end}），推薦與卡面無法判斷到期`);
     const tierEnds=[...(c.tiers||[]).map(t=>t.end),...(c.schemes||[]).flatMap(s=>(s.tiers||[]).map(t=>t.end||(date(s.end)?s.end:null)))];

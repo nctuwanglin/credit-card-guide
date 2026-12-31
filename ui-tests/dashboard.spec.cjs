@@ -425,16 +425,33 @@ test('fresh data hides the banner and the header date is derived from checkedAt'
   await expect(page.locator('#freshnessBanner')).toBeHidden();
   await expect(page.locator('header .asof')).toContainText('12月優惠更新 2026/12/31');
 });
-test('2027-01-01 shows an accessible freshness warning banner',async({page})=>{
-  await page.clock.setFixedTime(new Date('2027-01-01T08:00:00+08:00'));
+test('2027-01-02 shows no stale-data banner because old tiers are already handled',async({page})=>{
+  await page.clock.setFixedTime(new Date('2027-01-02T12:00:00+08:00'));
+  const errors=watchErrors(page);
+  for(const [width,height] of [[390,844],[360,640],[1280,800]]){
+    await page.setViewportSize({width,height});await page.goto('/');
+    await expect(page.locator('#freshnessBanner')).toBeHidden();
+    await openAll(page);
+    await expect(page.locator('body')).not.toContainText(/資料可能過期|\d+ 項優惠中 \d+ 項|過期待確認/);
+    const linebank=page.locator('#card-linebank'),unicard=page.locator('#card-unicard');
+    await expect(linebank).toContainText('Uber Eats／foodpanda等指定外送');
+    await expect(linebank).not.toContainText('官網尚未公告新期權益');
+    await expect(unicard).toContainText('扣繳玉山人壽傳統型保費');
+    await expect(unicard).not.toContainText('扣繳玉山人壽傳統型保費（領券）');
+    expect(await noOverflow(page)).toBe(true);
+  }
+  expect(errors).toEqual([]);
+});
+test('unhandled expired tiers show an accessible freshness warning banner',async({page})=>{
+  // 2027 上半年的層到期後還沒有人處理
+  await page.clock.setFixedTime(new Date('2027-07-02T12:00:00+08:00'));
   const errors=watchErrors(page);
   await page.goto('/');
   const banner=page.locator('#freshnessBanner');
   await expect(banner).toBeVisible();
   await expect(banner).toHaveAttribute('role','status');
   await expect(banner).toContainText('資料可能過期');
-  await expect(banner).toContainText('263 項優惠中 137 項');
-  await expect(banner).toContainText('2 張卡');
+  await expect(banner).toContainText(/\d+ 項優惠中 \d+ 項已到期/);
   await expect(banner).toContainText('2026/12/31');
   expect(await noOverflow(page)).toBe(true);
   expect(errors).toEqual([]);
@@ -442,14 +459,14 @@ test('2027-01-01 shows an accessible freshness warning banner',async({page})=>{
 test('returning after Taipei midnight re-renders expiry and freshness automatically',async({page})=>{
   await page.clock.setFixedTime(new Date('2026-12-31T23:59:30+08:00'));
   await page.goto('/');
-  // 12/31 時剛查證過且尚無大量到期，不提示；跨日後才提示
+  // 舊期層都已處理，跨日後也不提示資料過期，但到期的卡要離開情境清單
   await expect(page.locator('#freshnessBanner')).toBeHidden();
   await page.getByRole('button',{name:'旅韓／歐美',exact:true}).click();
   await expect(page.locator('#grid')).toContainText('富邦 J 卡');
   await page.clock.setFixedTime(new Date('2027-01-01T00:00:30+08:00'));
   await page.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));
-  await expect(page.locator('#freshnessBanner')).toContainText('263 項優惠中 137 項');
   await expect(page.locator('#grid')).not.toContainText('富邦 J 卡');
+  await expect(page.locator('#freshnessBanner')).toBeHidden();
 });
 test('checkout amount: earned TWD, overflow split tip, and 1.5% net FX on overseas queries',async({page})=>{
   const errors=watchErrors(page);

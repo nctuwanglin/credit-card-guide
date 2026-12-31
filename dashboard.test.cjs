@@ -718,23 +718,46 @@ test('Japan query: channel buttons pass values, union is stable and LINE Pay / N
   // 名稱含引號的交易方式也安全轉義
   assert.equal(b.run(`escapeText('a"b')`),'a&quot;b');
 });
-test('dataFreshness: fresh on 2026-12-21, stale on 2027-01-01 with banner and derived update date',()=>{
+test('dataFreshness: handled old tiers never count, so 2027-01-02 shows no banner',()=>{
   const dec=boot(undefined,DEC);
   const f=dec.run('dataFreshness()');
-  assert.equal(f.total,263);assert.equal(f.latest,'2026-12-31');assert.equal(f.stale,false);assert.ok(1-f.expired/f.total>0.9); // 尚未開始的 2027 優惠不算過期
+  assert.equal(f.total,264);assert.equal(f.latest,'2026-12-31');assert.equal(f.stale,false);assert.ok(1-f.expired/f.total>0.9); // 尚未開始的 2027 優惠不算過期
   dec.run('renderFreshness()');assert.equal(dec.get('freshnessBanner').hidden,true);
-  const jan=boot(undefined,'2027-01-01T08:00:00+08:00');
-  const g=jan.run('dataFreshness()');
-  assert.equal(g.active,126);assert.equal(g.total-g.active,137);assert.equal(g.expired,137);assert.deepEqual([...g.deadCards],['dbs-eco','fubon-j']);assert.equal(g.stale,true);assert.ok(g.ratio<0.7);
-  jan.run('renderFreshness()');
-  assert.equal(jan.get('freshnessBanner').hidden,false);
-  assert.match(jan.get('freshnessBanner').innerHTML,/263 項優惠中 137 項/);
-  assert.match(jan.get('freshnessBanner').innerHTML,/2 張卡/);
-  assert.match(jan.get('freshnessBanner').innerHTML,/2026\/12\/31/);
+  for(const now of ['2027-01-01T00:00:00+08:00','2027-01-02T12:00:00+08:00']){
+    const jan=boot(undefined,now),g=jan.run('dataFreshness()');
+    // 只剩真正未處理的到期層；已被取代或標示未公告的不在筆數內
+    const open=jan.run("cards.flatMap(c=>cardOffers(c).filter(o=>expired(o.t.end)&&!renewalHandled(c,o.t)).map(o=>c.id+'/'+o.t.label))");
+    assert.deepEqual([...open].map(x=>x.split('/')[0]),[...Array(7).fill('cube'),'breeze','ubear','kumamon']);
+    assert.equal(g.expired,10);assert.equal(g.active,127);assert.equal(g.total,g.active+g.expired);
+    assert.deepEqual([...g.deadCards],[]);assert.equal(g.stale,false);assert.ok(g.ratio>0.9);
+    jan.run('renderFreshness()');
+    assert.equal(jan.get('freshnessBanner').hidden,true);assert.equal(jan.get('freshnessBanner').textContent,'');
+  }
   // 查證天數達 46 天才視為過舊
   assert.equal(dec.run("dataFreshness(Date.parse('2027-02-15T12:00:00+08:00')).ageDays>FRESH_MAX_AGE_DAYS"),true);
   assert.equal(dec.run("dataFreshness(Date.parse('2027-02-14T12:00:00+08:00')).ageDays>FRESH_MAX_AGE_DAYS"),false);
   assert.equal(dec.run("dataFreshness(Date.parse('2026-12-28T12:00:00+08:00')).stale"),false);
+});
+test('dataFreshness: unhandled expired tiers still trigger the banner',()=>{
+  const at='2027-01-02T12:00:00+08:00',each=fn=>`for(const c of cards)for(const t of [...(c.tiers||[]),...(c.schemes||[]).flatMap(s=>s.tiers)]){${fn}}`;
+  // 沒有連結，或連結對不到新一期層／noRenewal 項目，都算未處理
+  for(const fn of ['delete t.replacedBy;delete t.noRenewalItem',"if(t.replacedBy)t.replacedBy='不存在';if(t.noRenewalItem)t.noRenewalItem='不存在'"]){
+    const b=boot(undefined,at);b.run(each(fn));
+    const f=b.run('dataFreshness()');
+    assert.equal(f.handled,0);assert.equal(f.stale,true);assert.ok(f.ratio<0.7);assert.deepEqual([...f.deadCards],['dbs-eco','fubon-j']);
+    b.run('renderFreshness()');
+    const html=b.get('freshnessBanner').innerHTML;
+    assert.equal(b.get('freshnessBanner').hidden,false);
+    assert.match(html,/資料可能過期/);assert.ok(html.includes(`${f.total} 項優惠中 ${f.expired} 項`));assert.match(html,/2 張卡目前沒有有效優惠/);assert.match(html,/2026\/12\/31/);
+  }
+  // 單一卡片：處理過的不算，未處理的才算
+  const one=(extra,noRenewal)=>{const b=boot(undefined,at);b.run(`cards.splice(0,cards.length,${JSON.stringify({id:'x',tiers:[{label:'舊',rate:'1',end:'2026-12-31',checkedAt:'2026-12-31',...extra}],noRenewal})})`);return b.run('dataFreshness()');};
+  assert.equal(one({}).stale,true);assert.deepEqual([...one({}).deadCards],['x']);
+  const done=one({noRenewalItem:'活動'},{checkedAt:'2026-12-31',items:[{label:'活動'}]});
+  assert.equal(done.stale,false);assert.deepEqual([...done.deadCards],[]);assert.equal(done.total,0);
+  // 新一期自己到期後若沒人處理，一樣會提醒
+  const later=boot(undefined,'2027-07-02T12:00:00+08:00').run('dataFreshness()');
+  assert.equal(later.stale,true);assert.ok(later.ratio<0.7);assert.ok(later.expired>10);
 });
 test('crossing Taipei midnight recalculates expiry, freshness and recommendations',()=>{
   const b=boot(undefined,'2026-12-31T23:59:00+08:00');
@@ -745,7 +768,8 @@ test('crossing Taipei midnight recalculates expiry, freshness and recommendation
   b.setNow('2027-01-01T00:00:30+08:00');
   assert.equal(b.run('checkDateRollover()'),true);
   assert.equal(b.run('currentTaipeiDate'),'2027-01-01');
-  assert.equal(b.get('freshnessBanner').hidden,false);
+  assert.equal(b.get('freshnessBanner').hidden,true); // 舊期層都已處理，跨日後不提示過期
+  assert.ok(b.run('dataFreshness().handled')>0);
   assert.equal(b.run("bestOffer(cards.find(c=>c.id==='fubon-j'),'旅韓')"),null);
   assert.equal(b.run('checkDateRollover()'),false);
 });
@@ -1007,7 +1031,7 @@ test('opened details say each condition once',()=>{
 
 test('官網尚未公告新期權益：1/1 起仍標示，且不再顯示舊期數字',()=>{
   const jan=boot(undefined,'2027-01-01T08:00:00+08:00'),dec=boot(undefined,'2026-12-31T12:00:00+08:00');
-  const pending=['ctbc-101','unicard','dbs-aov','dbs-eco','linebank','breeze','mcard','jihe','green','costco','fubon-j','ubear','pi','kumamon','hsbc-travel','cathay-eva','esun-starlux','ctbc-linepay'];
+  const pending=['ctbc-101','unicard','dbs-aov','dbs-eco','breeze','mcard','jihe','green','costco','fubon-j','ubear','pi','kumamon','hsbc-travel','cathay-eva','esun-starlux','ctbc-linepay'];
   assert.deepEqual([...jan.run('cards.filter(c=>c.noRenewal).map(c=>c.id)')].sort(),[...pending].sort());
   for(const b of [dec,jan])for(const id of pending)
     assert.match(b.run(`renewalHTML(cards.find(c=>c.id==='${id}'))`),/官網尚未公告新期權益<\/b>：<a href="https:/,id);
@@ -1038,6 +1062,19 @@ test('2027 新一期權益：1/1 才生效，回饋率與上限依官網',()=>{
     const t=live(jan,id,label);assert.ok(t,id+label);assert.equal(t.rate,rate,id+label);assert.equal(t.end,end,id+label);
   }
   assert.equal(live(jan,'green','指定綠色消費').capSpend,6000);
+  // 聯邦「刷聯邦有好數」：加在清單最後，取代舊外送活動
+  const lb=jan.run("cards.find(c=>c.id==='linebank')"),last=lb.tiers.at(-1);
+  assert.equal(lb.tiers[3].replacedBy,last.label);assert.equal(lb.noRenewal,undefined);
+  assert.equal(live(dec,'linebank','Uber Eats'),undefined);
+  assert.deepEqual({...live(jan,'linebank','Uber Eats')},{rate:'5',cap:'5%每戶每月最高100元；升級10%每戶每月最高300元',end:'2027-06-30',capSpend:2000});
+  assert.equal(jan.run("needsRegistration(cards.find(c=>c.id==='linebank').tiers.at(-1))"),true);
+  for(const q of ['Uber Eats','foodpanda','Netflix','ChatGPT'])assert.equal(jan.run(`merchantResults('${q}').ranked.find(r=>r.c.id==='linebank')?.value`),5,q);
+});
+test('Unicard 玉山人壽保費 1.2% 不標需領券',()=>{
+  const b=boot(undefined,'2027-01-02T12:00:00+08:00');
+  const t=b.run("cardOffers(cards.find(c=>c.id==='unicard')).find(o=>o.t.label==='扣繳玉山人壽傳統型保費').t");
+  assert.equal(t.rate,'1.2');assert.match(t.sub,/免領券/);assert.match(t.sub,/請以官網為準/);
+  assert.equal(b.run('needsRegistration')(t),false);
 });
 test('方案改名後沿用先前儲存的選擇',()=>{
   const b=boot(undefined,DEC,{'ccg-schemes':{cube:'慶生月（壽星當月特殊權益，2026/10/1–12/31）',richart:'Chill刷（限時方案，至2026/12/31）'}});

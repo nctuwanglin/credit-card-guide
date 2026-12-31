@@ -72,3 +72,14 @@ test('real data keeps zero errors and reports the year-end cluster and card-end 
   assert.match(r.warnings.join('\n'),/資料集：\d+\/\d+ 個未到期優惠層/);
   for(const id of ['unicard','breeze','kumamon'])assert.match(r.warnings.join('\n'),new RegExp(id+'：卡片 end'));
 });
+test('renewal links must resolve to one later tier or an existing noRenewal item',()=>{
+  const make=(link,change)=>{const d=fixture(),c=d.cards[0];c.tiers.push({...c.tiers[0],label:'網購（2027）',start:'2027-01-01',end:'2027-06-30'});c.noRenewal={checkedAt:'2026-12-31',items:[{label:'活動',source:'https://bank.example/offer'}]};Object.assign(c.tiers[0],link);change?.(c);return validateData(d).errors.join('\n');};
+  assert.equal(make({replacedBy:'網購（2027）'}),'');
+  assert.equal(make({noRenewalItem:'活動'}),'');
+  assert.match(make({replacedBy:'不存在'}),/replacedBy/);
+  assert.match(make({replacedBy:'網購'}),/replacedBy/);
+  assert.match(make({replacedBy:'網購（2027）'},c=>{c.tiers.push({...c.tiers[1]});}),/replacedBy/);
+  assert.match(make({noRenewalItem:'不存在'}),/noRenewalItem/);
+  assert.match(make({noRenewalItem:'活動'},c=>{delete c.noRenewal;}),/noRenewalItem/);
+  assert.match(make({replacedBy:'網購（2027）',noRenewalItem:'活動'}),/擇一/);
+});
