@@ -438,7 +438,11 @@ test('2027-01-02 shows no stale-data banner because old tiers are already handle
     await expect(linebank).not.toContainText('官網尚未公告新期權益');
     await expect(unicard).toContainText('扣繳玉山人壽傳統型保費');
     for(const id of ['mcard','jihe','green'])await expect(page.locator('#card-'+id)).toContainText('Uber Eats／foodpanda等指定外送');
-    await expect(page.locator('#card-breeze')).not.toContainText('Uber Eats／foodpanda等指定外送');
+    await expect(page.locator('#card-breeze')).toContainText('Uber Eats／foodpanda等指定外送');
+    await expect(page.locator('#card-breeze .card-toggle')).toContainText('原卡片權益已到期');
+    await expect(page.locator('#card-breeze .expire')).toHaveText('原卡片權益已到期');
+    await expect(page.locator('#card-breeze .no-renewal')).toContainText('官網尚未公告新期權益');
+    await expect(page.locator('#card-breeze')).not.toContainText('過期待確認');
     const cube=page.locator('#card-cube');
     await expect(cube.locator('.no-renewal')).toBeVisible();
     await expect(cube.locator('.no-renewal')).toContainText(/官網尚未公告新期權益.*10mois.*雲門舞集舞蹈教室、Etalking Kids/);
@@ -706,9 +710,14 @@ test('2027 年起未公告新期權益的卡在手機與桌機都看得到標示
   const errors=watchErrors(page);
   for(const [width,height] of [[390,844],[360,640],[1280,800]]){
     await page.setViewportSize({width,height});await page.goto('/');await openAll(page);
-    for(const id of ['dbs-eco','breeze','fubon-j']){
+    for(const id of ['dbs-eco','fubon-j']){
       await expect(page.locator('#card-'+id+' .expire')).toContainText('官網尚未公告新期權益');
       await expect(page.locator('#card-'+id+' .card-toggle')).toContainText('卡片權益已到期');
+      await expect(page.locator('#card-'+id+' .no-renewal a').first()).toBeVisible();
+    }
+    for(const id of ['breeze']){
+      await expect(page.locator('#card-'+id+' .expire')).toHaveText('原卡片權益已到期');
+      await expect(page.locator('#card-'+id+' .card-toggle')).toContainText('原卡片權益已到期');
       await expect(page.locator('#card-'+id+' .no-renewal a').first()).toBeVisible();
     }
     expect(await noOverflow(page)).toBe(true);

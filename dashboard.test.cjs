@@ -721,14 +721,14 @@ test('Japan query: channel buttons pass values, union is stable and LINE Pay / N
 test('dataFreshness: handled old tiers never count, so 2027-01-02 shows no banner',()=>{
   const dec=boot(undefined,DEC);
   const f=dec.run('dataFreshness()');
-  assert.equal(f.total,267);assert.equal(f.latest,'2026-12-31');assert.equal(f.stale,false);assert.ok(1-f.expired/f.total>0.9); // 尚未開始的 2027 優惠不算過期
+  assert.equal(f.total,268);assert.equal(f.latest,'2026-12-31');assert.equal(f.stale,false);assert.ok(1-f.expired/f.total>0.9); // 尚未開始的 2027 優惠不算過期
   dec.run('renderFreshness()');assert.equal(dec.get('freshnessBanner').hidden,true);
   for(const now of ['2027-01-01T00:00:00+08:00','2027-01-02T12:00:00+08:00']){
     const jan=boot(undefined,now),g=jan.run('dataFreshness()');
     // 只剩真正未處理的到期層；已被取代或標示未公告的不在筆數內
     const open=jan.run("cards.flatMap(c=>cardOffers(c).filter(o=>expired(o.t.end)&&!renewalHandled(c,o.t)).map(o=>c.id+'/'+o.t.label))");
     assert.deepEqual([...open].map(x=>x.split('/')[0]),[...Array(7).fill('cube'),'breeze','ubear','kumamon']);
-    assert.equal(g.expired,10);assert.equal(g.active,130);assert.equal(g.total,g.active+g.expired);
+    assert.equal(g.expired,10);assert.equal(g.active,131);assert.equal(g.total,g.active+g.expired);
     assert.deepEqual([...g.deadCards],[]);assert.equal(g.stale,false);assert.ok(g.ratio>0.9);
     jan.run('renderFreshness()');
     assert.equal(jan.get('freshnessBanner').hidden,true);assert.equal(jan.get('freshnessBanner').textContent,'');
@@ -920,7 +920,7 @@ test('FX fees apply to actual charges and split estimates disclose second-card l
 
 test('每戶共用活動：拆刷不建議同活動的另一張聯邦卡',()=>{
   const b=boot(undefined,'2027-01-12T12:00:00+08:00');
-  assert.deepEqual([...b.run("cards.filter(c=>cardOffers(c).some(o=>o.t.sharedCapGroup==='ubot-haoshu-2027h1')).map(c=>c.id)")].sort(),['green','jihe','linebank','mcard']);
+  assert.deepEqual([...b.run("cards.filter(c=>cardOffers(c).some(o=>o.t.sharedCapGroup==='ubot-haoshu-2027h1')).map(c=>c.id)")].sort(),['breeze','green','jihe','linebank','mcard']);
   b.run("setMerchantQuery('ChatGPT');setMerchantAmount('3000')");
   assert.equal(b.run('merchantItems[0].t.sharedCapGroup'),'ubot-haoshu-2027h1');
   const tip=b.get('merchantResults').innerHTML.match(/<p class="split-tip"[^]*?<\/p>/)[0];
@@ -1066,10 +1066,23 @@ test('官網尚未公告新期權益：1/1 起仍標示，且不再顯示舊期�
     const row=jan.run(`cardRowHTML(wallRows([cards.find(c=>c.id==='${id}')])[0])`);
     assert.match(row,/官網尚未公告新期權益/);assert.match(row,/<strong>—<\/strong>/);
   }
-  for(const id of ['dbs-eco','breeze','fubon-j']){
+  for(const id of ['dbs-eco','fubon-j']){
     assert.match(jan.run(`expBadge(cards.find(c=>c.id==='${id}'))`),/已到期 官網尚未公告新期權益/);
     assert.match(jan.run(`cardRowHTML(wallRows([cards.find(c=>c.id==='${id}')])[0])`),/卡片權益已到期/);
     assert.doesNotMatch(dec.run(`cardRowHTML(wallRows([cards.find(c=>c.id==='${id}')])[0])`),/卡片權益已到期/);
+  }
+  // 微風原卡片權益已到期，但仍有市區停車、旅遊滿額禮與「刷聯邦有好數」等有效優惠，不寫成整張卡已到期
+  {
+    const badge=jan.run(`expBadge(cards.find(c=>c.id==='breeze'))`);
+    assert.match(badge,/原卡片權益已到期/);assert.doesNotMatch(badge,/官網尚未公告新期權益/);
+    const row=jan.run(`cardRowHTML(wallRows([cards.find(c=>c.id==='breeze')])[0])`);
+    assert.match(row,/原卡片權益已到期/);
+    assert.doesNotMatch(dec.run(`cardRowHTML(wallRows([cards.find(c=>c.id==='breeze')])[0])`),/卡片權益已到期/);
+    assert.match(jan.run(`renewalHTML(cards.find(c=>c.id==='breeze'))`),/官網尚未公告新期權益/);
+    // 2027/7/1 起活動結束，微風沒有有效優惠，恢復原本的「已到期」標示
+    const jul=boot(undefined,'2027-07-02T12:00:00+08:00');
+    assert.match(jul.run(`expBadge(cards.find(c=>c.id==='breeze'))`),/已到期 官網尚未公告新期權益/);
+    assert.match(jul.run(`cardRowHTML(wallRows([cards.find(c=>c.id==='breeze')])[0])`),/(?<!原)卡片權益已到期/);
   }
 });
 test('2027 新一期權益：1/1 才生效，回饋率與上限依官網',()=>{
@@ -1093,12 +1106,12 @@ test('2027 新一期權益：1/1 才生效，回饋率與上限依官網',()=>{
   assert.equal(jan.run("needsRegistration(cards.find(c=>c.id==='linebank').tiers.at(-1))"),true);
   for(const q of ['Uber Eats','foodpanda','Netflix','ChatGPT'])assert.equal(jan.run(`merchantResults('${q}').ranked.find(r=>r.c.id==='linebank')?.value`),5,q);
 });
-test('聯邦「刷聯邦有好數」：M 卡、吉鶴、綠卡與 LINE Bank 條件相同，微風不加',()=>{
+test('聯邦「刷聯邦有好數」：M 卡、吉鶴、綠卡、微風與 LINE Bank 條件相同',()=>{
   const dec=boot(undefined,'2026-12-31T23:59:00+08:00'),jan=boot(undefined,'2027-01-01T00:00:00+08:00');
   const last=(b,id)=>JSON.parse(b.run(`JSON.stringify(cards.find(c=>c.id==='${id}').tiers.at(-1))`));
   const base=last(jan,'linebank');
   assert.equal(base.source,'https://activity.ubot.com.tw/aws_act/2027/202701sub/index.htm');assert.match(base.verifiedFields,/併享待確認/);
-  for(const id of ['mcard','jihe','green']){
+  for(const id of ['mcard','jihe','green','breeze']){
     assert.deepEqual(last(jan,id),base,id);
     for(const s of base.scenarios)assert.ok(jan.run(`cards.find(c=>c.id==='${id}').tags.includes('${s}')`),id+s);
     for(const q of ['Uber Eats','foodpanda','Netflix','ChatGPT']){
@@ -1106,7 +1119,15 @@ test('聯邦「刷聯邦有好數」：M 卡、吉鶴、綠卡與 LINE Bank 條�
       assert.equal(dec.run(`merchantResults('${q}').ranked.some(r=>r.c.id==='${id}')`),false,id+q+' 提前生效');
     }
   }
-  assert.equal(jan.run(`cards.find(c=>c.id==='breeze').tiers.some(t=>t.source==='${base.source}')`),false);
+  assert.equal(jan.run(`cards.find(c=>c.id==='breeze').tiers.at(-1).sharedCapGroup`),'ubot-haoshu-2027h1');
+  // 微風在搜尋結果中也以這個活動的 5% 出現，且不會被建議為同一活動的剩餘金額卡
+  assert.equal(jan.run(`merchantResults('ChatGPT').ranked.find(r=>r.c.id==='breeze')?.t.sharedCapGroup`),'ubot-haoshu-2027h1');
+  {
+    const b=boot(undefined,'2027-01-12T12:00:00+08:00');
+    b.run("setMerchantQuery('ChatGPT');setMerchantAmount('3000')");
+    const tip=b.get('merchantResults').innerHTML.match(/<p class="split-tip"[^]*?<\/p>/)[0];
+    assert.doesNotMatch(tip,/微風/);
+  }
 });
 test('CUBE 童樂匯：2027 沒列出的品牌與課程標示未公告，舊層仍算已處理',()=>{
   const jan=boot(undefined,'2027-01-02T12:00:00+08:00'),names=['10mois','Mamas&Papas','古北町','Little Wonders','Seahorse Originals','雲門舞集舞蹈教室','Etalking Kids'];

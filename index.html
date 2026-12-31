@@ -11876,10 +11876,13 @@ const cards = [
     "issuer": "聯邦銀行 · 頂級卡權益",
     "rail": "#7d3cff",
     "url": "https://activity.ubot.com.tw/aws_act/2026/2026breeze-shopping/index.htm",
-    "valid": "2026/01/01–12/31",
+    "valid": "原卡片權益 2026/01/01–12/31；外送影音遊戲AI活動至2027/06/30",
     "tags": [
       "百貨",
-      "停車"
+      "停車",
+      "美食外送",
+      "影音訂閱",
+      "售票電玩"
     ],
     "pts": "購物金＋權益型 · 微風廣場／南京／松高／信義／南山五大館別",
     "tiers": [
@@ -12545,6 +12548,157 @@ const cards = [
                 "指定MCC直接付款"
               ],
               "qualifier": "須登錄與滿額；以官方航空／飯店MCC認列，不泛配任意商家"
+            }
+          ]
+        }
+      },
+      {
+        "rate": "5",
+        "label": "Uber Eats／foodpanda等指定外送、影音、遊戲、AI（2027上半年，最高10%）",
+        "sub": "單筆滿159元享5%；當月一般消費累積滿8,000元升級10%，每戶每月擇優回饋一次。影音：Netflix、Disney+、愛奇藝、YouTube、Spotify、KKBOX、LINE TV（含KKTV）；遊戲：Steam、PlayStation Plus、Nintendo Switch Online；AI：ChatGPT、Canva、Claude、Perplexity、Gemini、Gamma、Notion、Speak AI。",
+        "cap": "5%每戶每月最高100元；升級10%每戶每月最高300元",
+        "capSpend": 2000,
+        "capPeriod": "month",
+        "sharedCapGroup": "ubot-haoshu-2027h1",
+        "start": "2027-01-01",
+        "end": "2027-06-30",
+        "kind": "limited",
+        "audience": "all",
+        "scenarios": [
+          "美食外送",
+          "影音訂閱",
+          "售票電玩"
+        ],
+        "condition": "須當月登錄：每月10日15:00起，限6,000名；直接刷卡或Apple／Google／Samsung Pay，LINE Pay等第三方支付不適用；外送限App內外送，不含Uber One及搭車",
+        "source": "https://activity.ubot.com.tw/aws_act/2027/202701sub/index.htm",
+        "checkedAt": "2026-12-31",
+        "verifiedFields": "期間116/1/1–6/30／5%與升級10%門檻／每戶月上限100與300元／登錄時間與名額／指定通路／付款方式；是否與卡片原有回饋併享待確認",
+        "search": {
+          "status": "verified",
+          "reason": "已核對2027上半年「刷聯邦有好數」官網完整名單；以未達升級門檻的5%排序。",
+          "merchants": [
+            "Uber Eats",
+            "foodpanda",
+            "Netflix",
+            "Disney+",
+            "愛奇藝",
+            "YouTube Premium",
+            "Spotify",
+            "KKBOX",
+            "LINE TV",
+            "KKTV",
+            "Steam",
+            "PlayStation Plus",
+            "Nintendo Switch Online",
+            "ChatGPT",
+            "Canva",
+            "Claude",
+            "Perplexity",
+            "Gemini",
+            "Gamma",
+            "Notion",
+            "Speak"
+          ],
+          "aliases": {
+            "Uber Eats": [],
+            "foodpanda": [],
+            "Netflix": [],
+            "Disney+": [],
+            "愛奇藝": [],
+            "YouTube Premium": [
+              "YouTube"
+            ],
+            "Spotify": [],
+            "KKBOX": [],
+            "LINE TV": [],
+            "KKTV": [],
+            "Steam": [],
+            "PlayStation Plus": [],
+            "Nintendo Switch Online": [],
+            "ChatGPT": [],
+            "Canva": [],
+            "Claude": [],
+            "Perplexity": [],
+            "Gemini": [
+              "Google AI"
+            ],
+            "Gamma": [],
+            "Notion": [],
+            "Speak": [
+              "Speak AI"
+            ]
+          },
+          "source": "https://activity.ubot.com.tw/aws_act/2027/202701sub/index.htm",
+          "checkedAt": "2026-12-31",
+          "end": "2027-06-30",
+          "channels": [
+            "direct"
+          ],
+          "searchType": "cash",
+          "rules": [
+            {
+              "merchants": [
+                "Uber Eats",
+                "foodpanda"
+              ],
+              "channels": [
+                "direct"
+              ],
+              "qualifier": "須當月登錄且單筆滿159元；直接刷卡或Apple／Google／Samsung Pay，第三方支付不適用；當月一般消費滿8,000元升級10%；限App內外送，不含Uber One或搭車"
+            },
+            {
+              "merchants": [
+                "Netflix",
+                "Disney+",
+                "愛奇藝",
+                "YouTube Premium",
+                "Spotify",
+                "KKBOX",
+                "LINE TV",
+                "KKTV",
+                "Steam",
+                "PlayStation Plus",
+                "Nintendo Switch Online",
+                "ChatGPT",
+                "Canva",
+                "Claude",
+                "Perplexity",
+                "Gemini",
+                "Gamma",
+                "Notion",
+                "Speak"
+              ],
+              "aliases": {
+                "Netflix": [],
+                "Disney+": [],
+                "愛奇藝": [],
+                "YouTube Premium": [
+                  "YouTube"
+                ],
+                "Spotify": [],
+                "KKBOX": [],
+                "LINE TV": [],
+                "KKTV": [],
+                "Steam": [],
+                "PlayStation Plus": [],
+                "Nintendo Switch Online": [],
+                "ChatGPT": [],
+                "Canva": [],
+                "Claude": [],
+                "Perplexity": [],
+                "Gemini": [
+                  "Google AI"
+                ],
+                "Gamma": [],
+                "Notion": [],
+                "Speak": [
+                  "Speak AI"
+                ]
+              },
+              "channels": [
+                "direct"
+              ],
+              "qualifier": "須當月登錄且單筆滿159元；直接刷卡或Apple／Google／Samsung Pay，第三方支付不適用；當月一般消費滿8,000元升級10%"
             }
           ]
         }
@@ -22879,7 +23033,9 @@ function rateSuffix(r){
 }
 
 // 整張卡的權益期間已過才標示；快到期不另外提醒（期間就寫在旁邊）
-function expBadge(c){return c.end&&expired(c.end)?`<span class="expire ended">已到期 ${c.noRenewal?NO_RENEWAL:'請確認新方案'}</span>`:'';}
+// 原卡片權益期間已過、但仍有其他有效優惠（例如全聯邦適用的活動）時，不寫「已到期」，改指出是原卡片權益到期，避免和有效優惠矛盾
+const cardBenefitsEnded=(c,now=Date.now())=>!!c.end&&expired(c.end,now)&&!cardOffers(c).some(o=>offerActive(o.t,now));
+function expBadge(c){return c.end&&expired(c.end)?`<span class="expire ended">${cardBenefitsEnded(c)?'已到期 '+(c.noRenewal?NO_RENEWAL:'請確認新方案'):'原卡片權益已到期'}</span>`:'';}
 // 官網沒有公告下一期的項目：只列名稱與來源，不留舊的回饋數字（noRenewal 不是優惠層，不影響排序、搜尋與筆數）
 const NO_RENEWAL='官網尚未公告新期權益';
 function renewalHTML(c){
@@ -23084,7 +23240,7 @@ function wallRows(list){
 function cardRowHTML(r){
   const c=r.c,t=r.t,plain=activeTab==='mile'||activeScenario==='全部'||r.value==null;
   const badges=plain||todoOnly?[]:[...r.tags.map(text=>({text,cls:''})),...offerStateTags(r),...(r.calc?.overseas&&r.calc.net<=0?[{text:'扣手續費後不划算',cls:'switch'}]:[]),...(r.calc?.overseas&&r.calc.fee===0?[{text:'免海外手續費',cls:''}]:[]),...(t.checkedAt?[]:[{text:'尚未查證',cls:'reg'}])];
-  if(c.noRenewal&&c.end&&expired(c.end))badges.unshift({text:'卡片權益已到期',cls:'switch'});
+  if(c.noRenewal&&c.end&&expired(c.end))badges.unshift({text:cardBenefitsEnded(c)?'卡片權益已到期':'原卡片權益已到期',cls:'switch'});
   const label=t?plainText(t.label).replace(/（[^）]*(?:登錄|領券)[^）]*）/g,''):c.noRenewal?NO_RENEWAL:'目前沒有有效優惠，請確認新方案';
   const rate=!t?'—':r.value!=null?rateText(r):t.rate;
   return '<span class="rail" style="background:'+c.rail+'"></span><span class="m-main"><span class="m-name" id="heading-'+c.id+'">'+escapeText(c.name)+'</span>'+
